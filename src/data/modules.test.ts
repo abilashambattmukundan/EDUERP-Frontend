@@ -1,0 +1,20 @@
+import {describe,expect,it} from "vitest";
+import {modules} from "./modules";
+import {roles,roleGroups,roleLabels} from "../domain/access";
+
+describe("Education ERP requirements catalogue",()=>{
+  it("contains all 44 baseline functional modules in stable ID order",()=>{
+    expect(modules).toHaveLength(44);
+    expect(modules.map(item=>item.code)).toEqual(Array.from({length:44},(_,index)=>"EDU-"+String(index+1).padStart(3,"0")));
+  });
+  it("has unique route IDs and non-empty descriptions",()=>{
+    expect(new Set(modules.map(item=>item.id)).size).toBe(44);
+    for(const item of modules){expect(item.name.length).toBeGreaterThan(0);expect(item.description.length).toBeGreaterThan(10);}
+  });
+  it("defines fields and valid role assignments for every module",()=>{
+    for(const item of modules){expect(item.fields.length).toBeGreaterThan(0);expect(new Set(item.fields.map(field=>field.name)).size).toBe(item.fields.length);for(const role of item.roles)expect(roles).toContain(role);}
+  });
+  it("provides a label and a role group for every role",()=>{
+    for(const role of roles){expect(roleLabels[role]).toBeTruthy();expect(roleGroups[role]).toContain(role);}
+  });
+});
