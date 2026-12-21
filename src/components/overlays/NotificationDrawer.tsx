@@ -1,4 +1,4 @@
-import {Bell,Check,ChevronRight,X} from "lucide-react";
+import {Check,ChevronRight,X} from "lucide-react";
 import {StatusBadge} from "../ui/StatusBadge";
 type Props={open:boolean;onClose:()=>void};
 const notices=[{title:"Approval needs your attention",body:"Fee concession request · STU-2048",time:"12 min ago",urgent:true},{title:"Attendance sync completed",body:"North Campus · 42 classes updated",time:"38 min ago",urgent:false},{title:"New application received",body:"Admissions · 2026–27 intake",time:"1 hour ago",urgent:false}];
