@@ -4,7 +4,6 @@ export type EducationModule={id:string;code:string;name:string;group:string;desc
 const all:Role[]=["institution-owner","institution-admin","branch-admin","hod","teacher","student","parent","finance-officer","hr-officer","exam-controller","librarian","transport-officer","lab-manager","store-manager","auditor","security-admin"];
 const admin:Role[]=["institution-owner","institution-admin","branch-admin"];
 const academic:Role[]=["institution-owner","institution-admin","branch-admin","hod","teacher","student"];
-const finance:Role[]=["institution-owner","institution-admin","finance-officer","auditor"];
 const people:Role[]=["institution-owner","institution-admin","branch-admin","hr-officer","hod"];
 const make=(code:string,name:string,group:string,description:string,roles:Role[]=all,fields:ModuleField[]=fieldsByCode[code]??[{name:"name",label:"Name",type:"text",required:true}]):EducationModule=>({id:code.toLowerCase(),code,name,group,description,roles,fields,recordsLabel:name+" records"});
 const fieldsByCode:Record<string,ModuleField[]> = {
