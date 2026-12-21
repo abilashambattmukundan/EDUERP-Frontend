@@ -14,7 +14,7 @@ A modular, responsive Education ERP UI foundation built against the Education ER
 
 ## Run locally
 ```
-npm install
+npm ci
 cp .env.example .env
 npm run dev
 ```
