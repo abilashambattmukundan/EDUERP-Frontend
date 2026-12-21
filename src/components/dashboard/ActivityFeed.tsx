@@ -1,0 +1,5 @@
+import {ArrowUpRight,CheckCircle2,Clock3} from "lucide-react";
+import {activity} from "../../data/dashboard";
+import {Avatar} from "../ui/Avatar";
+const colors=["violet","amber","mint","blue"] as const;
+export function ActivityFeed(){return <section className="panel activity-panel"><div className="panel-heading"><div><h3>Recent activity</h3><p>What's happening across your institution</p></div><button className="text-link">View all <ArrowUpRight size={14}/></button></div><div className="activity-list">{activity.map((item,index)=><div className="activity-item" key={item.title}><Avatar name={item.initials} color={colors[index]} size="sm"/><div className="activity-copy"><strong>{item.title}</strong><span>{item.detail}</span></div><time>{item.time}</time></div>)}</div><div className="activity-footer"><CheckCircle2 size={14}/><span>You're all caught up</span><Clock3 size={13}/><small>Updated just now</small></div></section>}
