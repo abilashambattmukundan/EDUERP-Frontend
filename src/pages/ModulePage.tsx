@@ -2,7 +2,7 @@ import {useMemo,useState} from "react";
 import {ArrowUpRight,Plus,Search,ShieldAlert,SlidersHorizontal} from "lucide-react";
 import {useLocation,useOutletContext} from "react-router-dom";
 import {modules} from "../data/modules";
-import {roleLabels,type Role} from "../domain/access";
+import {roleLabels} from "../domain/access";
 import type {ShellContext} from "../components/layout/AppShell";
 import {RecordCreateForm} from "../components/modules/RecordCreateForm";
 import {SectionHeading} from "../components/ui/SectionHeading";
