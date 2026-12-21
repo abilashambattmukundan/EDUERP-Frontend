@@ -32,3 +32,13 @@
 .tenant-state{font-size:8px;color:#6a9c87;background:#edf7f1;border-radius:20px;padding:5px 8px}
 @media(max-width:900px){.platform-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.platform-summary{grid-template-columns:1fr}.platform-tenant-row{gap:8px}.tenant-state{display:none}}
+
+.upgrade-link{display:flex;align-items:center;gap:5px;width:max-content;margin-top:9px;border:0;background:transparent;color:#8273d4;font-size:9px;font-weight:700;text-decoration:none;cursor:pointer}
+.logout-button:disabled,.topbar-branch:disabled,.topbar-user:disabled{opacity:.55;cursor:not-allowed}
+.notice-item{width:100%;text-align:left;border:0;background:transparent;color:inherit;cursor:pointer}
+.notice-item:hover{background:#f8f8ff}
+.notice-item.notice-read{opacity:.62}
+.notice-content{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.notice-body{font-size:9px;color:#929db2}
+.notice-content small{font-size:8px;color:#a0aabd}
+.notice-toolbar button:disabled{opacity:.4;cursor:not-allowed}
