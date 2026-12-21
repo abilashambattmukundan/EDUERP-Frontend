@@ -1,4 +1,4 @@
-import axios,{AxiosError} from "axios";
+import axios from "axios";
 export type ApiFieldError={field:string;message:string};
 export type ApiErrorEnvelope={code?:string;message?:string;fieldErrors?:ApiFieldError[];correlationId?:string;retryable?:boolean};
 export class ApiRequestError extends Error{constructor(message:string,readonly code?:string,readonly fieldErrors:ApiFieldError[]=[],readonly correlationId?:string,readonly retryable=false){super(message);this.name="ApiRequestError"}}
