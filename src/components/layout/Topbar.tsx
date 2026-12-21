@@ -1,0 +1,5 @@
+import {Bell,ChevronDown,Command,Menu,Search} from "lucide-react";
+import {IconButton} from "../ui/IconButton";
+import {Avatar} from "../ui/Avatar";
+type Props={onMenu:()=>void;onSearch:()=>void;onNotifications:()=>void};
+export function Topbar({onMenu,onSearch,onNotifications}:Props){return <header className="topbar"><div className="topbar-left"><IconButton label="Open navigation" className="mobile-menu" onClick={onMenu}><Menu size={19}/></IconButton><div className="breadcrumb"><span>Workspace</span><i>/</i><strong>Overview</strong></div></div><div className="topbar-actions"><button className="search-trigger" onClick={onSearch}><Search size={16}/><span>Search anything...</span><kbd><Command size={11}/> K</kbd></button><button className="topbar-branch"><span className="branch-dot"/> North Campus <ChevronDown size={14}/></button><IconButton label="Notifications" onClick={onNotifications} className="notification-button"><Bell size={18}/><i/></IconButton><span className="topbar-divider"/><button className="topbar-user"><Avatar name="Ananya Menon" size="sm"/><ChevronDown size={14}/></button></div></header>}
