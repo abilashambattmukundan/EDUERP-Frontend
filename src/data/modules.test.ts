@@ -20,7 +20,7 @@ describe("Education ERP requirements catalogue",()=>{
   });
   it("maps every functional module to a stable API resource family",()=>{
     for(const item of modules){
-      expect(moduleApi.resourceFor(item.code)).toMatch(/^\\/[a-z0-9/-]+$/);
+      expect(moduleApi.resourceFor(item.code)).toMatch(new RegExp("^/[a-z0-9/-]+$"));
     }
   });
   it("routes every role to a registered portal or an accessible module",()=>{
