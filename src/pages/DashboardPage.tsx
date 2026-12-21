@@ -1,0 +1,9 @@
+import {ArrowUpRight,Filter,Plus} from "lucide-react";
+import {metrics} from "../data/dashboard";
+import {ActivityFeed} from "../components/dashboard/ActivityFeed";
+import {MetricCard} from "../components/dashboard/MetricCard";
+import {ModulePulse} from "../components/dashboard/ModulePulse";
+import {UpcomingList} from "../components/dashboard/UpcomingList";
+import {WelcomePanel} from "../components/dashboard/WelcomePanel";
+import {Button} from "../components/ui/Button";
+export default function DashboardPage(){return <div className="dashboard-page"><div className="page-toolbar"><div><span className="eyebrow">INSTITUTION OVERVIEW</span><p className="muted">A little progress, every day.</p></div><div className="toolbar-buttons"><Button variant="secondary"><Filter size={15}/> This week</Button><Button><Plus size={15}/> Create new</Button></div></div><WelcomePanel/><div className="metrics-grid">{metrics.map((item,index)=><MetricCard item={item} index={index} key={item.label}/>)}</div><div className="dashboard-grid"><div className="dashboard-main"><ActivityFeed/><ModulePulse/></div><div className="dashboard-side"><UpcomingList/><section className="insight-card"><span className="insight-icon"><ArrowUpRight size={18}/></span><span className="eyebrow">WEEKLY INSIGHT</span><h3>Small steps.<br/><em>Big momentum.</em></h3><p>Attendance is up 1.4% this week. Keep nurturing the habits that help learners thrive.</p><button>View full report <ArrowUpRight size={14}/></button><div className="insight-decoration"/></section></div></div><p className="demo-disclaimer">Illustrative dashboard data · Demo experience · Connect an institution API to display verified records.</p></div>}
