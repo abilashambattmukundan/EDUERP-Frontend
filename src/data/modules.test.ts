@@ -1,6 +1,7 @@
 import {describe,expect,it} from "vitest";
 import {modules} from "./modules";
-import {roles,roleGroups,roleLabels} from "../domain/access";
+import {roles,roleGroups,roleLabels,roleHome} from "../domain/access";
+import {moduleApi} from "../services/moduleApi";
 
 describe("Education ERP requirements catalogue",()=>{
   it("contains all 44 baseline functional modules in stable ID order",()=>{
@@ -16,5 +17,22 @@ describe("Education ERP requirements catalogue",()=>{
   });
   it("provides a label and a role group for every role",()=>{
     for(const role of roles){expect(roleLabels[role]).toBeTruthy();expect(roleGroups[role]).toContain(role);}
+  });
+  it("maps every functional module to a stable API resource family",()=>{
+    for(const item of modules){
+      expect(moduleApi.resourceFor(item.code)).toMatch(/^\\/[a-z0-9/-]+$/);
+    }
+  });
+  it("routes every role to a registered portal or an accessible module",()=>{
+    const portalRoutes=["/","/teacher","/student","/parent","/platform"];
+    for(const role of roles){
+      const target=roleHome[role];
+      expect(target).toBeTruthy();
+      if(!portalRoutes.includes(target)){
+        const module=modules.find(item=>"/"+item.id===target);
+        expect(module,role+" must have a valid home route").toBeTruthy();
+        expect(module?.roles).toContain(role);
+      }
+    }
   });
 });
