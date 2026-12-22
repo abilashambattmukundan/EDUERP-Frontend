@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {calculateProratedPayroll,canAdvanceAdmission,canMoveStudent,canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,canPublishAssignment,canStartLabSession,validateFeePayment,validateStockMovement,canSendCommunication,canTransitionNotification,canIssueCertificate,canSignDocument,canDecideApproval,findTimetableConflicts,validateDateRange,validateEmployeeOnboarding,validateMark,validateRefund,canPublishCalendarEvent,canApproveTransfer,canRecordAlumniContact,canResolveGrievance,canIssueLibraryBook,canDispatchTransport,canAssignAsset,canPublishPlacement,canValidateBackup,canPrepareReport,canCloseAuditFinding,canPrepareEducationAnalytics,canUpdateStudentDevelopment,canSubmitTeacherEvaluation,canStartPhysicalEducationSession} from "./acceptanceRules";
+import {calculateProratedPayroll,canAdvanceAdmission,canMoveStudent,canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,canPublishAssignment,canStartLabSession,validateFeePayment,validateStockMovement,canSendCommunication,canTransitionNotification,canIssueCertificate,canSignDocument,canDecideApproval,findTimetableConflicts,validateDateRange,validateEmployeeOnboarding,validateMark,validateRefund,canPublishCalendarEvent,canApproveTransfer,canRecordAlumniContact,canResolveGrievance,canIssueLibraryBook,canDispatchTransport,canAssignAsset,canPublishPlacement,canValidateBackup,canPrepareReport,canCloseAuditFinding,canPrepareEducationAnalytics,canUpdateStudentDevelopment,canSubmitTeacherEvaluation,canStartPhysicalEducationSession,canApproveEducationalVisit,canConfirmIndustryVisit,canPublishCompetition,canActivateStudentSupport} from "./acceptanceRules";
 describe("Education ERP acceptance rules",()=>{
  it("detects overlapping teacher and room assignments but ignores adjacent slots",()=>{
   const slots=[{id:"a",day:"Mon",start:9,end:10,teacher:"T1",room:"R1"},{id:"b",day:"Mon",start:9.5,end:10.5,teacher:"t1",room:"R2"},{id:"c",day:"Mon",start:10.5,end:11,teacher:"T1",room:"R1"}];
@@ -207,4 +207,25 @@ describe("Education ERP acceptance rules",()=>{
   expect(canStartPhysicalEducationSession("Athletics","Coach-1",false,30,24)).toBe(false);
   expect(canStartPhysicalEducationSession("Athletics","Coach-1",true,30,31)).toBe(false);
   expect(canStartPhysicalEducationSession("","Coach-1",true,30,24)).toBe(false);
+ });
+
+ it("requires visit itinerary and guardian consent when required",()=>{
+  expect(canApproveEducationalVisit("Museum visit","Teacher-1","2027-01-10","2027-01-10",true,true)).toBe(true);
+  expect(canApproveEducationalVisit("Museum visit","Teacher-1","2027-01-10","2027-01-10",true,false)).toBe(false);
+  expect(canApproveEducationalVisit("","Teacher-1","2027-01-10","2027-01-10",false,false)).toBe(false);
+ });
+ it("validates industry partner, learning objective, supervisor and capacity",()=>{
+  expect(canConfirmIndustryVisit("Factory Ltd","Observe production safety","Staff-1",40,32)).toBe(true);
+  expect(canConfirmIndustryVisit("Factory Ltd","Observe production safety","Staff-1",30,32)).toBe(false);
+  expect(canConfirmIndustryVisit("Factory Ltd","","Staff-1",40,32)).toBe(false);
+ });
+ it("requires complete competition details and ordered deadlines",()=>{
+  expect(canPublishCompetition("Annual meet","Athletics","Coach-1","2027-01-05","2027-01-20","2026-12-22")).toBe(true);
+  expect(canPublishCompetition("Annual meet","Athletics","Coach-1","2027-01-25","2027-01-20","2026-12-22")).toBe(false);
+  expect(canPublishCompetition("Annual meet","Athletics","","2027-01-05","2027-01-20","2026-12-22")).toBe(false);
+ });
+ it("requires a consented, owned and reviewable student support plan",()=>{
+  expect(canActivateStudentSupport("STU-1","Attendance concern","Counsellor-1","Weekly mentoring","2027-01-15","2026-12-22",true)).toBe(true);
+  expect(canActivateStudentSupport("STU-1","Attendance concern","Counsellor-1","Weekly mentoring","2027-01-15","2026-12-22",false)).toBe(false);
+  expect(canActivateStudentSupport("STU-1","Attendance concern","","Weekly mentoring","2027-01-15","2026-12-22",true)).toBe(false);
  });
