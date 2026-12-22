@@ -68,8 +68,8 @@ export default function ModulePage(){
  if(!module)return <div className="panel"><h2>Workspace route not found</h2><p>Choose a module from the navigation.</p></div>;
  if(!module.roles.includes(role))return <section className="panel access-denied"><ShieldAlert size={28}/><h2>Access is not available in this demo role</h2><p>{roleLabels[role]} does not have this workspace in the current UI role map. This is only a presentation-level check; enforce authorization on the server for every request.</p></section>;
  const saveRecord=(values:Record<string,string>)=>{
-  if(editing){setRecords(current=>current.map(record=>record.id===editing.id?{...record,values}:record));recordAudit({actor:roleLabels[role],action:"Updated demo record",module:module.name,reference:editing.id});setEditing(null);}
-  else{const id=crypto.randomUUID();setRecords(current=>[{id,values},...current]);recordAudit({actor:roleLabels[role],action:"Created demo record",module:module.name,reference:id});setCreating(false);}
+  if(editing){setRecords(current=>current.map(record=>record.id===editing.id?{...record,values}:record));recordAudit({actor:roleLabels[role],action:"Updated demo record",module:module.name,reference:editing.id});}
+  else{const id=crypto.randomUUID();setRecords(current=>[{id,values},...current]);recordAudit({actor:roleLabels[role],action:"Created demo record",module:module.name,reference:id});}
   setPage(0);
  };
  const exportCsv=()=>{
