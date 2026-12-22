@@ -30,6 +30,8 @@ test("all module workspaces remain within mobile, tablet and desktop viewports",
 test("authentication and representative module screens expose no serious WCAG A/AA axe violations",async({page})=>{
  await page.goto("/auth");
  let results=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+ console.log("AXE AUTH",JSON.stringify(results.violations.map(item=>({id:item.id,nodes:item.nodes.map(node=>({target:node.target,summary:node.failureSummary}))}))));
+ console.log("AXE MODULE",JSON.stringify(results.violations.map(item=>({id:item.id,nodes:item.nodes.map(node=>({target:node.target,summary:node.failureSummary}))}))));
  expect(results.violations.map(item=>({id:item.id,impact:item.impact,nodes:item.nodes.length}))).toEqual([]);
  await page.goto("/edu-001");
  results=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
