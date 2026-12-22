@@ -98,6 +98,6 @@ test("application shell renders styled desktop navigation and functional mobile 
  await expect(sidebar).toHaveClass(/sidebar-mobile-open/);
  await expect.poll(()=>sidebar.evaluate(element=>new DOMMatrix(getComputedStyle(element).transform).m41)).toBe(0);
  await expect(page.locator(".sidebar-backdrop")).toHaveClass(/visible/);
- await page.getByRole("button",{name:"Close navigation"}).click();
+ await page.locator(".sidebar-backdrop").click({position:{x:350,y:400}});
  await expect.poll(()=>sidebar.evaluate(element=>new DOMMatrix(getComputedStyle(element).transform).m41)).toBeLessThan(-100);
 });
