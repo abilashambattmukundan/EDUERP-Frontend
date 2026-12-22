@@ -37,8 +37,8 @@ test("all 44 modules support a complete local create-record journey",async({page
    else await control.fill("Demo "+field.label);
   }
   await dialog.getByRole("button",{name:"Create record",exact:true}).click();
-  await expect(dialog.getByRole("status")).toContainText("Added in this demo session");
-  await dialog.getByRole("button",{name:"Done"}).click();
+  await expect(dialog.locator(".form-success")).toContainText("Added in this demo session");
+  await dialog.locator(".form-success").getByRole("button",{name:"Done"}).click();
   await expect(page.getByText("1 local records")).toBeVisible();
  }
 });
@@ -50,7 +50,7 @@ test("role switcher allows authorized workspace access and denies restricted mod
  await expect(page.getByRole("heading",{name:restricted!.name,exact:true}).first()).toBeVisible();
  await page.getByRole("button",{name:/DEMO PORTAL Institution Admin/i}).click();
  await page.getByRole("menuitem",{name:"Student",exact:true}).click();
- await expect(page.getByRole("button",{name:/Student/})).toBeVisible();
+ await expect(page.getByRole("button",{name:"DEMO PORTAL Student",exact:true})).toBeVisible();
  await page.evaluate(path=>{window.history.pushState({},"",path);window.dispatchEvent(new PopStateEvent("popstate"));},`/${restricted!.id}`);
  await expect(page.getByRole("heading",{name:"Access is not available in this demo role"})).toBeVisible();
 });
