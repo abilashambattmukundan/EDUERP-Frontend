@@ -27,7 +27,7 @@ test("all 44 modules support a complete local create-record journey",async({page
  test.setTimeout(180000);
  await page.goto("/"+modules[0].id);
  const portal=page.getByRole("button",{name:/DEMO PORTAL/});
- if(await portal.count()){await portal.click();const admin=page.getByRole("menuitem",{name:"Institution Admin",exact:true});if(await admin.count())await admin.click();}
+ if(await portal.count()){await portal.click();const admin=page.getByRole("menuitemradio",{name:"Institution Admin",exact:true});if(await admin.count())await admin.click();}
  for(const module of modules){
   await page.goto(`/${module.id}`);
   const create=page.getByRole("button",{name:/Create record/i}).first();
@@ -63,12 +63,12 @@ test("role switcher enforces the configured allow/deny presentation across suppo
   await page.goto(`/${module.id}`);
   if(allowedRole!==baseRole){
    await page.getByRole("button",{name:/DEMO PORTAL/}).click();
-   await page.getByRole("menuitem",{name:roleLabels[allowedRole],exact:true}).click();
+   await page.getByRole("menuitemradio",{name:roleLabels[allowedRole],exact:true}).click();
   }
   await page.evaluate(path=>{window.history.pushState({},"",path);window.dispatchEvent(new PopStateEvent("popstate"));},`/${module.id}`);
   await expect(page.getByRole("heading",{name:module.name,exact:true}).first(),module.code+" allowed role "+allowedRole).toBeVisible();
   await page.getByRole("button",{name:/DEMO PORTAL/}).click();
-  await page.getByRole("menuitem",{name:roleLabels[deniedRole],exact:true}).click();
+  await page.getByRole("menuitemradio",{name:roleLabels[deniedRole],exact:true}).click();
   await expect(page.getByRole("button",{name:/DEMO PORTAL/})).toContainText(roleLabels[deniedRole]);
   await page.evaluate(path=>{window.history.pushState({},"",path);window.dispatchEvent(new PopStateEvent("popstate"));},`/${module.id}`);
   await expect(page.getByRole("heading",{name:"Access is not available in this demo role"}),module.code+" denied role "+deniedRole).toBeVisible();

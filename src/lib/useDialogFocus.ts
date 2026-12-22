@@ -1,4 +1,4 @@
-import {useEffect,useRef} from "react";
+import {useLayoutEffect,useRef} from "react";
 
 const FOCUSABLE_SELECTOR = [
  "a[href]",
@@ -20,15 +20,18 @@ const FOCUSABLE_SELECTOR = [
  */
 export function useDialogFocus<T extends HTMLElement>(open:boolean){
  const dialogRef=useRef<T>(null);
- useEffect(()=>{
+ useLayoutEffect(()=>{
   if(!open)return;
   const previouslyFocused=document.activeElement instanceof HTMLElement?document.activeElement:null;
-  const initialFocusFrame=window.requestAnimationFrame(()=>{
-   const dialog=dialogRef.current;
-   if(!dialog)return;
-   const first=dialog.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
-   (first??dialog).focus();
-  });
+  const dialog=dialogRef.current;
+  if(dialog){
+   const first=Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).find(element=>
+    element.getClientRects().length>0 &&
+    element.getAttribute("aria-hidden")!=="true" &&
+    !element.closest('[aria-hidden="true"]')
+   );
+   (first??dialog).focus({preventScroll:true});
+  }
   const containTabFocus=(event:KeyboardEvent)=>{
    if(event.key!=="Tab")return;
    const dialog=dialogRef.current;
@@ -57,9 +60,8 @@ export function useDialogFocus<T extends HTMLElement>(open:boolean){
   };
   document.addEventListener("keydown",containTabFocus);
   return()=>{
-   window.cancelAnimationFrame(initialFocusFrame);
    document.removeEventListener("keydown",containTabFocus);
-   if(previouslyFocused?.isConnected)previouslyFocused.focus();
+   if(previouslyFocused?.isConnected)previouslyFocused.focus({preventScroll:true});
   };
  },[open]);
  return dialogRef;
