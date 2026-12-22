@@ -446,5 +446,5 @@ test("backup policy requires ownership and restore evidence before local review"
  await page.getByRole("button",{name:"Record restore-test evidence"}).click();
  await expect(page.getByRole("status")).toContainText("no restore was run");
  await expect(page.getByLabel("Policy state")).toHaveValue("Reviewed");
- await expect(page.getByLabel("Restore test")).toHaveValue("Evidence recorded");
+ await expect(page.getByRole("textbox",{name:"Restore test",exact:true})).toHaveValue("Evidence recorded");
 });
