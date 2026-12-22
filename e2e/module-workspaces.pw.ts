@@ -1,5 +1,6 @@
 import {test,expect} from "@playwright/test";
 import {modules} from "../src/data/modules";
+import {roles,roleGroups,roleLabels,type Role} from "../src/domain/access";
 
 for(const module of modules){
  test(`${module.code} ${module.name} opens with usable workspace controls`,async({page})=>{
@@ -50,16 +51,30 @@ test("all 44 modules support a complete local create-record journey",async({page
  }
 });
 
-test("role switcher allows authorized workspace access and denies restricted modules",async({page})=>{
- const restricted=modules.find(module=>module.roles.includes("institution-admin")&&!module.roles.includes("student"));
- expect(restricted,"fixture must include an admin-only module").toBeTruthy();
- await page.goto(`/${restricted!.id}`);
- await expect(page.getByRole("heading",{name:restricted!.name,exact:true}).first()).toBeVisible();
- await page.getByRole("button",{name:/DEMO PORTAL Institution Admin/i}).click();
- await page.getByRole("menuitem",{name:"Student",exact:true}).click();
- await expect(page.getByRole("button",{name:"DEMO PORTAL Student",exact:true})).toBeVisible();
- await page.evaluate(path=>{window.history.pushState({},"",path);window.dispatchEvent(new PopStateEvent("popstate"));},`/${restricted!.id}`);
- await expect(page.getByRole("heading",{name:"Access is not available in this demo role"})).toBeVisible();
+test("role switcher enforces the configured allow/deny presentation across supported module scopes",async({page})=>{
+ test.setTimeout(180000);
+ let covered=0;
+ const baseRole:Role="institution-admin";
+ for(const module of modules){
+  const allowedRole=roles.find(role=>module.roles.includes(role)&&roleGroups[baseRole].includes(role)&&roleGroups[role].some(candidate=>!module.roles.includes(candidate)));
+  if(!allowedRole)continue;
+  const deniedRole=roleGroups[allowedRole].find(candidate=>!module.roles.includes(candidate));
+  if(!deniedRole)continue;
+  await page.goto(`/${module.id}`);
+  if(allowedRole!==baseRole){
+   await page.getByRole("button",{name:/DEMO PORTAL/}).click();
+   await page.getByRole("menuitem",{name:roleLabels[allowedRole],exact:true}).click();
+  }
+  await page.evaluate(path=>{window.history.pushState({},"",path);window.dispatchEvent(new PopStateEvent("popstate"));},`/${module.id}`);
+  await expect(page.getByRole("heading",{name:module.name,exact:true}).first(),module.code+" allowed role "+allowedRole).toBeVisible();
+  await page.getByRole("button",{name:/DEMO PORTAL/}).click();
+  await page.getByRole("menuitem",{name:roleLabels[deniedRole],exact:true}).click();
+  await expect(page.getByRole("button",{name:/DEMO PORTAL/})).toContainText(roleLabels[deniedRole]);
+  await page.evaluate(path=>{window.history.pushState({},"",path);window.dispatchEvent(new PopStateEvent("popstate"));},`/${module.id}`);
+  await expect(page.getByRole("heading",{name:"Access is not available in this demo role"}),module.code+" denied role "+deniedRole).toBeVisible();
+  covered++;
+ }
+ expect(covered,"at least one scoped allow/deny role pair should be exercised").toBeGreaterThan(0);
 });
 test("record create, edit, detail, search, filter and delete journeys work locally",async({page})=>{
  const module=modules.find(item=>item.fields.some(field=>field.name==="stage"&&field.type==="select"))??modules[0];
