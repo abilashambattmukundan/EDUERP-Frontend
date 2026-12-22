@@ -253,3 +253,38 @@ A human reviewer with the actual app in a browser and assistive technology shoul
 **Manual screen-reader and human visual sign-off: not performed and must not be marked complete from automated CI.**
 
 The user requested backend work be deferred. Accordingly, no production claims are made for persistent records, server-side roles, identity, approval enforcement, evidence file custody, report scheduling, backup/restore or delivery integrations. Keep this feature branch separate from `main` pending the user's explicit merge instruction.
+
+### Specialist screen interaction and review capture added
+
+Commit `3dd508c3` adds browser interaction journeys and axe scans for:
+- EDU-003 identity MFA method selection, enrolment preview and session revoke.
+- EDU-029 evidence metadata, review status and activity history.
+- EDU-025 delegation, reasoned approval and decision history.
+- EDU-035 report date validation, configuration preview and CSV download.
+- Axe WCAG 2.1 A/AA checks for the four specialist experiences.
+
+The latest observed failure from the expanded workspace scan was EDU-003 contrast on MFA/session status metadata. Commit `ab7aa6c6` darkens those status labels. Its CI rerun remains pending.
+
+### Visual review evidence capture
+
+- Added `e2e/visual-review.pw.ts` to capture all 44 module workspaces at desktop width and the key identity, approval, investigation, reporting, backup and audit/operations screens at mobile and tablet sizes.
+- Added a CI artifact upload step for Playwright screenshots, traces and review attachments, retained for 14 days.
+- This creates material for human review; it is not itself a human visual sign-off.
+
+### Most recent commits and CI
+
+- `8881d9ae` — table filter contrast remediation.
+- `ab7aa6c6` — MFA/session status contrast remediation.
+- `3dd508c3` — identity, investigation, approval and reporting browser journeys + axe scans.
+- `f8c54a53` — desktop and responsive visual review screenshot capture.
+- `3abd67f2` — CI upload of browser/visual review evidence artifacts.
+- Runs #561–#565 were queued at the last check; they must complete before these latest additions are counted as passing.
+
+### Outstanding human sign-off
+
+The code and CI now provide broad automated evidence, but the following must still be performed by a human reviewer who can see the captured screenshots or run the app:
+- Review the screenshot artifact for clipping, hierarchy, density, truncation, touch target size and state visibility across module families.
+- Test with NVDA + Chrome/Firefox or VoiceOver + Safari; verify headings, landmarks, labels, required/invalid announcements, status messages, tables and dialogs.
+- Record reviewer, browser/OS, assistive technology, date, findings and remediation for each test pass.
+
+Manual sign-off must remain open until those observations are recorded. CI cannot attest to a human screen-reader test or subjective visual quality.
