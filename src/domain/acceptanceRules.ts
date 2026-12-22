@@ -137,3 +137,19 @@ export function canValidateBackup(scope:string,backupDate:string,evidenceVerifie
 export function canPrepareReport(reportType:string,from:string,to:string){
  return !!reportType.trim()&&validateDateRange(from,to);
 }
+
+export function canCloseAuditFinding(control:string,evidence:string,owner:string,remediation:string){
+ return !!control.trim()&&!!evidence.trim()&&!!owner.trim()&&!!remediation.trim();
+}
+export function canPrepareEducationAnalytics(metric:string,cohort:string,from:string,to:string){
+ return !!metric.trim()&&!!cohort.trim()&&validateDateRange(from,to);
+}
+export function canUpdateStudentDevelopment(studentId:string,baseline:number,current:number,target:number,reviewDate:string,now:string){
+ return !!studentId.trim()&&[baseline,current,target].every(Number.isFinite)&&baseline>=0&&current>=0&&target>=0&&target<=100&&validateDateRange(now,reviewDate)&&reviewDate>=now;
+}
+export function canSubmitTeacherEvaluation(teacherId:string,evaluatorId:string,from:string,to:string,rating:number,evidence:string){
+ return !!teacherId.trim()&&!!evaluatorId.trim()&&teacherId.trim()!==evaluatorId.trim()&&validateDateRange(from,to)&&Number.isInteger(rating)&&rating>=1&&rating<=5&&!!evidence.trim();
+}
+export function canStartPhysicalEducationSession(activity:string,coach:string,safetyPassed:boolean,capacity:number,participants:number){
+ return !!activity.trim()&&!!coach.trim()&&safetyPassed&&Number.isInteger(capacity)&&capacity>0&&Number.isInteger(participants)&&participants>0&&participants<=capacity;
+}
