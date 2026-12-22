@@ -9,6 +9,8 @@ import {AcademicFinanceWorkbench} from "../components/modules/AcademicFinanceWor
 import {GovernanceReportingWorkbench} from "../components/modules/GovernanceReportingWorkbench";
 import {ModuleOperationsConsole} from "../components/modules/ModuleOperationsConsole";
 import {AsyncState} from "../components/ui/AsyncState";
+import {PerformanceComplianceWorkbench} from "../components/modules/PerformanceComplianceWorkbench";
+import {VisitsEngagementSupportWorkbench} from "../components/modules/VisitsEngagementSupportWorkbench";
 
 describe("Education ERP requirements catalogue",()=>{
   it("contains all 44 baseline functional modules in stable ID order",()=>{
@@ -54,7 +56,7 @@ describe("Education ERP requirements catalogue",()=>{
       expect(coverage.workflow.length).toBeGreaterThanOrEqual(5);
       expect(coverage.reports.length).toBeGreaterThanOrEqual(3);
     }
-    expect(commonRequirementCoverage).toHaveLength(10);
+    expect(commonRequirementCoverage.map(item=>item.id)).toEqual(Array.from({length:10},(_,index)=>"FR-COM-"+String(index+1).padStart(3,"0")));
   });
   it("provides dedicated domain work areas and lifecycle actions for all 44 modules",()=>{
     expect(Object.keys(domainWorkflowSpecs)).toHaveLength(44);
@@ -68,7 +70,7 @@ describe("Education ERP requirements catalogue",()=>{
       expect(domain.evidence.length).toBeGreaterThan(10);
     }
   });
-  it("registers dedicated academic, finance, governance and reporting UI components",()=>{
+  it("registers specialist workbench components for the final eight module codes",()=>{\n    expect(typeof PerformanceComplianceWorkbench).toBe("function");\n    expect(typeof VisitsEngagementSupportWorkbench).toBe("function");\n    for(const code of ["EDU-036","EDU-037","EDU-038","EDU-039","EDU-040","EDU-041","EDU-042","EDU-043","EDU-044"]){expect(modules.find(item=>item.code===code)).toBeTruthy();}\n  });\n  it("registers dedicated academic, finance, governance and reporting UI components",()=>{
     expect(typeof AcademicFinanceWorkbench).toBe("function");
     expect(typeof GovernanceReportingWorkbench).toBe("function");
     for(const code of ["EDU-011","EDU-012","EDU-014","EDU-015","EDU-019","EDU-020","EDU-024","EDU-025","EDU-029","EDU-035"]){
