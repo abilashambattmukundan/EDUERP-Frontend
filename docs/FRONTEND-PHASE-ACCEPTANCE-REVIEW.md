@@ -442,3 +442,34 @@ The run #600 archive contains desktop screenshots for all 44 modules and mobile/
 Runs #607/#608 (commit `7c999bc6`) were in progress at the last status check. Run #609 will include the corrected mobile drawer assertions. Do not mark the shell correction accepted until a newer CI run with the shell-layout test passes and new screenshots are uploaded.
 
 Human screen-reader and subjective visual review remain Not run; automated screenshot generation and model-side screenshot inspection are supporting evidence, not a human QA sign-off.
+
+## Visual evidence inspection and mobile drawer test correction — 2026-12-23
+
+### Screenshot review performed
+
+Downloaded and inspected the GitHub Actions visual-review artifact from run #615. The artifact contains:
+- 44 full-page desktop workspace captures (1440px viewport).
+- Authentication at 390px mobile and 820px tablet.
+- Identity, approvals, investigations, backup, reporting and operations screens at both mobile and tablet widths.
+- Browser failure screenshot and trace for the mobile drawer case.
+
+Observed visual findings:
+- The standalone authentication screen uses a centered single-column card on mobile; labels, fields, recovery link and security boundary remain visible and legible at the captured 390px width.
+- The sampled investigation, approval and reporting screens stack their panels into one column and keep controls within the 390px viewport. No clipping is visible in the reviewed captures.
+- Full module pages are very long and information-dense on mobile because the overview, workflow workspace, operational workspace, specialist screen, traceability and record table are presented sequentially. This is not horizontal overflow, but it is a usability/density item for product-owner review and possible future progressive disclosure.
+- These are sampled screenshot observations, not a formal visual certification of every state, theme, portal, language or content-length condition.
+
+### Mobile drawer test diagnosis
+
+The failed drawer test clicked the centre of a full-screen backdrop. That point is inside the open sidebar footprint, which correctly sits above the backdrop and intercepted the pointer. The test now clicks the visible backdrop at an x-position outside the drawer and asserts the sidebar transform returns off-canvas using its matrix translation. No CSS z-index change was made because the observed pointer interception was expected overlay layering, not a broken outside-click target.
+
+Commits:
+- `a77d8a4f` and `8305aacc` — transform-state assertions.
+- `dc50e9e6` — verify the drawer returns off-canvas.
+- `1c21467f` — click the exposed backdrop region outside the drawer.
+
+### Current acceptance status
+
+The previous run #620 reported 67 passing browser tests and one failure in the mobile drawer test due to the backdrop click coordinate. The corrected outside-drawer click has been committed; its CI rerun must pass before that test is accepted.
+
+Manual screen-reader acceptance remains open. No NVDA, JAWS or VoiceOver session has been run in this environment. The manual checklist above remains the required sign-off procedure and must be completed by a human tester on supported OS/browser/assistive-technology combinations.
