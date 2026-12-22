@@ -415,3 +415,30 @@ The ten-phase phase matrix should therefore be interpreted as:
 - Human accessibility/visual sign-off: open.
 - Backend and production integrations: deferred by explicit project scope.
 - Release/production sign-off: open until human review and later backend integration.
+
+## Visual evidence inspection and application-shell correction — 2026-12-23
+
+I inspected representative desktop and mobile screenshots from the successful run #600 artifact. The module panels were styled, but the application shell/sidebar/topbar had no corresponding layout rules in `src/styles.css`; the navigation consequently rendered as unstyled links above the workspace in the full-page capture.
+
+Corrected in:
+- `7c999bc6` — restore the desktop app-shell grid, sidebar, navigation groups/links, topbar and responsive mobile drawer/backdrop styles.
+- `8c77e4b8` — add browser checks for desktop sidebar grid/sticky positioning/topbar and mobile drawer opening/closing.
+- `bb69b54e` — assert the mobile off-canvas transform state rather than treating an off-screen but rendered element as hidden.
+
+This was a genuine issue found by inspecting the visual evidence, despite the earlier overflow and axe tests passing. The screenshot artifact from before this fix is not a final visual sign-off. New screenshots after the shell fix need review.
+
+### Visual review artifacts already available
+
+The following successful runs uploaded the Playwright screenshot archive:
+- [Run #597 screenshots](https://github.com/abilashkannan155/EDUERP-Frontend/actions/runs/51144868574/artifacts/17584277832)
+- [Run #598 screenshots](https://github.com/abilashkannan155/EDUERP-Frontend/actions/runs/51144883837/artifacts/17582828978)
+- [Run #599 screenshots](https://github.com/abilashkannan155/EDUERP-Frontend/actions/runs/51144904531/artifacts/17583881731)
+- [Run #600 screenshots](https://github.com/abilashkannan155/EDUERP-Frontend/actions/runs/51144920006/artifacts/17584248029)
+
+The run #600 archive contains desktop screenshots for all 44 modules and mobile/tablet captures for the core specialist screens. It predates the shell CSS correction above.
+
+### Current validation after shell correction
+
+Runs #607/#608 (commit `7c999bc6`) were in progress at the last status check. Run #609 will include the corrected mobile drawer assertions. Do not mark the shell correction accepted until a newer CI run with the shell-layout test passes and new screenshots are uploaded.
+
+Human screen-reader and subjective visual review remain Not run; automated screenshot generation and model-side screenshot inspection are supporting evidence, not a human QA sign-off.
