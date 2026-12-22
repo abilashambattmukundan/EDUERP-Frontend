@@ -579,3 +579,13 @@ html,body,#root{width:100%;max-width:100%;overflow-x:hidden}
 .auth-form-card input::placeholder{color:#667085;opacity:1}
 .auth-form-card .auth-mobile-mark{color:#51439a}
 .auth-form-card .auth-boundary svg{color:#51439a}
+
+/* Final viewport containment and predictable responsive sizing */
+*,*::before,*::after{box-sizing:border-box}
+html,body,#root{min-width:0;width:100%;max-width:100%;overflow-x:clip}
+.auth-experience{width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);overflow-x:clip}
+.auth-brand,.auth-form-wrap,.auth-form-card{min-width:0;max-width:100%}
+.auth-form-wrap{padding-inline:clamp(12px,3vw,32px)}
+.auth-brand{padding-inline:clamp(24px,5vw,72px)}
+@media(max-width:760px){.auth-experience{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0}.auth-form-wrap{width:100%;padding:16px}.auth-form-card{width:100%;max-width:420px;margin-inline:auto}.auth-input{min-width:0}.auth-input input{width:0}}
+@media(min-width:761px) and (max-width:900px){.auth-experience{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.auth-form-wrap{padding:16px}.auth-brand{padding:24px}}
