@@ -94,7 +94,7 @@ export function canSendCommunication(subject:string,body:string,audience:string,
 export type NotificationState="Draft"|"Queued"|"Delivered"|"Failed"|"Retrying"|"Escalated";
 export function canTransitionNotification(current:NotificationState,next:NotificationState,retryCount:number){
  const allowed:Record<NotificationState,NotificationState[]>={Draft:["Queued"],Queued:["Delivered","Failed"],Delivered:[],Failed:["Retrying","Escalated"],Retrying:["Delivered","Failed","Escalated"],Escalated:[]};
- return allowed[current].includes(next)&&Number.isInteger(retryCount)&&retryCount>=0&&retryCount<=5&&((next!=="Retrying"&&next!=="Escalated")||retryCount>0);
+ return allowed[current].includes(next)&&Number.isInteger(retryCount)&&retryCount>=0&&retryCount<=5&&(next!=="Retrying"||retryCount<5)&&(next!=="Escalated"||retryCount>0);
 }
 export function canIssueCertificate(studentId:string,certificateType:string,eligibilityApproved:boolean,verificationCode:string){
  return !!studentId.trim()&&!!certificateType.trim()&&eligibilityApproved&&/^[A-Z0-9-]{6,32}$/.test(verificationCode);
