@@ -53,7 +53,7 @@ export function validateEmployeeOnboarding(input:{employeeCode:string;joiningDat
 
 export type GuardianVerification="Pending"|"Verified"|"Rejected"|"Revoked";
 export function canSetGuardianVerification(next:GuardianVerification,relationship:string,contact:string,consent:"Not requested"|"Pending"|"Granted"|"Withdrawn"){
- if(next==="Verified")return !!relationship.trim()&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)&&consent==="Granted";
+ if(next==="Verified")return !!relationship.trim()&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.trim())&&consent==="Granted";
  if(next==="Revoked")return true;
  return next==="Pending"||next==="Rejected";
 }
