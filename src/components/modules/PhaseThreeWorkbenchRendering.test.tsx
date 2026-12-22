@@ -3,6 +3,7 @@ import {MemoryRouter} from "react-router-dom";
 import {PhaseDeliveryCenter} from "../dashboard/PhaseDeliveryCenter";
 import {RecordDetailPanel} from "./RecordDetailPanel";
 import {InstitutionIdentityWorkbench} from "./InstitutionIdentityWorkbench";
+import {OperationsControlWorkbench} from "./OperationsControlWorkbench";
 import {renderToStaticMarkup} from "react-dom/server";
 import {describe,expect,it} from "vitest";
 import {modules} from "../../data/modules";
@@ -36,6 +37,21 @@ const specialistWorkbenches=[
 ];
 
 describe("Phase 3 specialist workbench rendering",()=>{
+ it("renders investigation, approval, report, backup and incident consoles for their module routes",()=>{
+  const cases=[
+   ["EDU-029","Investigation evidence & case history","Evidence register","Case activity history"],
+   ["EDU-025","Approval routing & delegation","Decision history","Record delegation"],
+   ["EDU-035","Report preview & schedule","Build report preview","Export configuration CSV"],
+   ["EDU-034","Backup policy & restore evidence","Recovery acceptance checklist","Record restore-test evidence"],
+   ["EDU-036","Incident register","Create incident","Advance incident state"]
+  ];
+  for(const [code,...labels] of cases){
+   const module=modules.find(item=>item.code===code);
+   expect(module).toBeTruthy();
+   const markup=renderToStaticMarkup(createElement(OperationsControlWorkbench,{module:module!}));
+   for(const label of labels)expect(markup,code+" "+label).toContain(label);
+  }
+ });
  it("renders MFA enrollment and session management controls in the identity workbench",()=>{
   const identity=modules.find(module=>module.code==="EDU-003");
   expect(identity).toBeTruthy();
