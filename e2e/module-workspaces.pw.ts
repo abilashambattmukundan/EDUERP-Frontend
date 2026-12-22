@@ -50,7 +50,8 @@ test("role switcher allows authorized workspace access and denies restricted mod
  await expect(page.getByRole("heading",{name:restricted!.name,exact:true}).first()).toBeVisible();
  await page.getByRole("button",{name:/DEMO PORTAL Institution Admin/i}).click();
  await page.getByRole("menuitem",{name:"Student",exact:true}).click();
- await page.goto(`/${restricted!.id}`);
+ await expect(page.getByRole("button",{name:/Student/})).toBeVisible();
+ await page.evaluate(path=>{window.history.pushState({},"",path);window.dispatchEvent(new PopStateEvent("popstate"));},`/${restricted!.id}`);
  await expect(page.getByRole("heading",{name:"Access is not available in this demo role"})).toBeVisible();
 });
 test("record create, edit, detail, search, filter and delete journeys work locally",async({page})=>{
