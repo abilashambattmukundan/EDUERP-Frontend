@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {calculateProratedPayroll,canAdvanceAdmission,canMoveStudent,findTimetableConflicts,validateDateRange,validateEmployeeOnboarding,validateMark,validateRefund} from "./acceptanceRules";
+import {calculateProratedPayroll,canAdvanceAdmission,canMoveStudent,canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,findTimetableConflicts,validateDateRange,validateEmployeeOnboarding,validateMark,validateRefund} from "./acceptanceRules";
 describe("Education ERP acceptance rules",()=>{
  it("detects overlapping teacher and room assignments but ignores adjacent slots",()=>{
   const slots=[{id:"a",day:"Mon",start:9,end:10,teacher:"T1",room:"R1"},{id:"b",day:"Mon",start:9.5,end:10.5,teacher:"t1",room:"R2"},{id:"c",day:"Mon",start:10.5,end:11,teacher:"T1",room:"R1"}];
@@ -40,5 +40,32 @@ describe("Education ERP acceptance rules",()=>{
   expect(validateEmployeeOnboarding({employeeCode:"",joiningDate:"2026-06-01",requiredDocuments,verifiedDocuments:requiredDocuments})).toBe(false);
   expect(validateEmployeeOnboarding({employeeCode:"EMP-1",joiningDate:"2026-02-30",requiredDocuments,verifiedDocuments:requiredDocuments})).toBe(false);
   expect(validateEmployeeOnboarding({employeeCode:"EMP-1",joiningDate:"2026-06-01",requiredDocuments,verifiedDocuments:["Identity proof"]})).toBe(false);
+ });
+
+ it("requires consent and contact details before guardian verification",()=>{
+  expect(canSetGuardianVerification("Verified","Mother","parent@example.test","Granted")).toBe(true);
+  expect(canSetGuardianVerification("Verified","Mother","invalid","Granted")).toBe(false);
+  expect(canSetGuardianVerification("Verified","Mother","parent@example.test","Pending")).toBe(false);
+  expect(canSetGuardianVerification("Revoked","","","Withdrawn")).toBe(true);
+ });
+ it("enforces attendance session submission, correction and lock transitions",()=>{
+  expect(canTransitionAttendance("Open","Submitted",true)).toBe(true);
+  expect(canTransitionAttendance("Open","Submitted",false)).toBe(false);
+  expect(canTransitionAttendance("Submitted","Correction review",true,"Wrong register")).toBe(true);
+  expect(canTransitionAttendance("Submitted","Correction review",true,"")).toBe(false);
+  expect(canTransitionAttendance("Submitted","Locked",true)).toBe(true);
+ });
+ it("requires an identified device and future expiry for QR credential preparation",()=>{
+  expect(canIssueQrCredential("STU-1","KIOSK-1","2026-12-23","2026-12-22")).toBe(true);
+  expect(canIssueQrCredential("STU-1","","2026-12-23","2026-12-22")).toBe(false);
+  expect(canIssueQrCredential("STU-1","KIOSK-1","2026-12-22","2026-12-22")).toBe(false);
+ });
+ it("requires valid marks and moderation evidence before result approval",()=>{
+  expect(canTransitionResult("Draft","Submitted",80,100)).toBe(true);
+  expect(canTransitionResult("Submitted","Moderated",80,100,"Verified script")).toBe(true);
+  expect(canTransitionResult("Submitted","Moderated",80,100,"")).toBe(false);
+  expect(canTransitionResult("Moderated","Approved",101,100,"Reviewed")).toBe(false);
+  expect(canTransitionResult("Approved","Published",80,100)).toBe(true);
+  expect(canTransitionResult("Draft","Published",80,100)).toBe(false);
  });
 });
