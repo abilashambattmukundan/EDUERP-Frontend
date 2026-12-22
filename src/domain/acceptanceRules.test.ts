@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {calculateProratedPayroll,canAdvanceAdmission,canMoveStudent,canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,canPublishAssignment,canStartLabSession,validateFeePayment,validateStockMovement,findTimetableConflicts,validateDateRange,validateEmployeeOnboarding,validateMark,validateRefund} from "./acceptanceRules";
+import {calculateProratedPayroll,canAdvanceAdmission,canMoveStudent,canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,canPublishAssignment,canStartLabSession,validateFeePayment,validateStockMovement,canSendCommunication,canTransitionNotification,canIssueCertificate,canSignDocument,canDecideApproval,findTimetableConflicts,validateDateRange,validateEmployeeOnboarding,validateMark,validateRefund} from "./acceptanceRules";
 describe("Education ERP acceptance rules",()=>{
  it("detects overlapping teacher and room assignments but ignores adjacent slots",()=>{
   const slots=[{id:"a",day:"Mon",start:9,end:10,teacher:"T1",room:"R1"},{id:"b",day:"Mon",start:9.5,end:10.5,teacher:"t1",room:"R2"},{id:"c",day:"Mon",start:10.5,end:11,teacher:"T1",room:"R1"}];
@@ -93,5 +93,36 @@ describe("Education ERP acceptance rules",()=>{
   expect(validateFeePayment(18000,10000,8001)).toBe(false);
   expect(validateFeePayment(18000,18000,1)).toBe(false);
   expect(validateFeePayment(18000,10000,0)).toBe(false);
+ });
+
+ it("validates communication content, audience and schedule",()=>{
+  expect(canSendCommunication("Meeting","Join at 10","Grade 8","2026-12-24","2026-12-22")).toBe(true);
+  expect(canSendCommunication("","Join at 10","Grade 8","2026-12-24","2026-12-22")).toBe(false);
+  expect(canSendCommunication("Meeting","Join at 10","Grade 8","2026-12-21","2026-12-22")).toBe(false);
+ });
+ it("bounds notification retries and permits only valid delivery transitions",()=>{
+  expect(canTransitionNotification("Queued","Delivered",0)).toBe(true);
+  expect(canTransitionNotification("Failed","Retrying",1)).toBe(true);
+  expect(canTransitionNotification("Failed","Retrying",5)).toBe(false);
+  expect(canTransitionNotification("Delivered","Retrying",1)).toBe(false);
+  expect(canTransitionNotification("Failed","Escalated",1)).toBe(true);
+ });
+ it("requires approved eligibility and valid reference before certificate issuance",()=>{
+  expect(canIssueCertificate("STU-1","Bonafide",true,"EDU-26-001A")).toBe(true);
+  expect(canIssueCertificate("STU-1","Bonafide",false,"EDU-26-001A")).toBe(false);
+  expect(canIssueCertificate("","Bonafide",true,"EDU-26-001A")).toBe(false);
+  expect(canIssueCertificate("STU-1","Bonafide",true,"bad")).toBe(false);
+ });
+ it("requires a non-public versioned document and named signer for signing",()=>{
+  expect(canSignDocument("Confidential","1.0","Registrar",true)).toBe(true);
+  expect(canSignDocument("Public","1.0","Registrar",true)).toBe(false);
+  expect(canSignDocument("Restricted","1.0","",true)).toBe(false);
+  expect(canSignDocument("Internal","1.0","Registrar",false)).toBe(false);
+ });
+ it("enforces independent approver and reason for decisions",()=>{
+  expect(canDecideApproval("Pending","Approved","Policy checked","principal","teacher")).toBe(true);
+  expect(canDecideApproval("Pending","Rejected","","principal","teacher")).toBe(false);
+  expect(canDecideApproval("Pending","Approved","Looks good","teacher","teacher")).toBe(false);
+  expect(canDecideApproval("Approved","Rejected","Reason","principal","teacher")).toBe(false);
  });
 });
