@@ -335,3 +335,34 @@ test("incident register creates and advances a local incident",async({page})=>{
  await incident.getByRole("button",{name:"Advance incident state"}).click();
  await expect(incident).toContainText("Investigating");
 });
+
+
+test("module section tabs support ArrowLeft, ArrowRight, Home and End with roving focus",async({page})=>{
+ await page.goto("/edu-001");
+ const tabs=page.getByRole("tablist",{name:"Institution Management sections"});
+ const overview=tabs.getByRole("tab",{name:"Overview"});
+ const workflows=tabs.getByRole("tab",{name:"Workflows"});
+ const requirements=tabs.getByRole("tab",{name:"Requirements"});
+ await overview.focus();
+ await page.keyboard.press("ArrowLeft");
+ await expect(requirements).toBeFocused();
+ await expect(requirements).toHaveAttribute("aria-selected","true");
+ await page.keyboard.press("Home");
+ await expect(overview).toBeFocused();
+ await expect(overview).toHaveAttribute("aria-selected","true");
+ await page.keyboard.press("ArrowRight");
+ await expect(workflows).toBeFocused();
+ await expect(workflows).toHaveAttribute("aria-selected","true");
+ await page.keyboard.press("End");
+ await expect(requirements).toBeFocused();
+});
+
+test("module workflow input state is preserved while moving between sections",async({page})=>{
+ await page.goto("/edu-002");
+ await openWorkflows(page);
+ const body=page.getByRole("textbox",{name:"Page content",exact:true});
+ await body.fill("Unsaved draft text must remain while the user reviews records.");
+ await page.getByRole("tab",{name:"Records"}).click();
+ await page.getByRole("tab",{name:"Workflows"}).click();
+ await expect(page.getByRole("textbox",{name:"Page content",exact:true})).toHaveValue("Unsaved draft text must remain while the user reviews records.");
+});
