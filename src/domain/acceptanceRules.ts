@@ -28,3 +28,24 @@ export function validateDateRange(from:string,to:string){
  const isRealDate=(value:string)=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const [year,month,day]=value.split("-").map(Number);const date=new Date(Date.UTC(year,month-1,day));return date.getUTCFullYear()===year&&date.getUTCMonth()===month-1&&date.getUTCDate()===day;};
  return isRealDate(from)&&isRealDate(to)&&from<=to;
 }
+
+export type AdmissionStage="Enquiry"|"Application"|"Documents"|"Eligibility"|"Review"|"Offer"|"Accepted"|"Enrolled"|"Declined";
+const admissionNext:Record<AdmissionStage,AdmissionStage[]>={Enquiry:["Application","Declined"],Application:["Documents","Declined"],Documents:["Eligibility","Declined"],Eligibility:["Review","Declined"],Review:["Offer","Declined"],Offer:["Accepted","Declined"],Accepted:["Enrolled"],Enrolled:[],Declined:[]};
+export function canAdvanceAdmission(current:AdmissionStage,next:AdmissionStage,requirements:{applicantName:string;guardianContact:string;documentsVerified:boolean;eligible:boolean;offerAccepted:boolean}){
+ if(!admissionNext[current].includes(next))return false;
+ if(next==="Application"&&(!requirements.applicantName.trim()||!requirements.guardianContact.trim()))return false;
+ if(next==="Eligibility"&&!requirements.documentsVerified)return false;
+ if(next==="Review"&&!requirements.eligible)return false;
+ if(next==="Enrolled"&&!requirements.offerAccepted)return false;
+ return true;
+}
+export type StudentLifecycle="Active"|"On leave"|"Transferred"|"Withdrawn"|"Graduated";
+export function canMoveStudent(current:StudentLifecycle,next:StudentLifecycle,reason:string,hasDestination=false){
+ if(current!=="Active"||!reason.trim()||current===next)return false;
+ if(next==="Transferred")return hasDestination;
+ return ["On leave","Withdrawn","Graduated"].includes(next);
+}
+export function validateEmployeeOnboarding(input:{employeeCode:string;joiningDate:string;requiredDocuments:string[];verifiedDocuments:string[]}){
+ const validDate=validateDateRange(input.joiningDate,input.joiningDate);
+ return input.employeeCode.trim().length>0&&validDate&&input.requiredDocuments.length>0&&input.requiredDocuments.every(document=>input.verifiedDocuments.includes(document));
+}
