@@ -18,6 +18,20 @@ A modular, responsive glassmorphism Education ERP frontend mapped to the Educati
 - PWA manifest, app icon, service worker and offline fallback. API requests are never cached by the service worker.
 - GitHub Actions dependency audit, Vitest tests, TypeScript typecheck and production build.
 
+
+## Dedicated workflow interfaces added
+
+The module workspace now mounts additional domain-specific UI for the highest-risk academic and finance workflows:
+
+- **Timetable (EDU-011):** draft slot creation and overlapping teacher/room detection.
+- **Attendance (EDU-012):** session register status editing and reason-required correction request preparation.
+- **Examinations (EDU-014):** question-bank draft creation and review-state tracking.
+- **Results (EDU-015):** marks entry bounds and moderation exception review.
+- **Fees (EDU-019):** sample fee ledger, student balance calculation, refund amount/reference validation and reconciliation review prompt.
+- **Payroll (EDU-020):** prorated gross, deductions and estimated net-pay calculation preview.
+
+These controls intentionally operate on local sample state only. They do not submit attendance, publish timetable or marks, approve refunds, contact a payment gateway, reconcile bank settlements or pay employees. They are frontend workflow prototypes pending confirmed server contracts.
+
 ## Run locally
 
 ```bash
