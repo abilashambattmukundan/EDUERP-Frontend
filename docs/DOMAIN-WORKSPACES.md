@@ -41,3 +41,25 @@ Each domain integration must use a versioned API contract, authenticated actor c
 A Vitest coverage test asserts that all 44 SRS module codes have a domain specification with at least four work areas, four actions, three lifecycle states and an evidence description. Existing module and role mapping tests remain in place.
 
 CI is triggered on the feature branch for the latest commit. Browser-based acceptance, keyboard-only workflows, assistive-technology checks and live API contract tests remain separate release gates and must be run before claiming full SRS completion.
+
+## Additional dedicated UI prototypes
+
+The module route now also renders domain-specific components for:
+- EDU-011 timetable draft slots and teacher/room overlap detection;
+- EDU-012 attendance register edits and reason-required correction preparation;
+- EDU-014 question-bank draft management;
+- EDU-015 marks validation and moderation exception review;
+- EDU-019 fee ledger sample balances, refund amount/reference validation and reconciliation review;
+- EDU-020 prorated payroll arithmetic preview;
+- EDU-024 document classification/version metadata and signature-state preview;
+- EDU-025 reason-required approval decision preview;
+- EDU-029 case triage, search and investigator assignment preview;
+- EDU-035 report-definition filters and parameter preview.
+
+The additional screens use illustrative local sample data. They are not production domain services and must not be used for actual institutional records or transactions.
+
+## Current release gate
+
+The connected repository list contains EDUERP-Frontend but no EDUERP backend repository. The frontend's existing module API resource map is illustrative and must not be treated as an agreed contract. A backend repository or published OpenAPI document is required to implement and validate authentication, tenant-scoped authorization, persistence and transaction flows.
+
+The latest additions have been committed to the feature branch, but the CI run lookup did not return a workflow run for the latest head. Do not treat the previous successful run as validation of these new components. Run the repository CI and browser/accessibility suite against the latest branch head before considering this pass validated.
