@@ -408,3 +408,43 @@ test("employee onboarding cannot pass until every mandatory evidence item is che
  await page.getByRole("button",{name:"Validate onboarding readiness"}).click();
  await expect(page.getByRole("status")).toContainText("Employee onboarding checklist ready for HR review");
 });
+
+
+test("document file staging validates type and records metadata without uploading",async({page})=>{
+ await page.goto("/edu-024");
+ await openWorkflows(page);
+ const fileInput=page.getByLabel("Document file (PDF, DOCX, XLSX, JPG or PNG)");
+ await fileInput.setInputFiles({
+  name:"student-policy.pdf",
+  mimeType:"application/pdf",
+  buffer:Buffer.from("%PDF-1.4 local preview fixture")
+ });
+ await expect(page.getByRole("status")).toContainText("student-policy.pdf selected");
+ await page.getByRole("button",{name:"Attach file metadata"}).click();
+ await expect(page.getByRole("status")).toContainText("file was not uploaded");
+ const row=page.locator(".domain-domain-table tbody tr").filter({hasText:"Student conduct policy"});
+ await expect(row).toContainText("student-policy.pdf");
+ await fileInput.setInputFiles({
+  name:"unsafe-script.exe",
+  mimeType:"application/octet-stream",
+  buffer:Buffer.from("not an executable")
+ });
+ await expect(page.getByRole("status")).toContainText("Choose a non-empty PDF, DOCX, XLSX or image file up to 15 MB");
+ await expect(page.getByRole("button",{name:"Attach file metadata"})).toBeDisabled();
+});
+
+test("backup policy requires ownership and restore evidence before local review",async({page})=>{
+ await page.goto("/edu-034");
+ await openWorkflows(page);
+ await page.getByRole("button",{name:"Prepare policy"}).click();
+ await expect(page.getByRole("status")).toContainText("Backup policy and responsible operator are required");
+ await page.getByLabel("Backup policy").fill("Daily encrypted tenant backup");
+ await page.getByLabel("Responsible operator").fill("Platform Operations");
+ await page.getByRole("button",{name:"Prepare policy"}).click();
+ await expect(page.getByRole("status")).toContainText("Backup policy draft prepared locally");
+ await page.getByLabel("Restore-test evidence reference").fill("RESTORE-DRILL-2026-014");
+ await page.getByRole("button",{name:"Record restore-test evidence"}).click();
+ await expect(page.getByRole("status")).toContainText("no restore was run");
+ await expect(page.getByLabel("Policy state")).toHaveValue("Reviewed");
+ await expect(page.getByLabel("Restore test")).toHaveValue("Evidence recorded");
+});
