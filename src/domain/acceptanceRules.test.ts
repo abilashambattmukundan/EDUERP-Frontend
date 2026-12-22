@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {calculateProratedPayroll,canAdvanceAdmission,canMoveStudent,canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,canPublishAssignment,canStartLabSession,validateFeePayment,validateStockMovement,canSendCommunication,canTransitionNotification,canIssueCertificate,canSignDocument,canDecideApproval,findTimetableConflicts,validateDateRange,validateEmployeeOnboarding,validateMark,validateRefund} from "./acceptanceRules";
+import {calculateProratedPayroll,canAdvanceAdmission,canMoveStudent,canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,canPublishAssignment,canStartLabSession,validateFeePayment,validateStockMovement,canSendCommunication,canTransitionNotification,canIssueCertificate,canSignDocument,canDecideApproval,findTimetableConflicts,validateDateRange,validateEmployeeOnboarding,validateMark,validateRefund,canPublishCalendarEvent,canApproveTransfer,canRecordAlumniContact,canResolveGrievance,canIssueLibraryBook} from "./acceptanceRules";
 describe("Education ERP acceptance rules",()=>{
  it("detects overlapping teacher and room assignments but ignores adjacent slots",()=>{
   const slots=[{id:"a",day:"Mon",start:9,end:10,teacher:"T1",room:"R1"},{id:"b",day:"Mon",start:9.5,end:10.5,teacher:"t1",room:"R2"},{id:"c",day:"Mon",start:10.5,end:11,teacher:"T1",room:"R1"}];
@@ -126,3 +126,30 @@ describe("Education ERP acceptance rules",()=>{
   expect(canDecideApproval("Approved","Rejected","Reason","principal","teacher")).toBe(false);
  });
 });
+
+ it("validates academic calendar publication and date ranges",()=>{
+  expect(canPublishCalendarEvent("Parent meeting","Grade 8","2026-12-28","2026-12-28","2026-12-22")).toBe(true);
+  expect(canPublishCalendarEvent("","Grade 8","2026-12-28","2026-12-28","2026-12-22")).toBe(false);
+  expect(canPublishCalendarEvent("Meeting","Grade 8","2026-12-29","2026-12-28","2026-12-22")).toBe(false);
+  expect(canPublishCalendarEvent("Meeting","Grade 8","2026-12-20","2026-12-21","2026-12-22")).toBe(false);
+ });
+ it("requires complete student transfer details",()=>{
+  expect(canApproveTransfer("STU-1","North Campus","Relocation")).toBe(true);
+  expect(canApproveTransfer("","North Campus","Relocation")).toBe(false);
+  expect(canApproveTransfer("STU-1","","Relocation")).toBe(false);
+ });
+ it("requires explicit consent for alumni outreach",()=>{
+  expect(canRecordAlumniContact("Asha","asha@example.edu",true)).toBe(true);
+  expect(canRecordAlumniContact("Asha","bad-email",true)).toBe(false);
+  expect(canRecordAlumniContact("Asha","asha@example.edu",false)).toBe(false);
+ });
+ it("requires an assigned grievance owner and a resolution note to close",()=>{
+  expect(canResolveGrievance("GRV-1","Safety concern","Officer","Reviewed and corrected",true)).toBe(true);
+  expect(canResolveGrievance("GRV-1","Safety concern","Officer","",true)).toBe(false);
+  expect(canResolveGrievance("GRV-1","Safety concern","","",false)).toBe(false);
+ });
+ it("prevents library issue without a valid available copy",()=>{
+  expect(canIssueLibraryBook("Biology","STU-1",1)).toBe(true);
+  expect(canIssueLibraryBook("Biology","STU-1",0)).toBe(false);
+  expect(canIssueLibraryBook("Biology","",2)).toBe(false);
+ });
