@@ -130,6 +130,8 @@ describe("Education ERP acceptance rules",()=>{
   expect(canDecideApproval("Pending","Approved","Policy checked","principal","teacher ")).toBe(true);
   expect(canDecideApproval("Pending","Rejected","","principal","teacher")).toBe(false);
   expect(canDecideApproval("Pending","Approved","Looks good","teacher","teacher")).toBe(false);
+  expect(canDecideApproval("Pending","Approved","Looks good","principal"," ")).toBe(false);
+  expect(canDecideApproval("Pending","Approved","Looks good"," ","teacher")).toBe(false);
   expect(canDecideApproval("Approved","Rejected","Reason","principal","teacher")).toBe(false);
  });
 });
@@ -261,11 +263,14 @@ describe("Institution, CMS, identity, access and academic setup acceptance rules
  });
  it("requires valid scoped access policy and independent approver",()=>{
   expect(validateAccessPolicy("Student read","student.profile.read","Class","teacher","admin")).toBe(true);
+  expect(validateAccessPolicy("Student read"," student.profile.read ","Class","teacher","admin")).toBe(true);
+  expect(validateAccessPolicy("Student read","student.profile.read","Class"," ","admin")).toBe(false);
   expect(validateAccessPolicy("Student read","student profile","Class","teacher","admin")).toBe(false);
   expect(validateAccessPolicy("Student read","student.profile.read","Class","teacher","teacher")).toBe(false);
  });
  it("validates curriculum code and positive integer capacity",()=>{
   expect(validateCurriculum("BSc","BIO-101","Biology","Semester 1",60)).toBe(true);
+  expect(validateCurriculum("BSc"," bio-101 ","Biology","Semester 1",60)).toBe(true);
   expect(validateCurriculum("BSc","bad code","Biology","Semester 1",60)).toBe(false);
   expect(validateCurriculum("BSc","BIO-101","Biology","Semester 1",0)).toBe(false);
   expect(validateCurriculum("BSc","BIO-101","Biology","Semester 1",1.5)).toBe(false);
