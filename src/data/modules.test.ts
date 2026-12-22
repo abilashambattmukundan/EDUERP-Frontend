@@ -3,6 +3,7 @@ import {modules} from "./modules";
 import {roles,roleGroups,roleLabels,roleHome} from "../domain/access";
 import {moduleApi} from "../services/moduleApi";
 import {moduleWorkspaceConfig} from "../components/modules/ModuleWorkspacePanel";
+import {moduleRequirementCoverage,commonRequirementCoverage} from "./requirementCoverage";
 
 describe("Education ERP requirements catalogue",()=>{
   it("contains all 44 baseline functional modules in stable ID order",()=>{
@@ -35,6 +36,19 @@ describe("Education ERP requirements catalogue",()=>{
         expect(module?.roles).toContain(role);
       }
     }
+  });
+  it("maps screens, actions, validations, workflows and reports for all 44 SRS modules",()=>{
+    expect(Object.keys(moduleRequirementCoverage)).toHaveLength(44);
+    for(const item of modules){
+      const coverage=moduleRequirementCoverage[item.code];
+      expect(coverage,item.code+" requirement map").toBeTruthy();
+      expect(coverage.screens.length).toBeGreaterThanOrEqual(5);
+      expect(coverage.actions.length).toBeGreaterThanOrEqual(5);
+      expect(coverage.validations.length).toBeGreaterThanOrEqual(4);
+      expect(coverage.workflow.length).toBeGreaterThanOrEqual(5);
+      expect(coverage.reports.length).toBeGreaterThanOrEqual(3);
+    }
+    expect(commonRequirementCoverage).toHaveLength(10);
   });
   it("provides a tailored operational workspace for every module",()=>{
     expect(Object.keys(moduleWorkspaceConfig)).toHaveLength(44);
