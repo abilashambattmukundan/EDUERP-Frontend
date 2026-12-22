@@ -4,12 +4,10 @@ import type {EducationModule} from "../../data/modules";
 import {validateInstitutionSetup,validateCmsDraft,validateIdentityInvitation,canActivateIdentity,validateAccessPolicy,validateCurriculum} from "../../domain/acceptanceRules";
 
 type Props={module:EducationModule};
-const today="2026-12-22";
-const emailOk=(value:string)=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
-const validRange=(from:string,to:string)=>!!from&&!!to&&from<=to;
 
 export function InstitutionIdentityWorkbench({module}:Props){
  const [notice,setNotice]=useState("");
+ const today=(()=>{const date=new Date();return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");})();
  const [institution,setInstitution]=useState("Northstar Academy");
  const [code,setCode]=useState("NSA-001");
  const [branch,setBranch]=useState("North Campus");
