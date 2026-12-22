@@ -98,7 +98,7 @@ export function canTransitionNotification(current:NotificationState,next:Notific
  return allowed[current].includes(next)&&Number.isInteger(retryCount)&&retryCount>=0&&retryCount<=5&&(next!=="Retrying"||retryCount<5)&&(next!=="Escalated"||retryCount>0);
 }
 export function canIssueCertificate(studentId:string,certificateType:string,eligibilityApproved:boolean,verificationCode:string){
- return !!studentId.trim()&&!!certificateType.trim()&&eligibilityApproved&&/^[A-Z0-9-]{6,32}$/.test(verificationCode);
+ return !!studentId.trim()&&!!certificateType.trim()&&eligibilityApproved&&/^[A-Z0-9-]{6,32}$/.test(verificationCode.trim());
 }
 export function canSignDocument(classification:"Public"|"Internal"|"Confidential"|"Restricted",version:string,signer:string,signatureRequested:boolean){
  return !!version.trim()&&!!signer.trim()&&signatureRequested&&classification!=="Public";
