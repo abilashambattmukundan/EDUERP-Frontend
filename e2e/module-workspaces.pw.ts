@@ -7,7 +7,7 @@ for(const module of modules){
   await expect(page.getByRole("heading",{name:module.name,exact:true}).first()).toBeVisible();
   await expect(page.getByRole("button",{name:/Create record/i}).first()).toBeVisible();
   await expect(page.getByRole("button",{name:/View settings/i})).toBeVisible();
-  await expect(page.getByRole("heading",{name:/operations/i}).first()).toBeVisible();
+  await expect(page.getByRole("heading",{name:new RegExp(module.name+" operations","i")})).toBeVisible();
  });
 }
 test("module record form opens and supports required-field feedback",async({page})=>{
