@@ -92,6 +92,7 @@ describe("Phase 3 specialist workbench rendering",()=>{
    "EDU-032":["OperationsInsightsWorkbench"],
    "EDU-033":["OperationsInsightsWorkbench"],
    "EDU-034":["OperationsInsightsWorkbench"],
+   "EDU-035":["OperationsInsightsWorkbench"],
    "EDU-036":["PerformanceComplianceWorkbench"],
    "EDU-037":["PerformanceComplianceWorkbench"],
    "EDU-038":["PerformanceComplianceWorkbench"],
