@@ -63,7 +63,7 @@ describe("Phase 3 specialist workbench rendering",()=>{
    expect(spec?.states.length,module.code+" lifecycle states").toBeGreaterThanOrEqual(3);
    expect(spec?.evidence,module.code+" evidence").toBeTruthy();
    const markup=renderToStaticMarkup(createElement(DomainWorkflowWorkbench,{module,onCreate:()=>{}}));
-   expect(markup,module.code+" mounted domain workflow").toContain(module.name+" operations");
+   expect(markup.replace(/&amp;/g,"&"),module.code+" mounted domain workflow").toContain(module.name+" operations");
   }
  });
  it("renders the shared operational and requirement panels for all 44 modules",()=>{
