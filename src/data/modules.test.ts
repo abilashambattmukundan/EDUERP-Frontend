@@ -4,6 +4,7 @@ import {roles,roleGroups,roleLabels,roleHome} from "../domain/access";
 import {moduleApi} from "../services/moduleApi";
 import {moduleWorkspaceConfig} from "../components/modules/ModuleWorkspacePanel";
 import {moduleRequirementCoverage,commonRequirementCoverage} from "./requirementCoverage";
+import {domainWorkflowSpecs} from "../components/modules/DomainWorkflowWorkbench";
 
 describe("Education ERP requirements catalogue",()=>{
   it("contains all 44 baseline functional modules in stable ID order",()=>{
@@ -50,6 +51,18 @@ describe("Education ERP requirements catalogue",()=>{
       expect(coverage.reports.length).toBeGreaterThanOrEqual(3);
     }
     expect(commonRequirementCoverage).toHaveLength(10);
+  });
+  it("provides dedicated domain work areas and lifecycle actions for all 44 modules",()=>{
+    expect(Object.keys(domainWorkflowSpecs)).toHaveLength(44);
+    for(const item of modules){
+      const domain=domainWorkflowSpecs[item.code];
+      expect(domain,item.code+" domain workspace").toBeTruthy();
+      if(!domain) throw new Error("Missing domain workspace for "+item.code);
+      expect(domain.areas.length).toBeGreaterThanOrEqual(4);
+      expect(domain.actions.length).toBeGreaterThanOrEqual(4);
+      expect(domain.states.length).toBeGreaterThanOrEqual(3);
+      expect(domain.evidence.length).toBeGreaterThan(10);
+    }
   });
   it("provides a tailored operational workspace for every module",()=>{
     expect(Object.keys(moduleWorkspaceConfig)).toHaveLength(44);
