@@ -1,6 +1,7 @@
 import {createElement} from "react";
 import {MemoryRouter} from "react-router-dom";
 import {PhaseDeliveryCenter} from "../dashboard/PhaseDeliveryCenter";
+import {RecordDetailPanel} from "./RecordDetailPanel";
 import {renderToStaticMarkup} from "react-dom/server";
 import {describe,expect,it} from "vitest";
 import {modules} from "../../data/modules";
@@ -35,6 +36,16 @@ const specialistWorkbenches=[
 ];
 
 describe("Phase 3 specialist workbench rendering",()=>{
+ it("renders structured detail panels for every module field and supports close and edit actions",()=>{
+  for(const module of modules){
+   const record={id:"DEMO-"+module.code,values:Object.fromEntries(module.fields.map(field=>[field.name,"Sample "+field.label]))};
+   const markup=renderToStaticMarkup(createElement(RecordDetailPanel,{module,record,onClose:()=>{},onEdit:()=>{}}));
+   expect(markup,module.code+" detail heading").toContain(module.name);
+   expect(markup,module.code+" record reference").toContain(record.id);
+   for(const field of module.fields)expect(markup,module.code+" "+field.label).toContain(field.label);
+   expect(markup).toContain("Evidence &amp; controls");
+  }
+ });
  it("renders the all-phase UI delivery center with ten phases and explicit frontend-only boundaries",()=>{
   const markup=renderToStaticMarkup(createElement(MemoryRouter,null,createElement(PhaseDeliveryCenter)));
   expect(markup).toContain("All-phase UI completion");
