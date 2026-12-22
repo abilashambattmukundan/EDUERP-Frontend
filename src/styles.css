@@ -589,3 +589,10 @@ html,body,#root{min-width:0;width:100%;max-width:100%;overflow-x:clip}
 .auth-brand{padding-inline:clamp(24px,5vw,72px)}
 @media(max-width:760px){.auth-experience{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0}.auth-form-wrap{width:100%;padding:16px}.auth-form-card{width:100%;max-width:420px;margin-inline:auto}.auth-input{min-width:0}.auth-input input{width:0}}
 @media(min-width:761px) and (max-width:900px){.auth-experience{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.auth-form-wrap{padding:16px}.auth-brand{padding:24px}}
+
+/* Global box model and readable module workspace text */
+html,body,#root{margin:0;box-sizing:border-box}
+body{margin:0!important}
+.page-content p,.page-content small,.page-content label,.page-content .eyebrow,.page-content .muted,.page-content .data-count,.page-content .nav-label,.page-content .module-guidance,.page-content .module-stat-grid span{color:#536078!important}
+.page-content .field-error,.page-content [role="alert"]{color:#a12e2e!important}
+.page-content .status-badge,.page-content [class*="badge"]{font-weight:650}
