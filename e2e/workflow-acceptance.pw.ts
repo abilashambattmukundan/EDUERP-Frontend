@@ -150,6 +150,7 @@ test("identity, investigation, approval and report workbenches have no serious W
 
 test("approval requires a reason and supports a reasoned rejection",async({page})=>{
  await page.goto("/edu-025");
+ await openWorkflows(page);
  const control=page.locator(".ops-control");
  await expect(control.getByRole("heading",{name:/Approval routing & delegation/i})).toBeVisible();
  await control.getByRole("button",{name:"Reject",exact:true}).click();
@@ -175,7 +176,7 @@ test("module sections provide progressive disclosure and module report CSV expor
  await sectionTabs.getByRole("tab",{name:"Actions & reports"}).click();
  const reports=page.getByRole("button",{name:"Reports",exact:true});
  await reports.click();
- await expect(page.getByText(/CSV export · 0 visible local demo records/i)).toBeVisible();
+ await expect(page.locator(".module-report-row small").first()).toContainText("CSV export · 0 visible local demo records");
  const download=page.waitForEvent("download");
  await page.locator(".module-report-row").filter({hasText:"Institution directory"}).getByRole("button",{name:"Export"}).click();
  expect((await download).suggestedFilename()).toContain("edu-001-institution-directory.csv");

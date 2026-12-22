@@ -10,7 +10,7 @@ for(const module of modules){
   await expect(page.getByRole("button",{name:/View settings/i})).toBeVisible();
   const tabs=page.getByRole("tablist",{name:module.name+" sections"});
   await expect(tabs).toBeVisible();
-  await tabs.getByRole("tab",{name:"Overview"}).toHaveAttribute("aria-selected","true");
+  await expect(tabs.getByRole("tab",{name:"Overview"})).toHaveAttribute("aria-selected","true");
   await tabs.getByRole("tab",{name:"Workflows"}).click();
   await expect(page.getByRole("heading",{name:new RegExp(module.name+" operations","i")})).toBeVisible();
   await tabs.getByRole("tab",{name:"Actions & reports"}).click();
