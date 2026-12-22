@@ -1,6 +1,6 @@
 import {useMemo,useState} from "react";
 import {useNavigate} from "react-router-dom";
-import {Activity,ArrowRight,CheckCircle2,ChevronDown,ClipboardCheck,Database,FileCheck2,Layers3,LockKeyhole,MonitorCheck,RefreshCw,ShieldCheck,Sparkles,Workflow} from "lucide-react";
+import {Activity,ArrowRight,CheckCircle2,ChevronDown,ClipboardCheck,Database,FileCheck2,Layers3,LockKeyhole,MonitorCheck,ShieldCheck,Sparkles,Workflow} from "lucide-react";
 
 type Phase={id:number;name:string;summary:string;scope:string[];modules:string[];ui:string[];gate:string;icon:typeof Layers3};
 const phases:Phase[]=[
