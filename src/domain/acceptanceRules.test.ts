@@ -122,6 +122,9 @@ describe("Education ERP acceptance rules",()=>{
  });
  it("enforces independent approver and reason for decisions",()=>{
   expect(canDecideApproval("Pending","Approved","Policy checked","principal","teacher")).toBe(true);
+  expect(canDecideApproval("Pending","Approved","Policy checked"," Principal ","principal")).toBe(false);
+  expect(canDecideApproval("Pending","Rejected","Policy checked"," PRINCIPAL ","principal")).toBe(false);
+  expect(canDecideApproval("Pending","Approved","Policy checked","principal","teacher ")).toBe(true);
   expect(canDecideApproval("Pending","Rejected","","principal","teacher")).toBe(false);
   expect(canDecideApproval("Pending","Approved","Looks good","teacher","teacher")).toBe(false);
   expect(canDecideApproval("Approved","Rejected","Reason","principal","teacher")).toBe(false);
