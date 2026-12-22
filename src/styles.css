@@ -745,3 +745,13 @@ body{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Seg
 /* WCAG AA contrast for application-shell navigation metadata */
 .brand-copy small,.workspace-text small,.nav-label,.profile-copy small,.sidebar-shortcut,.breadcrumb>span,.search-trigger>span,.upgrade-card p{color:#536078!important}
 .collapse-button,.workspace-switcher>svg,.topbar-branch,.topbar-user{color:#536078}
+
+/* Mobile readability floor from screenshot review: preserve density without microtype */
+@media(max-width:600px){
+ .page-content p:not(.eyebrow){font-size:11px!important;line-height:1.55}
+ .page-content small{font-size:10px!important;line-height:1.5}
+ .page-content label,.page-content li,.page-content td,.page-content th{font-size:10px!important;line-height:1.5}
+ .page-content .eyebrow{font-size:9px!important;line-height:1.4}
+ .page-content button:not(.icon-button){font-size:10px}
+ .page-content input,.page-content select,.page-content textarea{font-size:12px}
+}
