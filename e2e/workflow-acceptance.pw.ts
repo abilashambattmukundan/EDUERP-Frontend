@@ -1,6 +1,41 @@
 import {test,expect} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test("portal switcher supports arrow keys, Home, End, Escape and focus restoration",async({page})=>{
+ await page.goto("/edu-001");
+ const trigger=page.getByRole("button",{name:/DEMO PORTAL/});
+ await trigger.focus();
+ await page.keyboard.press("ArrowDown");
+ const menu=page.getByRole("menu",{name:"Choose demo portal"});
+ await expect(menu).toBeVisible();
+ const items=menu.getByRole("menuitemradio");
+ await expect(items.first()).toBeFocused();
+ await page.keyboard.press("ArrowDown");
+ await expect(items.nth(1)).toBeFocused();
+ await page.keyboard.press("End");
+ await expect(items.last()).toBeFocused();
+ await page.keyboard.press("Home");
+ await expect(items.first()).toBeFocused();
+ await page.keyboard.press("Escape");
+ await expect(menu).toHaveCount(0);
+ await expect(trigger).toBeFocused();
+});
+
+test("portal switcher can change roles using the keyboard",async({page})=>{
+ await page.goto("/edu-001");
+ const trigger=page.getByRole("button",{name:/DEMO PORTAL/});
+ await trigger.focus();
+ await page.keyboard.press("ArrowDown");
+ const menu=page.getByRole("menu",{name:"Choose demo portal"});
+ const student=menu.getByRole("menuitemradio",{name:"Student"});
+ await student.focus();
+ await page.keyboard.press("Enter");
+ await expect(menu).toHaveCount(0);
+ await expect(page).toHaveURL(/\\/student$/);
+ await expect(page.getByRole("button",{name:/DEMO PORTAL.*Student/})).toBeFocused();
+});
+
+
 test("command palette traps keyboard focus, closes on Escape and restores its trigger",async({page})=>{
  await page.goto("/edu-001");
  const trigger=page.getByRole("button",{name:/Search anything/});

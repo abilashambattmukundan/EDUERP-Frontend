@@ -716,8 +716,8 @@ body{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Seg
 @media(max-width:900px){.topbar-branch{display:none}.topbar{min-height:60px}.breadcrumb{font-size:8px}}
 @media(max-width:760px){
  .app-shell,.shell-collapsed{display:block;min-height:100vh;width:100%;overflow-x:clip}
- .sidebar,.sidebar-collapsed{position:fixed;top:0;bottom:0;left:0;z-index:50;width:min(292px,86vw);height:100dvh;min-height:0;padding:16px 13px 12px;transform:translateX(-105%);transition:transform .22s ease;box-shadow:15px 0 45px rgba(26,36,67,.15)}
- .sidebar-mobile-open{transform:translateX(0)}
+ .sidebar,.sidebar-collapsed{position:fixed;top:0;bottom:0;left:0;z-index:50;width:min(292px,86vw);height:100dvh;min-height:0;padding:16px 13px 12px;visibility:hidden;transform:translateX(-105%);transition:transform .22s ease,visibility .22s ease;box-shadow:15px 0 45px rgba(26,36,67,.15)}
+ .sidebar-mobile-open{visibility:visible;transform:translateX(0)}
  .sidebar-collapsed .brand-row{justify-content:flex-start}
  .sidebar-collapsed .collapse-button{position:static;width:30px;height:30px}
  .sidebar-collapsed .workspace-switcher{justify-content:flex-start}
