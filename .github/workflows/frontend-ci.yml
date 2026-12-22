@@ -46,5 +46,13 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Browser interaction and responsive acceptance tests
         run: npm run test:e2e
+      - name: Upload browser and visual review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-ui-review-${{ github.run_number }}
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Production build
         run: npm run build
