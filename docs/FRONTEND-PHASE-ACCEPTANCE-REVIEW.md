@@ -504,3 +504,5 @@ Runs #623 and #624 on commit `1c21467ff36d646e2482e6c9e40909f1ed2521a9` both com
 The 68 browser checks include the mobile drawer open/close path, all 44 route smoke tests, all 44 create journeys, a representative record lifecycle journey, demo role presentation, all-44 responsive viewport checks, all-44 workspace axe scans, all-44 record-form axe/label/keyboard checks, and specialist authentication/identity/investigation/approval/reporting journeys.
 
 The subsequent mobile typography legibility adjustment was committed as `2ae31b07`; runs #627/#628 were in progress at the latest status check, so that additional visual refinement is not yet included in the green 68-test result.
+
+Visual review artifact from the successful 68-test run: [frontend-ui-review-623 screenshots and traces](https://github.com/abilashkannan155/EDUERP-Frontend/actions/runs/51152000380/artifacts/17587691588). The visual review protocol and manual reviewer record are in `docs/MANUAL-SCREEN-READER-AND-VISUAL-SIGNOFF.md`.
