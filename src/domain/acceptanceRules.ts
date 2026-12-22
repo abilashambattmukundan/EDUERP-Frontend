@@ -105,3 +105,19 @@ export function canSignDocument(classification:"Public"|"Internal"|"Confidential
 export function canDecideApproval(current:"Pending"|"Approved"|"Rejected",decision:"Approved"|"Rejected",reason:string,approverRole:string,requesterRole:string){
  return current==="Pending"&&(decision==="Approved"||decision==="Rejected")&&!!reason.trim()&&!!approverRole.trim()&&approverRole!==requesterRole;
 }
+
+export function canPublishCalendarEvent(title:string,audience:string,start:string,end:string,now:string){
+ return !!title.trim()&&!!audience.trim()&&validateDateRange(start,end)&&validateDateRange(now,start)&&start>=now;
+}
+export function canApproveTransfer(studentId:string,destination:string,reason:string){
+ return !!studentId.trim()&&!!destination.trim()&&!!reason.trim();
+}
+export function canRecordAlumniContact(name:string,email:string,consent:boolean){
+ return !!name.trim()&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&consent;
+}
+export function canResolveGrievance(caseId:string,summary:string,owner:string,note:string,resolving:boolean){
+ return !!caseId.trim()&&!!summary.trim()&&!!owner.trim()&&(!resolving||!!note.trim());
+}
+export function canIssueLibraryBook(title:string,borrowerId:string,availableCopies:number){
+ return !!title.trim()&&!!borrowerId.trim()&&Number.isInteger(availableCopies)&&availableCopies>0;
+}
