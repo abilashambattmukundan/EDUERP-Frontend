@@ -42,3 +42,60 @@ test("all 44 modules support a complete local create-record journey",async({page
   await expect(page.getByText("1 local records")).toBeVisible();
  }
 });
+
+test("role switcher allows authorized workspace access and denies restricted modules",async({page})=>{
+ const restricted=modules.find(module=>module.roles.includes("institution-admin")&&!module.roles.includes("student"));
+ expect(restricted,"fixture must include an admin-only module").toBeTruthy();
+ await page.goto(`/${restricted!.id}`);
+ await expect(page.getByRole("heading",{name:restricted!.name,exact:true}).first()).toBeVisible();
+ await page.getByRole("button",{name:/DEMO PORTAL Institution Admin/i}).click();
+ await page.getByRole("menuitem",{name:"Student",exact:true}).click();
+ await page.goto(`/${restricted!.id}`);
+ await expect(page.getByRole("heading",{name:"Access is not available in this demo role"})).toBeVisible();
+});
+test("record create, edit, detail, search, filter and delete journeys work locally",async({page})=>{
+ const module=modules.find(item=>item.fields.some(field=>field.name==="stage"&&field.type==="select"))??modules[0];
+ await page.goto(`/${module.id}`);
+ await page.getByRole("button",{name:/Create record/i}).first().click();
+ let dialog=page.getByRole("dialog");
+ for(const field of module.fields.filter(item=>item.required)){
+  const control=dialog.getByLabel(field.label,{exact:false});
+  if(field.type==="select")await control.selectOption({index:1});
+  else if(field.type==="email")await control.fill("demo@institution.edu");
+  else if(field.type==="date")await control.fill("2026-12-22");
+  else if(field.type==="number")await control.fill("10");
+  else await control.fill("Demo "+field.label);
+ }
+ await dialog.getByRole("button",{name:"Create record",exact:true}).click();
+ await dialog.getByRole("button",{name:"Done"}).click();
+ const row=page.locator("tbody tr").filter({hasText:"Demo"});
+ await expect(row).toBeVisible();
+ await row.getByRole("button",{name:/View record/}).click();
+ await expect(page.getByRole("dialog")).toBeVisible();
+ await page.getByRole("button",{name:"Close record details"}).click();
+ await row.getByRole("button",{name:/Edit record/}).click();
+ dialog=page.getByRole("dialog");
+ const editable=module.fields.find(field=>field.required&&field.type==="text");
+ if(editable)await dialog.getByLabel(editable.label,{exact:false}).fill("Updated demo value");
+ await dialog.getByRole("button",{name:"Save changes"}).click();
+ await dialog.getByRole("button",{name:"Done"}).click();
+ const search=page.getByRole("textbox",{name:new RegExp("Search "+module.name,"i")});
+ await search.fill("no matching value");
+ await expect(page.getByText("No records match the current filters.")).toBeVisible();
+ await search.fill("Updated demo value");
+ const updatedRow=page.locator("tbody tr").filter({hasText:"Updated demo value"});
+ await expect(updatedRow).toBeVisible();
+ page.once("dialog",dialogEvent=>dialogEvent.accept());
+ await updatedRow.getByRole("button",{name:/Delete record/}).click();
+ await expect(page.getByText("No records yet. Create a record")).toBeVisible();
+});
+test("record dialog traps keyboard focus and closes with Escape",async({page})=>{
+ await page.goto(`/${modules[0].id}`);
+ await page.getByRole("button",{name:/Create record/i}).first().click();
+ const dialog=page.getByRole("dialog");
+ await expect(dialog).toBeVisible();
+ await page.keyboard.press("Shift+Tab");
+ await expect(dialog.getByRole("button",{name:"Create record"})).toBeFocused();
+ await page.keyboard.press("Escape");
+ await expect(dialog).toHaveCount(0);
+});
