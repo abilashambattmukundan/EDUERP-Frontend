@@ -80,3 +80,24 @@ test("all 44 module record forms expose labelled controls and keyboard dismissal
   await expect(dialog).toHaveCount(0);
  }
 });
+
+test("application shell renders styled desktop navigation and functional mobile drawer",async({page})=>{
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto("/edu-001");
+ await expect(page.locator(".app-shell")).toHaveCSS("display","grid");
+ await expect(page.locator(".app-shell")).toHaveCSS("grid-template-columns",/264px/);
+ await expect(page.locator(".sidebar")).toHaveCSS("position","sticky");
+ await expect(page.locator(".topbar")).toHaveCSS("display","flex");
+ await expect(page.locator(".nav-link").first()).toBeVisible();
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/edu-001");
+ await expect(page.locator(".app-shell")).toHaveCSS("display","block");
+ const sidebar=page.locator("aside.sidebar");
+ await expect(sidebar).toBeHidden();
+ await page.getByRole("button",{name:"Open navigation"}).click();
+ await expect(sidebar).toHaveClass(/sidebar-mobile-open/);
+ await expect(sidebar).toBeVisible();
+ await expect(page.locator(".sidebar-backdrop")).toHaveClass(/visible/);
+ await page.getByRole("button",{name:"Close navigation"}).click();
+ await expect(sidebar).toBeHidden();
+});
