@@ -35,7 +35,7 @@ export function canAdvanceAdmission(current:AdmissionStage,next:AdmissionStage,r
  if(!admissionNext[current].includes(next))return false;
  if(next==="Application"&&(!requirements.applicantName.trim()||!requirements.guardianContact.trim()))return false;
  if(next==="Eligibility"&&!requirements.documentsVerified)return false;
- if(next==="Review"&&!requirements.eligible)return false;
+ if((next==="Review"||next==="Offer")&&!requirements.eligible)return false;
  if(next==="Enrolled"&&!requirements.offerAccepted)return false;
  return true;
 }
