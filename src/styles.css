@@ -611,3 +611,8 @@ button[role="tab"],.module-operations-tabs>button,.module-screen-list>button,.wo
 
 /* Explicit 4.5:1 contrast for compact module actions and badges */
 .domain-transaction-panel .domain-primary-action{background:#51439a!important;color:#fff!important}
+
+/* Table status filter contrast: WCAG AA against white input surface */
+.table-filter{color:#43516e!important}
+.table-filter option{color:#263249;background:#fff}
+.table-filter:focus-visible{outline:3px solid #7668d8!important;outline-offset:2px!important;border-color:#51439a}
