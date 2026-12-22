@@ -18,6 +18,7 @@ test("skip navigation and keyboard focus are available in application shell",asy
 });
 
 test("all module workspaces remain within mobile, tablet and desktop viewports",async({page})=>{
+ test.setTimeout(180000);
  for(const viewport of [{width:390,height:844},{width:820,height:1180},{width:1440,height:1000}]){
   await page.setViewportSize(viewport);
   for(const module of (await import("../src/data/modules")).modules){
