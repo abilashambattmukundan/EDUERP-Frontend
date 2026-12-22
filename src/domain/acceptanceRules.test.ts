@@ -5,6 +5,9 @@ describe("Education ERP acceptance rules",()=>{
  it("detects overlapping teacher and room assignments but ignores adjacent slots",()=>{
   const slots=[{id:"a",day:"Mon",start:9,end:10,teacher:"T1",room:"R1"},{id:"b",day:"Mon",start:9.5,end:10.5,teacher:"t1",room:"R2"},{id:"c",day:"Mon",start:10.5,end:11,teacher:"T1",room:"R1"}];
   expect(findTimetableConflicts(slots)).toEqual([{firstId:"a",secondId:"b",resource:"teacher"}]);
+  expect(findTimetableConflicts([{id:"x",day:"Monday",start:9,end:10,teacher:"T1",room:"R1"},{id:"y",day:" monday ",start:9.5,end:10.5,teacher:"t1",room:"r1"}])).toEqual([{firstId:"x",secondId:"y",resource:"teacher"},{firstId:"x",secondId:"y",resource:"room"}]);
+  expect(findTimetableConflicts([{id:"x",day:"Mon",start:10,end:9,teacher:"T1",room:"R1"},{id:"y",day:"Mon",start:9,end:11,teacher:"T1",room:"R1"}])).toEqual([]);
+  expect(findTimetableConflicts([{id:"x",day:"Mon",start:9,end:10,teacher:"T1",room:"R1"},{id:"y",day:"Mon",start:9.5,end:10.5,teacher:"T1",room:"R1"}])).toHaveLength(2);
  });
  it("calculates prorated payroll and rejects invalid or over-deducted inputs",()=>{
   expect(calculateProratedPayroll({basic:30000,allowances:6000,deductions:3000,paidDays:15,periodDays:30})).toEqual({valid:true,gross:18000,deductions:1500,net:16500});
@@ -203,6 +206,7 @@ describe("Education ERP acceptance rules",()=>{
  it("requires independent evaluator, evidence and valid teacher rating",()=>{
   expect(canSubmitTeacherEvaluation("T-1","HOD-1","2026-12-01","2026-12-22",4,"Observation record")).toBe(true);
   expect(canSubmitTeacherEvaluation("T-1","T-1","2026-12-01","2026-12-22",4,"Observation record")).toBe(false);
+  expect(canSubmitTeacherEvaluation(" T-1 ","t-1","2026-12-01","2026-12-22",4,"Observation record")).toBe(false);
   expect(canSubmitTeacherEvaluation("T-1","HOD-1","2026-12-01","2026-12-22",6,"Observation record")).toBe(false);
   expect(canSubmitTeacherEvaluation("T-1","HOD-1","2026-12-01","2026-12-22",4,"")).toBe(false);
  });
