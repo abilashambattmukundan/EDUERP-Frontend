@@ -3,7 +3,7 @@ import {Activity,ArrowRight,ArrowUpRight,CheckCircle2,Clock3,Layers3,Plus,Shield
 import type {EducationModule} from "../../data/modules";
 type Props={module:EducationModule;onCreate:()=>void};
 type Config={focus:string;steps:string[];tasks:string[];insight:string};
-const config:Record<string,Config>={
+export const moduleWorkspaceConfig:Record<string,Config>={
 "EDU-001":{focus:"Institution governance",steps:["Profile","Branches","Departments","Academic year","Policies"],tasks:["Review branch configuration","Confirm academic year setup","Review institution policy changes"],insight:"Keep institution, branch and department settings aligned before opening a new academic cycle."},
 "EDU-002":{focus:"Content publishing",steps:["Draft","Editorial review","Accessibility check","Scheduled","Published"],tasks:["Review pending page drafts","Check media alternative text","Confirm upcoming event publication"],insight:"A controlled publishing lifecycle helps keep public information accurate and accessible."},
 "EDU-003":{focus:"Identity lifecycle",steps:["Invitation","Verification","MFA setup","Active session","Review"],tasks:["Review pending invitations","Check MFA enrolment exceptions","Review stale session policy"],insight:"Identity controls should be verified at sign-in and every protected API operation."},
@@ -52,7 +52,7 @@ const config:Record<string,Config>={
 export function ModuleWorkspacePanel({module,onCreate}:Props){
  const[tab,setTab]=useState<"overview"|"workflow"|"insights">("overview");
  const[itemState,setItemState]=useState<Record<string,boolean>>({});
- const data=config[module.code]??{focus:"Module operations",steps:["Plan","Prepare","Review","Approve","Complete"],tasks:["Review open work items","Check required information","Confirm next action"],insight:"Use this workspace to coordinate work and review the module's current state."};
+ const data=moduleWorkspaceConfig[module.code]??{focus:"Module operations",steps:["Plan","Prepare","Review","Approve","Complete"],tasks:["Review open work items","Check required information","Confirm next action"],insight:"Use this workspace to coordinate work and review the module's current state."};
  const done=data.tasks.filter(task=>itemState[task]).length;
  return <section className="module-workspace panel">
   <div className="workspace-heading"><div><span className="eyebrow">WORKSPACE OVERVIEW · DEMO</span><h3>{data.focus}</h3><p>Explore the operational lifecycle and the next actions for this module.</p></div><span className="workspace-live"><i/> UI preview</span></div>
