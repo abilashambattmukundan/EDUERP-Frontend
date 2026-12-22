@@ -10,7 +10,7 @@ test("sign-in validates credentials and presents MFA step",async({page})=>{
  await expect(page.getByRole("heading",{name:"Verify your sign-in"})).toBeVisible();
  await page.getByLabel("Six-digit verification code").fill("123456");
  await page.getByRole("button",{name:/Verify demo code/i}).click();
- await expect(page.getByRole("status")).toBeVisible();
+ await expect(page.locator(".auth-notice")).toContainText("Demo MFA step completed");
 });
 test("password recovery preview is accessible and clearly labelled",async({page})=>{
  await page.goto("/auth");
