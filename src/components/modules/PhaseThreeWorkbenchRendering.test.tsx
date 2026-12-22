@@ -2,6 +2,7 @@ import {createElement} from "react";
 import {MemoryRouter} from "react-router-dom";
 import {PhaseDeliveryCenter} from "../dashboard/PhaseDeliveryCenter";
 import {RecordDetailPanel} from "./RecordDetailPanel";
+import {InstitutionIdentityWorkbench} from "./InstitutionIdentityWorkbench";
 import {renderToStaticMarkup} from "react-dom/server";
 import {describe,expect,it} from "vitest";
 import {modules} from "../../data/modules";
@@ -36,6 +37,17 @@ const specialistWorkbenches=[
 ];
 
 describe("Phase 3 specialist workbench rendering",()=>{
+ it("renders MFA enrollment and session management controls in the identity workbench",()=>{
+  const identity=modules.find(module=>module.code==="EDU-003");
+  expect(identity).toBeTruthy();
+  const markup=renderToStaticMarkup(createElement(InstitutionIdentityWorkbench,{module:identity!}));
+  expect(markup).toContain("Multi-factor authentication");
+  expect(markup).toContain("Authenticator app");
+  expect(markup).toContain("Prepare enrolment");
+  expect(markup).toContain("Active sessions");
+  expect(markup).toContain("Revoke");
+  expect(markup).toContain("demo-only");
+ });
  it("renders structured detail panels for every module field and supports close and edit actions",()=>{
   for(const module of modules){
    const record={id:"DEMO-"+module.code,values:Object.fromEntries(module.fields.map(field=>[field.name,"Sample "+field.label]))};
