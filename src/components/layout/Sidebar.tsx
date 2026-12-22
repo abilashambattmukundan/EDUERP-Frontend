@@ -20,14 +20,13 @@ export function Sidebar({collapsed,onToggle,mobileOpen,onNavigate,role}:Props){
    const dialog=dialogRef.current;
    const first=closeNavigationRef.current;
    if(!dialog||!first)return;
-   const candidates=Array.from(dialog.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(element=>
-    element!==first&&
+   const anchors=Array.from(dialog.querySelectorAll<HTMLElement>('a[href]')).filter(element=>
     element.getClientRects().length>0&&
     getComputedStyle(element).visibility!=="hidden"&&
     element.getAttribute("aria-hidden")!=="true"&&
     !element.closest('[aria-hidden="true"]')
    );
-   const last=candidates[candidates.length-1];
+   const last=anchors[anchors.length-1];
    const active=document.activeElement;
    if(event.shiftKey&&active===first&&last){
     event.preventDefault();
