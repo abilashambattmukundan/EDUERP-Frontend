@@ -473,3 +473,21 @@ Commits:
 The previous run #620 reported 67 passing browser tests and one failure in the mobile drawer test due to the backdrop click coordinate. The corrected outside-drawer click has been committed; its CI rerun must pass before that test is accepted.
 
 Manual screen-reader acceptance remains open. No NVDA, JAWS or VoiceOver session has been run in this environment. The manual checklist above remains the required sign-off procedure and must be completed by a human tester on supported OS/browser/assistive-technology combinations.
+
+### Mobile screenshot review and legibility refinement — 2026-12-23
+
+- Inspected the CI screenshot artifact from run #615, including 44 desktop module screenshots and selected mobile/tablet images.
+- Authentication card has a clear single-column hierarchy at 390px.
+- Investigations and reporting stack panels at mobile width without visible horizontal clipping in the reviewed captures.
+- The module workspaces remain long and dense on mobile due to the sequential overview, domain, operational, specialist, traceability and table sections. This is recorded as a usability refinement; route-level overflow checks alone do not certify the page's visual density.
+- Added a mobile typography floor for helper text, small labels, table cells and form controls. Runs #627/#628 will validate this CSS change against all module route viewport checks.
+
+### Manual screen-reader protocol
+
+Created `docs/MANUAL-SCREEN-READER-AND-VISUAL-SIGNOFF.md` with Windows NVDA and Apple VoiceOver procedures, keyboard-only checks, visual review criteria and a reviewer sign-off template.
+
+No screen-reader program was run in this environment. Manual screen-reader acceptance remains **not performed** and must not be marked passed without a human tester completing that protocol.
+
+### Drawer test correction
+
+Runs #615/#616 and #620 found the mobile drawer test was asserting a CSS serialization value and later clicking the centre of a backdrop that was underneath the sidebar. Replaced the serialization check with a matrix translation assertion and changed the outside-click target to a point outside the drawer. Commit `1c21467f` contains the backdrop interaction correction; CI is pending.
