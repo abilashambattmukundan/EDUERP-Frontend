@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {calculateProratedPayroll,findTimetableConflicts,validateDateRange,validateMark,validateRefund} from "./acceptanceRules";
+import {calculateProratedPayroll,canAdvanceAdmission,canMoveStudent,findTimetableConflicts,validateDateRange,validateEmployeeOnboarding,validateMark,validateRefund} from "./acceptanceRules";
 describe("Education ERP acceptance rules",()=>{
  it("detects overlapping teacher and room assignments but ignores adjacent slots",()=>{
   const slots=[{id:"a",day:"Mon",start:9,end:10,teacher:"T1",room:"R1"},{id:"b",day:"Mon",start:9.5,end:10.5,teacher:"t1",room:"R2"},{id:"c",day:"Mon",start:10.5,end:11,teacher:"T1",room:"R1"}];
@@ -18,5 +18,27 @@ describe("Education ERP acceptance rules",()=>{
  });
  it("validates ordered date ranges",()=>{
   expect(validateDateRange("2026-01-01","2026-12-31")).toBe(true);expect(validateDateRange("2026-12-31","2026-01-01")).toBe(false);expect(validateDateRange("2026-02-30","2026-03-01")).toBe(false);expect(validateDateRange("2026-13-01","2026-13-02")).toBe(false);
+ });
+
+ it("enforces ordered admission stages and readiness gates",()=>{
+  const ready={applicantName:"Asha",guardianContact:"guardian@example.test",documentsVerified:true,eligible:true,offerAccepted:true};
+  expect(canAdvanceAdmission("Enquiry","Application",ready)).toBe(true);
+  expect(canAdvanceAdmission("Enquiry","Offer",ready)).toBe(false);
+  expect(canAdvanceAdmission("Documents","Eligibility",{...ready,documentsVerified:false})).toBe(false);
+  expect(canAdvanceAdmission("Review","Offer",{...ready,eligible:false})).toBe(false);
+  expect(canAdvanceAdmission("Accepted","Enrolled",ready)).toBe(true);
+ });
+ it("requires reasons and transfer destinations for student lifecycle movements",()=>{
+  expect(canMoveStudent("Active","Transferred","Family relocation",true)).toBe(true);
+  expect(canMoveStudent("Active","Transferred","Family relocation",false)).toBe(false);
+  expect(canMoveStudent("Active","Withdrawn","")).toBe(false);
+  expect(canMoveStudent("Graduated","On leave","Correction")).toBe(false);
+ });
+ it("requires complete employee onboarding evidence and a real date",()=>{
+  const requiredDocuments=["Identity proof","Previous marksheet"];
+  expect(validateEmployeeOnboarding({employeeCode:"EMP-1",joiningDate:"2026-06-01",requiredDocuments,verifiedDocuments:requiredDocuments})).toBe(true);
+  expect(validateEmployeeOnboarding({employeeCode:"",joiningDate:"2026-06-01",requiredDocuments,verifiedDocuments:requiredDocuments})).toBe(false);
+  expect(validateEmployeeOnboarding({employeeCode:"EMP-1",joiningDate:"2026-02-30",requiredDocuments,verifiedDocuments:requiredDocuments})).toBe(false);
+  expect(validateEmployeeOnboarding({employeeCode:"EMP-1",joiningDate:"2026-06-01",requiredDocuments,verifiedDocuments:["Identity proof"]})).toBe(false);
  });
 });
