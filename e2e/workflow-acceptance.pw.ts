@@ -31,7 +31,7 @@ test("portal switcher can change roles using the keyboard",async({page})=>{
  await student.focus();
  await page.keyboard.press("Enter");
  await expect(menu).toHaveCount(0);
- await expect(page).toHaveURL(/\\/student$/);
+ await expect(page).toHaveURL(/\/student$/);
  await expect(page.getByRole("button",{name:/DEMO PORTAL.*Student/})).toBeFocused();
 });
 
