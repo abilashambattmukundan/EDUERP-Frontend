@@ -7,6 +7,8 @@ import {moduleRequirementCoverage,commonRequirementCoverage} from "./requirement
 import {domainWorkflowSpecs} from "../components/modules/DomainWorkflowWorkbench";
 import {AcademicFinanceWorkbench} from "../components/modules/AcademicFinanceWorkbench";
 import {GovernanceReportingWorkbench} from "../components/modules/GovernanceReportingWorkbench";
+import {ModuleOperationsConsole} from "../components/modules/ModuleOperationsConsole";
+import {AsyncState} from "../components/ui/AsyncState";
 
 describe("Education ERP requirements catalogue",()=>{
   it("contains all 44 baseline functional modules in stable ID order",()=>{
