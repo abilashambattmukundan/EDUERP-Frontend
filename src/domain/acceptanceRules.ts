@@ -74,3 +74,16 @@ export function canTransitionResult(current:ResultState,next:ResultState,score:n
  if(next==="Moderated"||next==="Approved")return !!moderationNote.trim();
  return true;
 }
+
+export function canPublishAssignment(title:string,subject:string,dueDate:string,maximumScore:number,now:string){
+ return !!title.trim()&&!!subject.trim()&&validateDateRange(now,dueDate)&&dueDate>=now&&Number.isFinite(maximumScore)&&maximumScore>0;
+}
+export function canStartLabSession(capacity:number,booked:number,safetyCheck:"Pending"|"Passed"|"Failed",supervisor:string){
+ return Number.isInteger(capacity)&&capacity>0&&Number.isInteger(booked)&&booked>0&&booked<=capacity&&safetyCheck==="Passed"&&!!supervisor.trim();
+}
+export function validateStockMovement(currentStock:number,quantity:number,kind:"Receive"|"Issue"){
+ return Number.isInteger(currentStock)&&currentStock>=0&&Number.isInteger(quantity)&&quantity>0&&(kind==="Receive"||quantity<=currentStock);
+}
+export function validateFeePayment(amountDue:number,alreadyPaid:number,paymentAmount:number){
+ return [amountDue,alreadyPaid,paymentAmount].every(Number.isFinite)&&amountDue>0&&alreadyPaid>=0&&alreadyPaid<=amountDue&&paymentAmount>0&&paymentAmount<=amountDue-alreadyPaid;
+}
