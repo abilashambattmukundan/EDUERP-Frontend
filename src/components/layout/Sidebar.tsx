@@ -1,4 +1,4 @@
-import {useEffect,useLayoutEffect,useRef} from "react";
+import {useLayoutEffect,useRef} from "react";
 import {NavLink,useNavigate} from "react-router-dom";
 import {ChevronDown,Command,GraduationCap,LogOut,PanelLeftClose,Sparkles,Plus} from "lucide-react";
 import {navigation} from "../../data/navigation";
