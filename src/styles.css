@@ -572,3 +572,10 @@
 .auth-notice{color:#a12e2e}
 .auth-text-link{color:#5949ad}
 .auth-input button{color:#5949ad}
+
+html,body,#root{width:100%;max-width:100%;overflow-x:hidden}
+.auth-form-card .eyebrow{color:#51439a}
+.auth-form-card .auth-input{color:#596579}
+.auth-form-card input::placeholder{color:#667085;opacity:1}
+.auth-form-card .auth-mobile-mark{color:#51439a}
+.auth-form-card .auth-boundary svg{color:#51439a}
