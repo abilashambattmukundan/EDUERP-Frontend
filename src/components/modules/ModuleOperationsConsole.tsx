@@ -18,9 +18,7 @@ export function ModuleOperationsConsole({module,onCreate,recordCount}:Props){
  const [selectedScreen,setSelectedScreen]=useState(0);
  const [completed,setCompleted]=useState<string[]>([]);
  const [stage,setStage]=useState(0);
- const [checked,setChecked]=useState(false);
  const [lastReport,setLastReport]=useState("");
- const [showAll,setShowAll]=useState(false);
  const currentItems=useMemo(()=>spec?.[tab]??[],[spec,tab]);
  if(!spec)return null;
  const toggle=(item:string)=>setCompleted(current=>current.includes(item)?current.filter(x=>x!==item):[...current,item]);
