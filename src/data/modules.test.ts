@@ -70,7 +70,12 @@ describe("Education ERP requirements catalogue",()=>{
       expect(domain.evidence.length).toBeGreaterThan(10);
     }
   });
-  it("registers specialist workbench components for the final eight module codes",()=>{\n    expect(typeof PerformanceComplianceWorkbench).toBe("function");\n    expect(typeof VisitsEngagementSupportWorkbench).toBe("function");\n    for(const code of ["EDU-036","EDU-037","EDU-038","EDU-039","EDU-040","EDU-041","EDU-042","EDU-043","EDU-044"]){expect(modules.find(item=>item.code===code)).toBeTruthy();}\n  });\n  it("registers dedicated academic, finance, governance and reporting UI components",()=>{
+  it("registers specialist workbench components for the final eight module codes",()=>{
+    expect(typeof PerformanceComplianceWorkbench).toBe("function");
+    expect(typeof VisitsEngagementSupportWorkbench).toBe("function");
+    for(const code of ["EDU-036","EDU-037","EDU-038","EDU-039","EDU-040","EDU-041","EDU-042","EDU-043","EDU-044"]){expect(modules.find(item=>item.code===code)).toBeTruthy();}
+  });
+  it("registers dedicated academic, finance, governance and reporting UI components",()=>{
     expect(typeof AcademicFinanceWorkbench).toBe("function");
     expect(typeof GovernanceReportingWorkbench).toBe("function");
     for(const code of ["EDU-011","EDU-012","EDU-014","EDU-015","EDU-019","EDU-020","EDU-024","EDU-025","EDU-029","EDU-035"]){
