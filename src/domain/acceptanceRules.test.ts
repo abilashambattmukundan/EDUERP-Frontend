@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {calculateProratedPayroll,canAdvanceAdmission,canMoveStudent,canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,canPublishAssignment,canStartLabSession,validateFeePayment,validateStockMovement,canSendCommunication,canTransitionNotification,canIssueCertificate,canSignDocument,canDecideApproval,findTimetableConflicts,validateDateRange,validateEmployeeOnboarding,validateMark,validateRefund,canPublishCalendarEvent,canApproveTransfer,canRecordAlumniContact,canResolveGrievance,canIssueLibraryBook} from "./acceptanceRules";
+import {calculateProratedPayroll,canAdvanceAdmission,canMoveStudent,canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,canPublishAssignment,canStartLabSession,validateFeePayment,validateStockMovement,canSendCommunication,canTransitionNotification,canIssueCertificate,canSignDocument,canDecideApproval,findTimetableConflicts,validateDateRange,validateEmployeeOnboarding,validateMark,validateRefund,canPublishCalendarEvent,canApproveTransfer,canRecordAlumniContact,canResolveGrievance,canIssueLibraryBook,canDispatchTransport,canAssignAsset,canPublishPlacement,canValidateBackup,canPrepareReport} from "./acceptanceRules";
 describe("Education ERP acceptance rules",()=>{
  it("detects overlapping teacher and room assignments but ignores adjacent slots",()=>{
   const slots=[{id:"a",day:"Mon",start:9,end:10,teacher:"T1",room:"R1"},{id:"b",day:"Mon",start:9.5,end:10.5,teacher:"t1",room:"R2"},{id:"c",day:"Mon",start:10.5,end:11,teacher:"T1",room:"R1"}];
@@ -152,4 +152,30 @@ describe("Education ERP acceptance rules",()=>{
   expect(canIssueLibraryBook("Biology","STU-1",1)).toBe(true);
   expect(canIssueLibraryBook("Biology","STU-1",0)).toBe(false);
   expect(canIssueLibraryBook("Biology","",2)).toBe(false);
+ });
+
+ it("requires transport inspection and capacity before dispatch",()=>{
+  expect(canDispatchTransport("R-1","EMP-1","BUS-1",40,38,"Passed")).toBe(true);
+  expect(canDispatchTransport("R-1","EMP-1","BUS-1",40,41,"Passed")).toBe(false);
+  expect(canDispatchTransport("R-1","EMP-1","BUS-1",40,20,"Pending")).toBe(false);
+ });
+ it("assigns only serviceable assets to a custodian",()=>{
+  expect(canAssignAsset("AST-1","EMP-1","Good")).toBe(true);
+  expect(canAssignAsset("AST-1","EMP-1","Needs maintenance")).toBe(false);
+  expect(canAssignAsset("AST-1","","Good")).toBe(false);
+ });
+ it("validates placement employer role and deadline",()=>{
+  expect(canPublishPlacement("Northstar","Developer","2027-01-15","2026-12-22")).toBe(true);
+  expect(canPublishPlacement("","Developer","2027-01-15","2026-12-22")).toBe(false);
+  expect(canPublishPlacement("Northstar","Developer","2026-12-21","2026-12-22")).toBe(false);
+ });
+ it("requires verified backup evidence and a non-future date",()=>{
+  expect(canValidateBackup("Tenant DB","2026-12-22",true,"2026-12-22")).toBe(true);
+  expect(canValidateBackup("Tenant DB","2026-12-23",true,"2026-12-22")).toBe(false);
+  expect(canValidateBackup("Tenant DB","2026-12-22",false,"2026-12-22")).toBe(false);
+ });
+ it("validates report type and ordered date range",()=>{
+  expect(canPrepareReport("Attendance","2026-12-01","2026-12-22")).toBe(true);
+  expect(canPrepareReport("Attendance","2026-12-23","2026-12-22")).toBe(false);
+  expect(canPrepareReport("","2026-12-01","2026-12-22")).toBe(false);
  });
