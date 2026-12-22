@@ -5,7 +5,7 @@ test("sign-in validates credentials and presents MFA step",async({page})=>{
  await page.getByRole("button",{name:/Continue/i}).click();
  await expect(page.getByRole("alert")).toContainText("Enter both email and password");
  await page.getByLabel("Institutional email").fill("demo@institution.edu");
- await page.getByLabel("Password").fill("demo-password");
+ await page.locator('input[autocomplete="current-password"]').fill("demo-password");
  await page.getByRole("button",{name:/Continue/i}).click();
  await expect(page.getByRole("heading",{name:"Verify your sign-in"})).toBeVisible();
  await page.getByLabel("Six-digit verification code").fill("123456");
