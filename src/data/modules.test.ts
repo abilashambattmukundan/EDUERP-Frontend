@@ -42,6 +42,7 @@ describe("Education ERP requirements catalogue",()=>{
     for(const item of modules){
       const coverage=moduleRequirementCoverage[item.code];
       expect(coverage,item.code+" requirement map").toBeTruthy();
+      if(!coverage) throw new Error("Missing requirement coverage for "+item.code);
       expect(coverage.screens.length).toBeGreaterThanOrEqual(5);
       expect(coverage.actions.length).toBeGreaterThanOrEqual(5);
       expect(coverage.validations.length).toBeGreaterThanOrEqual(4);
