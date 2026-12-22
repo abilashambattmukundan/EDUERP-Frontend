@@ -5,7 +5,7 @@ import type {EducationModule,ModuleField} from "../../data/modules";
 import {AsyncState} from "../ui/AsyncState";
 import {moduleRequirementCoverage} from "../../data/requirementCoverage";
 
-type Props={module:EducationModule;onCreate:()=>void;recordCount:number;records:Array<Record<string,string>>};
+type Props={module:EducationModule;onCreate:()=>void;recordCount:number;records?:Array<Record<string,string>>};
 type Tab="screens"|"actions"|"validations"|"workflow"|"reports";
 type WorkItem={id:string;action:string;values:Record<string,string>;status:"Draft"|"In progress"|"Completed"};
 const tabs:Array<{id:Tab;label:string;icon:typeof FileText}>=[
@@ -15,7 +15,7 @@ const tabs:Array<{id:Tab;label:string;icon:typeof FileText}>=[
  {id:"workflow",label:"Workflow",icon:Workflow},
  {id:"reports",label:"Reports",icon:GitBranch}
 ];
-function matchingFields(fields:ModuleField[],phrase:string,fallbackIndex:number){
+function matchingFields(fields:ModuleField[],phrase:string){
  const tokens=phrase.toLowerCase().split(/[^a-z0-9]+/).filter(token=>token.length>3);
  const ranked=fields.map((field,index)=>({field,index,score:tokens.reduce((score,token)=>score+((field.name+" "+field.label).toLowerCase().includes(token)?1:0),0)})).sort((a,b)=>b.score-a.score||a.index-b.index);
  const matched=ranked.filter(item=>item.score>0).slice(0,4).map(item=>item.field);
@@ -23,7 +23,7 @@ function matchingFields(fields:ModuleField[],phrase:string,fallbackIndex:number)
  const chosen=[...matched,...required,...ranked.map(item=>item.field)];
  return chosen.filter((field,index)=>chosen.findIndex(candidate=>candidate.name===field.name)===index).slice(0,4);
 }
-export function ModuleOperationsConsole({module,onCreate,recordCount,records}:Props){
+export function ModuleOperationsConsole({module,onCreate,recordCount,records=[]}:Props){
  const spec=moduleRequirementCoverage[module.code];
  const [tab,setTab]=useState<Tab>("screens");
  const [selectedScreen,setSelectedScreen]=useState(0);
@@ -35,7 +35,7 @@ export function ModuleOperationsConsole({module,onCreate,recordCount,records}:Pr
  const [actionValues,setActionValues]=useState<Record<string,string>>({});
  const [workItems,setWorkItems]=useState<WorkItem[]>([]);
  const [formMessage,setFormMessage]=useState("");
- const activeFields=useMemo(()=>activeAction===null?[]:matchingFields(module.fields,spec.actions[activeAction],activeAction),[module.fields,activeAction]);
+ const activeFields=useMemo(()=>activeAction===null?[]:matchingFields(module.fields,spec.actions[activeAction]),[module.fields,activeAction]);
  if(!spec)return null;
  const toggle=(item:string)=>setCompleted(current=>current.includes(item)?current.filter(x=>x!==item):[...current,item]);
  const downloadReport=(name:string)=>{
@@ -46,8 +46,8 @@ export function ModuleOperationsConsole({module,onCreate,recordCount,records}:Pr
    module.fields.map(field=>field.label),
    ...records.map(record=>module.fields.map(field=>record[field.name]??""))
   ];
-  const csv=rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
-  const url=URL.createObjectURL(new Blob(["\\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
+  const csv=rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const url=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
   const anchor=document.createElement("a");anchor.href=url;anchor.download=module.code.toLowerCase()+"-"+name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".csv";anchor.click();URL.revokeObjectURL(url);
   setLastReport(name);setLastReportCount(records.length);
  };
@@ -78,7 +78,7 @@ export function ModuleOperationsConsole({module,onCreate,recordCount,records}:Pr
    {tabs.map(item=>{const Icon=item.icon;return <button type="button" aria-pressed={tab===item.id} className={tab===item.id?"active":""} key={item.id} onClick={()=>setTab(item.id)}><Icon size={14}/>{item.label}</button>})}
   </nav>
   <div className="module-operations-body" aria-live="polite">
-   {tab==="screens"&&<div className="module-screen-browser"><div className="module-screen-list" aria-label={module.name+" screens"}>{spec.screens.map((item,index)=><button type="button" aria-current={selectedScreen===index?"page":undefined} className={selectedScreen===index?"selected":""} key={item} onClick={()=>setSelectedScreen(index)}><span>{String(index+1).padStart(2,"0")}</span>{item}<ArrowRight size={13}/></button>)}</div><article className="module-screen-detail"><span className="eyebrow">WORK AREA {String(selectedScreen+1).padStart(2,"0")}</span><h4>{spec.screens[selectedScreen]}</h4><p>{module.description} This work area supports the module actions, validations and lifecycle controls defined below.</p><div className="module-screen-fields"><strong>Relevant record fields</strong><ul>{matchingFields(module.fields,spec.screens[selectedScreen],selectedScreen).map(field=><li key={field.name}><span>{field.label}</span><small>{field.type}{field.required?" · required":""}</small></li>)}</ul></div><div className="module-screen-detail-meta"><span>{spec.actions.length} configured actions</span><span>{spec.validations.length} validation rules</span></div><button className="module-console-primary" type="button" onClick={onCreate}>Open {module.name.toLowerCase()} form <ArrowRight size={14}/></button></article></div>}
+   {tab==="screens"&&<div className="module-screen-browser"><div className="module-screen-list" aria-label={module.name+" screens"}>{spec.screens.map((item,index)=><button type="button" aria-current={selectedScreen===index?"page":undefined} className={selectedScreen===index?"selected":""} key={item} onClick={()=>setSelectedScreen(index)}><span>{String(index+1).padStart(2,"0")}</span>{item}<ArrowRight size={13}/></button>)}</div><article className="module-screen-detail"><span className="eyebrow">WORK AREA {String(selectedScreen+1).padStart(2,"0")}</span><h4>{spec.screens[selectedScreen]}</h4><p>{module.description} This work area supports the module actions, validations and lifecycle controls defined below.</p><div className="module-screen-fields"><strong>Relevant record fields</strong><ul>{matchingFields(module.fields,spec.screens[selectedScreen]).map(field=><li key={field.name}><span>{field.label}</span><small>{field.type}{field.required?" · required":""}</small></li>)}</ul></div><div className="module-screen-detail-meta"><span>{spec.actions.length} configured actions</span><span>{spec.validations.length} validation rules</span></div><button className="module-console-primary" type="button" onClick={onCreate}>Open {module.name.toLowerCase()} form <ArrowRight size={14}/></button></article></div>}
    {tab==="actions"&&<div className="module-action-list"><div className="module-console-intro"><strong>Operational actions</strong><span>{completed.filter(item=>spec.actions.includes(item)).length} / {spec.actions.length} reviewed</span></div><div className="module-action-cards">{spec.actions.map((item,index)=><article className="module-action-card" key={item}><label className="module-action-row"><input type="checkbox" checked={completed.includes(item)} onChange={()=>toggle(item)}/><span className="module-action-number">{String(index+1).padStart(2,"0")}</span><span>{item}</span><small>{completed.includes(item)?"Prepared":"Pending"}</small></label><button type="button" className="module-action-prepare" onClick={()=>openAction(index)}><Plus size={13}/> Prepare action</button></article>)}</div>
     {activeAction!==null&&<form className="module-action-form" onSubmit={saveAction}><div className="module-console-intro"><strong>{spec.actions[activeAction]}</strong><button type="button" className="text-link" onClick={()=>setActiveAction(null)}>Cancel</button></div><p>Prepare a local work item using fields configured for {module.name}. This does not submit a server command.</p><div className="module-action-fields">{activeFields.map(field=><label key={field.name}>{field.label}{field.required&&<span aria-hidden="true"> *</span>}{field.type==="select"?<select value={actionValues[field.name]??""} onChange={event=>setActionValues(current=>({...current,[field.name]:event.target.value}))} required={field.required}><option value="">Select {field.label.toLowerCase()}</option>{(field.options??[]).map(option=><option key={option}>{option}</option>)}</select>:<input type={field.type==="number"?"number":field.type==="date"?"date":field.type==="email"?"email":"text"} value={actionValues[field.name]??""} onChange={event=>setActionValues(current=>({...current,[field.name]:event.target.value}))} required={field.required}/>}</label>)}</div><button type="submit" className="module-console-primary"><Save size={13}/> Add local work item</button>{formMessage&&<p role="status" className="module-action-feedback">{formMessage}</p>}</form>}
     <section className="module-action-queue" aria-label="Prepared local work items"><div className="module-console-intro"><strong>Prepared work items</strong><span>{workItems.length} items</span></div>{workItems.length===0?<AsyncState state="empty" title="No prepared work items" description="Choose Prepare action to open a module-specific form for this module."/>:workItems.map(item=><article className="module-action-queue-item" key={item.id}><div><strong>{item.action}</strong><small>{Object.entries(item.values).filter(([,value])=>value).map(([key,value])=>key+": "+value).join(" · ")||"No optional details"}</small></div><label><span className="sr-only">Work item status</span><select value={item.status} onChange={event=>updateWorkItem(item.id,event.target.value as WorkItem["status"])}><option>Draft</option><option>In progress</option><option>Completed</option></select></label></article>)}</section><p className="module-console-footnote">All work items and status changes are held in browser memory only. No payment, approval, attendance, identity, publication or other institutional transaction is executed.</p>
