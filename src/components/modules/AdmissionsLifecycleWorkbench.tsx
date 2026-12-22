@@ -1,4 +1,5 @@
 import {useMemo,useState} from "react";
+import {getLocalDateInputValue} from "../../lib/date";
 import {CheckCircle2,ClipboardCheck,ShieldAlert,UserRoundPlus} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
 import {canAdvanceAdmission,canMoveStudent,validateEmployeeOnboarding} from "../../domain/acceptanceRules";
@@ -19,7 +20,7 @@ export function AdmissionsLifecycleWorkbench({module}:Props){
  const [reason,setReason]=useState("");
  const [destination,setDestination]=useState("");
  const [employeeCode,setEmployeeCode]=useState("EMP-2026-041");
- const [joiningDate,setJoiningDate]=useState("2026-06-01");
+ const [joiningDate,setJoiningDate]=useState(getLocalDateInputValue());
  const [verified,setVerified]=useState<string[]>(["Identity proof","Previous marksheet"]);
  const [employeeCheck,setEmployeeCheck]=useState(false);
  const selected=admissions.find(item=>item.id===selectedAdmission)!;

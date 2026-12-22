@@ -17,8 +17,8 @@ export function GovernanceReportingWorkbench({module}:Props){
  const [caseFilter,setCaseFilter]=useState("All");
  const [query,setQuery]=useState("");
  const [reportType,setReportType]=useState("Admissions funnel");
- const [from,setFrom]=useState("2026-01-01");
- const [to,setTo]=useState("2026-12-31");
+ const [from,setFrom]=useState(getLocalYearStartInputValue());
+ const [to,setTo]=useState(getLocalDateInputValue());
  const [cohort,setCohort]=useState("All branches");
  const [preview,setPreview]=useState(false);
  const [documentName,setDocumentName]=useState("");

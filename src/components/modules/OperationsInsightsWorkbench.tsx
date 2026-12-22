@@ -1,11 +1,11 @@
 import {useState} from "react";
+import {getLocalDateInputValue,getLocalMonthStartInputValue} from "../../lib/date";
 import {Bus,Boxes,BriefcaseBusiness,Database,ChartNoAxesCombined} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
 import {canDispatchTransport,canAssignAsset,canPublishPlacement,canValidateBackup,canPrepareReport} from "../../domain/acceptanceRules";
 type Props={module:EducationModule};
-function dateInput(offset=0){const date=new Date();date.setDate(date.getDate()+offset);return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");}
-const today=dateInput();
-const monthStart=today.slice(0,7)+"-01";
+const today=getLocalDateInputValue();
+const monthStart=getLocalMonthStartInputValue();
 export function OperationsInsightsWorkbench({module}:Props){
  const [notice,setNotice]=useState("");
  const [route,setRoute]=useState("R-08 · North Campus");
@@ -21,7 +21,7 @@ export function OperationsInsightsWorkbench({module}:Props){
  const [assetState,setAssetState]=useState<"Available"|"Assigned"|"Maintenance">("Available");
  const [role,setRole]=useState("Software Developer");
  const [employer,setEmployer]=useState("Northstar Systems");
- const [deadline,setDeadline]=useState(dateInput(21));
+ const [deadline,setDeadline]=useState(getLocalDateInputValue(21));
  const [placement,setPlacement]=useState<"Draft"|"Published"|"Closed">("Draft");
  const [backupDate,setBackupDate]=useState(today);
  const [backupScope,setBackupScope]=useState("Tenant database + documents");
