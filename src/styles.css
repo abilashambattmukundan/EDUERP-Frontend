@@ -620,3 +620,11 @@ button[role="tab"],.module-operations-tabs>button,.module-screen-list>button,.wo
 /* Identity status metadata contrast */
 .identity-security-actions>span,.identity-session-list article>span{color:#43516e!important}
 .identity-session-list article small{color:#536078!important}
+
+/* WCAG AA contrast for workbench tables, investigation controls and activity metadata */
+.domain-domain-table th{color:#43516e!important}
+.domain-domain-table td{color:#43516e!important}
+.domain-domain-table td button{color:#51439a!important}
+.domain-domain-table td select{color:#263249!important}
+.ops-case-summary>span,.ops-history>p>span{color:#43516e!important}
+.ops-evidence-list small,.ops-two-col>section>p,.ops-control>header p{color:#536078!important}
