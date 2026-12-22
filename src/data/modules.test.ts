@@ -15,7 +15,7 @@ describe("Education ERP requirements catalogue",()=>{
     for(const item of modules){expect(item.name.length).toBeGreaterThan(0);expect(item.description.length).toBeGreaterThan(10);}
   });
   it("defines fields and valid role assignments for every module",()=>{
-    for(const item of modules){expect(item.fields.length).toBeGreaterThan(0);expect(new Set(item.fields.map(field=>field.name)).size).toBe(item.fields.length);for(const role of item.roles)expect(roles).toContain(role);}
+    for(const item of modules){expect(item.fields.length).toBeGreaterThanOrEqual(7);expect(new Set(item.fields.map(field=>field.name)).size).toBe(item.fields.length);for(const field of item.fields){expect(["text","date","number","email","select"]).toContain(field.type);if(field.type==="select")expect(field.options?.length).toBeGreaterThan(0);}for(const role of item.roles)expect(roles).toContain(role);}
   });
   it("provides a label and a role group for every role",()=>{
     for(const role of roles){expect(roleLabels[role]).toBeTruthy();expect(roleGroups[role]).toContain(role);}
