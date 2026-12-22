@@ -180,3 +180,76 @@ The previous green baseline is valid for its tested commit. The new expanded sca
 - Human review of visual density, narrow-screen usability, keyboard focus order in complex workbenches and real assistive-technology reading order remains necessary.
 - Demo role access and browser-local CRUD are presentation prototypes. Backend authorization and persistence remain deferred.
 - Phase 4 and backend-dependent portions of Phases 5–8 remain deferred. The ten-phase frontend review is not a production release sign-off.
+
+## Final UI review and acceptance gates — 2026-12-22
+
+### Verified baseline in the new repository
+
+Runs #545 and #546 completed successfully on commit `4e5029c11429369f414a58fdc98134f8c84539d4`:
+- Vitest unit suite: passed.
+- TypeScript typecheck: passed.
+- Playwright: 58/58 passed.
+- Production build: passed.
+- The 44 module creation journey, record lifecycle journey, role presentation, keyboard checks and responsive overflow sweeps were included in that run.
+
+### Expanded all-module accessibility checks
+
+- The all-44-module workspace axe scan and all-44 record-dialog axe/label/keyboard journeys were added in commits `b712f77b`, `8406f639` and `0d998e0c`.
+- The first full workspace scan completed with 59 passing tests and one failure: EDU-002's `.table-filter` text had insufficient contrast. All 44 record-dialog axe scans and all 44 record-form label/keyboard checks passed in that same run.
+- Fixed the specific filter foreground to `#43516e` and added focused-state styling in commit `8881d9ae`.
+- A fresh all-module accessibility scan was triggered by that fix (run #555 at the last status check). The new workflow-specific tests were also triggered (run #557). Their results must be checked before treating these expanded gates as passed.
+
+### Code review of the four named specialist experiences
+
+| Experience | Frontend elements inspected | Current limitation to retain |
+|---|---|---|
+| Authentication (standalone `/auth`) | Sign-in form, password visibility, required-field feedback, recovery request preview, six-digit MFA preview | No real identity provider, email delivery, credential verification, session or token issuance |
+| Identity/access (EDU-003/004) | Invitation/account states, MFA method/enrolment preview, local session list/revoke, scoped permission policy and independent-approver UI | No real authentication, OTP validation, identity lifecycle, server-side permissions or session revocation |
+| Approvals (EDU-025) | Request selection, delegate entry, reason-required approve/reject, decision history | Sample requests only; no persisted route graph, conditional/parallel routing, SLA, delegated authority or immutable history |
+| Investigations (EDU-029) | Case selection, owner/state, evidence metadata, review state, activity notes/history | No actual file upload, hashes, custody controls, restricted-case enforcement or durable audit |
+| Reporting (EDU-035) | Report selection, date range, format/schedule options, local preview and configuration CSV download | Preview is configuration metadata only; PDF/XLSX rendering, data queries and scheduled delivery are not implemented |
+
+### Additional workflow browser coverage authored
+
+Commit `3dd508c3` adds Playwright interaction journeys for:
+- EDU-003 MFA preparation/verification preview and session revoke.
+- EDU-029 evidence metadata creation/review and case activity note.
+- EDU-025 delegation and reasoned approval with decision history.
+- EDU-035 period validation, report preview and CSV configuration download.
+- axe WCAG 2.1 A/AA scans of all four specialist screens.
+
+The CI run for these new journeys must pass before they count as accepted evidence.
+
+### Ten-phase frontend status
+
+| Phase | Current evidence-based conclusion |
+|---|---|
+| 1. Foundation | Baseline implemented; unit, build, responsive-overflow and skip-link tests exist. Manual visual and assistive-technology review still open. |
+| 2. Catalogue | All 44 routes have browser smoke coverage and all 44 are included in the responsive sweep. |
+| 3. Specialist workflows | Dedicated workbenches and local form/record flows exist; selected high-risk journeys are being tested separately. Not all module-specific workflows have equivalent end-to-end depth. |
+| 4. API experience | Client, error and offline presentation foundations exist; live API loading/retry/conflict semantics are not integrated. Frontend mock-state acceptance only. |
+| 5. Identity/access | Sign-in/recovery/MFA/permission/session UI exists; real authentication and authorization are intentionally deferred. |
+| 6. Persistent workflow | Local approval, investigation, evidence and lifecycle previews exist; no server persistence or audit guarantees. |
+| 7. Reporting/notifications | Report configuration/preview and notification surfaces exist; live datasets, provider delivery and scheduled jobs are deferred. |
+| 8. Backup/operations | Backup policy and restore-evidence preview/incident UI exist; no infrastructure execution or verified recovery. |
+| 9. Quality | Green baseline CI; extended all-module accessibility scan found and received a contrast correction; newest scans still require a green result and manual review. |
+| 10. Release | Delivery dashboard and readiness documentation exist; final product-owner sign-off and production release evidence remain open. |
+
+### Manual review checklist — not represented as completed
+
+A human reviewer with the actual app in a browser and assistive technology should verify:
+- Keyboard-only traversal of each portal, module navigation, dialogs, tables, command palette and notifications; visible focus, logical order, Escape behaviour and return focus.
+- NVDA + Firefox or NVDA + Chrome on Windows; VoiceOver + Safari on macOS/iOS if those platforms are in the supported audience.
+- Announced page/section headings, form labels, required and invalid state, dynamic success/error announcements, table header relationships and modal names/descriptions.
+- Representative mobile/tablet/desktop visual layout for each module family (not just absence of horizontal overflow), including long labels, empty/error states, dense tables and right-to-left if enabled.
+- Authentication, approvals, investigation and report screens with keyboard and screen-reader use, including disabled states, validation feedback and downloads.
+
+### Final acceptance decision
+
+**Frontend automated baseline: passed on commit `4e5029c1` (runs #545 and #546).**
+
+**Expanded accessibility and specialist workflow acceptance: pending their newer CI runs.**
+
+**Manual screen-reader and human visual sign-off: not performed and must not be marked complete from automated CI.**
+
+The user requested backend work be deferred. Accordingly, no production claims are made for persistent records, server-side roles, identity, approval enforcement, evidence file custody, report scheduling, backup/restore or delivery integrations. Keep this feature branch separate from `main` pending the user's explicit merge instruction.
