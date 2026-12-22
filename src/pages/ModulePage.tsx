@@ -8,6 +8,7 @@ import {RecordCreateForm} from "../components/modules/RecordCreateForm";
 import {ApprovalQueueDemo} from "../components/modules/ApprovalQueueDemo";
 import {AuditTimeline} from "../components/modules/AuditTimeline";
 import {ModuleWorkspacePanel} from "../components/modules/ModuleWorkspacePanel";
+import {DomainWorkflowWorkbench} from "../components/modules/DomainWorkflowWorkbench";
 import {ModuleRequirementAuditPanel} from "../components/modules/ModuleRequirementAuditPanel";
 import {ModuleOperationsConsole} from "../components/modules/ModuleOperationsConsole";
 import {AcademicFinanceWorkbench} from "../components/modules/AcademicFinanceWorkbench";
@@ -86,6 +87,7 @@ export default function ModulePage(){
   <SectionHeading title={module.name} subtitle={module.description} action={<Button onClick={()=>setCreating(true)}><Plus size={15}/> Create record</Button>}/>
   <div className="module-stat-grid"><div className="panel"><small>VISIBLE RECORDS</small><strong>{visible.length}</strong><span>in this demo session</span></div><div className="panel"><small>MODULE FIELDS</small><strong>{module.fields.length}</strong><span>configured data fields</span></div><div className="panel"><small>RECORDS CREATED</small><strong>{records.length}</strong><span>local, non-persistent</span></div></div>
   <ModuleWorkspacePanel module={module} onCreate={()=>setCreating(true)}/>
+  <DomainWorkflowWorkbench module={module} onCreate={()=>setCreating(true)}/>
   <ModuleOperationsConsole module={module} recordCount={records.length} onCreate={()=>setCreating(true)}/>
   <AcademicFinanceWorkbench module={module}/>
   <GovernanceReportingWorkbench module={module}/>
