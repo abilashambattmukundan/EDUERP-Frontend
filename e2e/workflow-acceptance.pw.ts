@@ -37,7 +37,7 @@ test("approval screen supports delegation and reasoned decisions",async({page})=
  await page.getByLabel("Delegate").fill("Vice Principal");
  await page.getByRole("button",{name:"Record delegation"}).click();
  await expect(page.getByRole("status")).toContainText("no permission was granted");
- await page.getByLabel("Decision reason").fill("Reviewed eligibility and supporting policy reference POL-2026-01.");
+ await page.locator(".ops-control").getByPlaceholder("Reason and policy reference required").fill("Reviewed eligibility and supporting policy reference POL-2026-01.");
  await page.getByRole("button",{name:"Approve",exact:true}).click();
  await expect(page.getByRole("status")).toContainText("Approval marked approved locally");
  await expect(page.locator(".ops-history")).toContainText("Approved: Reviewed eligibility");
@@ -46,10 +46,10 @@ test("approval screen supports delegation and reasoned decisions",async({page})=
 test("report screen validates period, previews configuration and exports CSV settings",async({page})=>{
  await page.goto("/edu-035");
  await expect(page.getByRole("heading",{name:/Report preview & schedule/i})).toBeVisible();
- await page.getByLabel("From").fill("2026-12-01");
- await page.getByLabel("To").fill("2026-12-22");
- await page.getByLabel("Output format").selectOption("CSV");
- await page.getByLabel("Schedule").selectOption("Monthly");
+ await page.locator(".ops-control").getByLabel("From").fill("2026-12-01");
+ await page.locator(".ops-control").getByLabel("To").fill("2026-12-22");
+ await page.locator(".ops-control").getByLabel("Output format").selectOption("CSV");
+ await page.locator(".ops-control").getByLabel("Schedule").selectOption("Monthly");
  await page.getByRole("button",{name:"Build report preview"}).click();
  await expect(page.getByText(/configuration validated locally/i)).toBeVisible();
  await expect(page.locator(".ops-report-preview")).toContainText("Monthly");
