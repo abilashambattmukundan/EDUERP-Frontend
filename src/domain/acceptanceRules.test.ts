@@ -11,12 +11,12 @@ describe("Education ERP acceptance rules",()=>{
   expect(calculateProratedPayroll({basic:1,allowances:0,deductions:0,paidDays:31,periodDays:30}).valid).toBe(false);
  });
  it("validates refunds against a captured payment",()=>{
-  expect(validateRefund(250,1000)).toBe(true);expect(validateRefund(1001,1000)).toBe(false);expect(validateRefund(0,1000)).toBe(false);
+  expect(validateRefund(250,1000)).toBe(true);expect(validateRefund(250,1000,750)).toBe(true);expect(validateRefund(251,1000,750)).toBe(false);expect(validateRefund(1001,1000)).toBe(false);expect(validateRefund(0,1000)).toBe(false);expect(validateRefund(10,1000,-1)).toBe(false);
  });
  it("rejects marks outside the configured maximum",()=>{
   expect(validateMark(0,100)).toBe(true);expect(validateMark(100,100)).toBe(true);expect(validateMark(101,100)).toBe(false);expect(validateMark(-1,100)).toBe(false);
  });
  it("validates ordered date ranges",()=>{
-  expect(validateDateRange("2026-01-01","2026-12-31")).toBe(true);expect(validateDateRange("2026-12-31","2026-01-01")).toBe(false);
+  expect(validateDateRange("2026-01-01","2026-12-31")).toBe(true);expect(validateDateRange("2026-12-31","2026-01-01")).toBe(false);expect(validateDateRange("2026-02-30","2026-03-01")).toBe(false);expect(validateDateRange("2026-13-01","2026-13-02")).toBe(false);
  });
 });
