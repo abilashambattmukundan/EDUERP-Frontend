@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {calculateProratedPayroll,canAdvanceAdmission,canMoveStudent,canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,findTimetableConflicts,validateDateRange,validateEmployeeOnboarding,validateMark,validateRefund} from "./acceptanceRules";
+import {calculateProratedPayroll,canAdvanceAdmission,canMoveStudent,canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,canPublishAssignment,canStartLabSession,validateFeePayment,validateStockMovement,findTimetableConflicts,validateDateRange,validateEmployeeOnboarding,validateMark,validateRefund} from "./acceptanceRules";
 describe("Education ERP acceptance rules",()=>{
  it("detects overlapping teacher and room assignments but ignores adjacent slots",()=>{
   const slots=[{id:"a",day:"Mon",start:9,end:10,teacher:"T1",room:"R1"},{id:"b",day:"Mon",start:9.5,end:10.5,teacher:"t1",room:"R2"},{id:"c",day:"Mon",start:10.5,end:11,teacher:"T1",room:"R1"}];
@@ -67,5 +67,31 @@ describe("Education ERP acceptance rules",()=>{
   expect(canTransitionResult("Moderated","Approved",101,100,"Reviewed")).toBe(false);
   expect(canTransitionResult("Approved","Published",80,100)).toBe(true);
   expect(canTransitionResult("Draft","Published",80,100)).toBe(false);
+ });
+
+ it("gates assignment publication on complete valid details",()=>{
+  expect(canPublishAssignment("Unit 4","Mathematics","2026-12-29",20,"2026-12-22")).toBe(true);
+  expect(canPublishAssignment("","Mathematics","2026-12-29",20,"2026-12-22")).toBe(false);
+  expect(canPublishAssignment("Unit 4","Mathematics","2026-12-21",20,"2026-12-22")).toBe(false);
+  expect(canPublishAssignment("Unit 4","Mathematics","2026-12-29",0,"2026-12-22")).toBe(false);
+ });
+ it("requires lab capacity, supervisor and passed safety inspection",()=>{
+  expect(canStartLabSession(24,18,"Passed","Dr. Varma")).toBe(true);
+  expect(canStartLabSession(24,25,"Passed","Dr. Varma")).toBe(false);
+  expect(canStartLabSession(24,18,"Pending","Dr. Varma")).toBe(false);
+  expect(canStartLabSession(24,0,"Passed","Dr. Varma")).toBe(false);
+  expect(canStartLabSession(24,18,"Passed","")).toBe(false);
+ });
+ it("prevents invalid stock issues and non-integer quantities",()=>{
+  expect(validateStockMovement(10,5,"Issue")).toBe(true);
+  expect(validateStockMovement(10,11,"Issue")).toBe(false);
+  expect(validateStockMovement(10,1.5,"Receive")).toBe(false);
+  expect(validateStockMovement(10,5,"Receive")).toBe(true);
+ });
+ it("keeps fee allocations within the outstanding balance",()=>{
+  expect(validateFeePayment(18000,10000,8000)).toBe(true);
+  expect(validateFeePayment(18000,10000,8001)).toBe(false);
+  expect(validateFeePayment(18000,18000,1)).toBe(false);
+  expect(validateFeePayment(18000,10000,0)).toBe(false);
  });
 });
