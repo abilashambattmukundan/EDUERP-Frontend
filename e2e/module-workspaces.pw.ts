@@ -37,7 +37,7 @@ test("all 44 modules support a complete local create-record journey",async({page
    else await control.fill("Demo "+field.label);
   }
   await dialog.getByRole("button",{name:"Create record",exact:true}).click();
-  if(!(await dialog.locator(".form-success").count())){const errors=await dialog.locator(".field-error").allTextContents();throw new Error(module.code+" create validation failed: "+errors.join(" | "));}
+  try{await expect(dialog.locator(".form-success")).toBeVisible({timeout:2500});}catch{const errors=await dialog.locator(".field-error").allTextContents();throw new Error(module.code+" create validation failed: "+errors.join(" | ")+"; values="+JSON.stringify(await dialog.locator("input,select").evaluateAll(nodes=>nodes.map(node=>({name:(node as HTMLInputElement).name,value:(node as HTMLInputElement).value})))));}
   await expect(dialog.locator(".form-success")).toContainText("Added in this demo session");
   await dialog.locator(".form-success").getByRole("button",{name:"Done"}).click();
   await expect(page.getByText("1 local records")).toBeVisible();
@@ -69,7 +69,8 @@ test("record create, edit, detail, search, filter and delete journeys work local
   else await control.fill("Demo "+field.label);
  }
  await dialog.getByRole("button",{name:"Create record",exact:true}).click();
- await dialog.getByRole("button",{name:"Done"}).click();
+ await expect(dialog.locator(".form-success")).toBeVisible();
+ await dialog.locator(".form-success").getByRole("button",{name:"Done"}).click();
  const row=page.locator("tbody tr").filter({hasText:"Demo"});
  await expect(row).toBeVisible();
  await row.getByRole("button",{name:/View record/}).click();
