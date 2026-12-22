@@ -366,3 +366,45 @@ test("module workflow input state is preserved while moving between sections",as
  await page.getByRole("tab",{name:"Workflows"}).click();
  await expect(page.getByRole("textbox",{name:"Page content",exact:true})).toHaveValue("Unsaved draft text must remain while the user reviews records.");
 });
+
+
+test("admissions pipeline enforces document, eligibility and offer gates before enrolment",async({page})=>{
+ await page.goto("/edu-005");
+ await openWorkflows(page);
+ await page.getByRole("button",{name:"Eligibility",exact:true}).click();
+ await expect(page.getByRole("status")).toContainText("Complete its required identity, document, eligibility or offer acceptance checks");
+ await page.getByLabel("Required documents verified").check();
+ await page.getByRole("button",{name:"Eligibility",exact:true}).click();
+ await page.getByLabel("Eligibility assessment passed").check();
+ await page.getByRole("button",{name:"Review",exact:true}).click();
+ await page.getByRole("button",{name:"Offer",exact:true}).click();
+ await page.getByLabel("Offer acceptance recorded").check();
+ await page.getByRole("button",{name:"Accepted",exact:true}).click();
+ await page.getByRole("button",{name:"Enrolled",exact:true}).click();
+ await expect(page.getByRole("status")).toContainText("moved to Enrolled in this local preview");
+});
+
+test("student transfer requires both destination and reason before lifecycle change",async({page})=>{
+ await page.goto("/edu-006");
+ await openWorkflows(page);
+ await page.getByLabel("Proposed movement").selectOption("Transferred");
+ await page.getByRole("button",{name:"Prepare lifecycle change"}).click();
+ await expect(page.getByRole("status")).toContainText("a reason is required, and transfers need a destination");
+ await page.getByLabel("Destination institution / class").fill("South Campus · Grade 9");
+ await page.getByLabel("Reason and evidence reference").fill("Family relocation · REF-TR-2026-014");
+ await page.getByRole("button",{name:"Prepare lifecycle change"}).click();
+ await expect(page.getByRole("status")).toContainText("Student movement prepared locally");
+ await expect(page.locator(".domain-domain-table")).toContainText("Transferred");
+ await expect(page.locator(".domain-domain-table")).toContainText("South Campus · Grade 9");
+});
+
+test("employee onboarding cannot pass until every mandatory evidence item is checked",async({page})=>{
+ await page.goto("/edu-008");
+ await openWorkflows(page);
+ await page.getByRole("button",{name:"Validate onboarding readiness"}).click();
+ await expect(page.getByRole("alert")).toContainText("Complete the employee code, valid joining date and all mandatory evidence");
+ await page.getByLabel("Transfer certificate").check();
+ await page.getByLabel("Guardian consent").check();
+ await page.getByRole("button",{name:"Validate onboarding readiness"}).click();
+ await expect(page.getByRole("status")).toContainText("Employee onboarding checklist ready for HR review");
+});
