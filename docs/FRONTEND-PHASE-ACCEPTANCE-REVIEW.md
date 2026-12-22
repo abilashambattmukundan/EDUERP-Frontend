@@ -105,3 +105,34 @@ Runs #508 and #509 were started against the subsequent CSS/accessibility remedia
 ### Phase sign-off
 
 The phase matrix above remains evidence-based. Browser tests being added or queued do not constitute a pass. Manual screen-reader review, full module-family interaction checks and release-owner sign-off remain open until evidenced.
+
+## Successful frontend CI evidence — 2026-12-22
+
+The following GitHub Actions runs completed successfully on the feature branch:
+
+- Run #542, commit `264c1b65a544884d4539c7875db16d55d7a261b0`: unit tests, TypeScript typecheck, browser acceptance and production build all passed.
+- Run #543, commit `550230346b6276ef205dc6c9f4cdbebb47884bba`: unit tests, TypeScript typecheck, browser acceptance and production build all passed.
+- Run #544, commit `550230346b6276ef205dc6c9f4cdbebb47884bba`: unit tests, TypeScript typecheck, browser acceptance and production build all passed.
+
+Run #544 browser output: **58 passed, 0 failed**. It includes:
+- 44 module route/workspace smoke journeys.
+- One local create-record journey covering all 44 module schemas under the Institution Admin demo role.
+- Role-switcher allow/deny UI check.
+- Create, detail, edit, search/filter and delete local record lifecycle.
+- Record-dialog keyboard focus and Escape handling.
+- Authentication and all 44 module routes at mobile, tablet and desktop widths.
+- axe-core WCAG 2.1 A/AA scans on the authentication screen and one representative module screen, with zero reported violations.
+
+The production Vite build completed successfully (1,769 modules transformed).
+
+### Updated acceptance interpretation
+
+The latest CI now establishes a green automated frontend pipeline for the tested commit. This is materially stronger than the previous pending state. It does **not** establish every phase as fully accepted:
+- Browser authorization is a demo-role UI check, not server-side access control.
+- Create/edit/delete operations are local browser-session previews, not persistent backend workflows.
+- Automated axe coverage includes authentication and a representative module, not every component state or route.
+- Responsive overflow is checked across all 44 module routes at the configured viewport widths; visual quality and content usability still need human review.
+- Manual screen-reader testing and release-owner sign-off remain outstanding.
+- Phase 4 integration and backend-dependent portions of Phases 5–8 remain explicitly deferred by project scope.
+
+Do not merge this branch or mark backend-dependent production readiness based on this frontend CI result.
