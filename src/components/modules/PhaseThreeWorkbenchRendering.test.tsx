@@ -9,6 +9,7 @@ import {AcademicFinanceWorkbench} from "./AcademicFinanceWorkbench";
 import {AdmissionsLifecycleWorkbench} from "./AdmissionsLifecycleWorkbench";
 import {AttendanceAssessmentWorkbench} from "./AttendanceAssessmentWorkbench";
 import {EngagementGovernanceWorkbench} from "./EngagementGovernanceWorkbench";
+import {DomainWorkflowWorkbench,domainWorkflowSpecs} from "./DomainWorkflowWorkbench";
 import {GovernanceReportingWorkbench} from "./GovernanceReportingWorkbench";
 import {InstitutionIdentityWorkbench} from "./InstitutionIdentityWorkbench";
 import {LearningOperationsWorkbench} from "./LearningOperationsWorkbench";
@@ -40,6 +41,19 @@ describe("Phase 3 specialist workbench rendering",()=>{
   expect(markup).toContain("Authentication and access experience");
   expect(markup).toContain("Production acceptance and release experience");
   expect(markup).toContain("backend later");
+ });
+ it("renders a dedicated domain workflow with screens, actions, states and evidence for all 44 modules",()=>{
+  expect(Object.keys(domainWorkflowSpecs)).toHaveLength(44);
+  for(const module of modules){
+   const spec=domainWorkflowSpecs[module.code];
+   expect(spec,module.code+" domain specification").toBeTruthy();
+   expect(spec?.areas.length,module.code+" work areas").toBeGreaterThanOrEqual(4);
+   expect(spec?.actions.length,module.code+" actions").toBeGreaterThanOrEqual(4);
+   expect(spec?.states.length,module.code+" lifecycle states").toBeGreaterThanOrEqual(3);
+   expect(spec?.evidence,module.code+" evidence").toBeTruthy();
+   const markup=renderToStaticMarkup(createElement(DomainWorkflowWorkbench,{module,onCreate:()=>{}}));
+   expect(markup,module.code+" mounted domain workflow").toContain(module.name+" operations");
+  }
  });
  it("renders the shared operational and requirement panels for all 44 modules",()=>{
   for(const module of modules){
