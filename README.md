@@ -56,7 +56,19 @@ npm run dev
 npm test
 npm run typecheck
 npm run build
+npm run test:e2e
 ```
+
+## Browser and accessibility acceptance
+
+Install Chromium for Playwright once with:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+The Playwright suite covers all 44 module routes and local create flows, record lifecycle, demo-role access presentation, responsive viewport checks, automated axe WCAG scans, specialist workflow journeys and screenshot capture for human visual review. CI uploads screenshots and traces as a workflow artifact. The manual NVDA/VoiceOver protocol and reviewer sign-off template are in `docs/MANUAL-SCREEN-READER-AND-VISUAL-SIGNOFF.md`.
 
 ## Important implementation boundaries
 
