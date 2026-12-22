@@ -245,3 +245,93 @@ test("curriculum setup captures instructor, room and prerequisite fields",async(
  await page.getByRole("button",{name:"Validate curriculum"}).click();
  await expect(page.getByRole("status")).toContainText("Curriculum unit validated and marked reviewed locally");
 });
+
+
+test("timetable entry displays minute-accurate time and flags teacher and room conflicts",async({page})=>{
+ await page.goto("/edu-011");
+ await openWorkflows(page);
+ await page.getByLabel("Teacher").fill("Ms. Nair");
+ await page.getByLabel("Room").fill("Room 101");
+ await page.getByLabel("Start time").fill("09:30");
+ await page.getByLabel("End time").fill("10:30");
+ await page.getByRole("button",{name:"Add timetable slot"}).click();
+ await expect(page.locator(".domain-domain-table")).toContainText("09:30–10:30");
+ await expect(page.locator(".domain-risk-list")).toContainText("detected draft conflicts");
+ await expect(page.getByRole("status")).toContainText("Timetable draft added locally");
+});
+
+test("question bank supports type and marks configuration with validated input",async({page})=>{
+ await page.goto("/edu-014");
+ await openWorkflows(page);
+ await page.getByRole("textbox",{name:"New question"}).fill("Convert three quarters into a decimal.");
+ await page.getByLabel("Question type").selectOption("MCQ");
+ await page.getByLabel("Marks").fill("8");
+ await page.getByRole("button",{name:"Add question"}).click();
+ const row=page.locator(".domain-domain-table tbody tr").filter({hasText:"Convert three quarters"});
+ await expect(row).toContainText("MCQ");
+ await expect(row).toContainText("8");
+ await expect(page.getByRole("status")).toContainText("Question added to the local draft bank");
+});
+
+test("payroll preview recalculates prorated net pay when paid days change",async({page})=>{
+ await page.goto("/edu-020");
+ await openWorkflows(page);
+ await page.getByLabel("Paid days").fill("15");
+ await expect(page.locator(".domain-pay-summary")).toContainText("23,250");
+ await page.getByLabel("Paid days").fill("31");
+ await expect(page.getByRole("alert")).toContainText("Paid days cannot exceed the period");
+});
+
+test("fee workflow rejects over-allocation and accepts a valid local allocation",async({page})=>{
+ await page.goto("/edu-019");
+ await openWorkflows(page);
+ await page.getByLabel("Payment amount (INR)").fill("9000");
+ await page.getByRole("button",{name:"Allocate payment"}).click();
+ await expect(page.getByRole("status")).toContainText("cannot exceed the outstanding invoice balance");
+ await page.getByLabel("Payment amount (INR)").fill("2500");
+ await page.getByRole("button",{name:"Allocate payment"}).click();
+ await expect(page.getByRole("status")).toContainText("Payment allocation prepared locally");
+ await page.getByLabel("Refund amount (INR)").fill("1500");
+ await page.getByRole("button",{name:"Validate refund request"}).click();
+ await expect(page.getByRole("status")).toContainText("Refund request validated in local preview");
+});
+
+test("document signing and notification retry controls preserve explicit local status",async({page})=>{
+ await page.goto("/edu-024");
+ await openWorkflows(page);
+ await page.getByRole("button",{name:"Request signature"}).click();
+ await expect(page.getByRole("status")).toContainText("Signature request prepared locally");
+ await page.getByRole("button",{name:"Mark signed"}).click();
+ await expect(page.locator(".domain-domain-table")).toContainText("Signed");
+
+ await page.goto("/edu-022");
+ await openWorkflows(page);
+ const failedDelivery=page.locator(".domain-domain-table tbody tr").filter({hasText:"NTF-1002"});
+ await failedDelivery.getByRole("button",{name:"Retry"}).click();
+ await expect(failedDelivery).toContainText("Retrying");
+ await expect(failedDelivery).toContainText("2/5");
+ await expect(page.getByRole("status")).toContainText("retry queued locally");
+});
+
+test("communication composer validates, schedules and marks the local draft as sent",async({page})=>{
+ await page.goto("/edu-021");
+ await openWorkflows(page);
+ await page.getByRole("button",{name:"Validate & submit for review"}).click();
+ await expect(page.getByRole("status")).toContainText("ready for review");
+ await page.getByRole("button",{name:"Approve schedule"}).click();
+ await expect(page.getByRole("status")).toContainText("Message scheduled in local preview");
+ await page.getByRole("button",{name:"Mark sent"}).click();
+ await expect(page.getByRole("status")).toContainText("Message marked sent in local preview only");
+});
+
+test("incident register creates and advances a local incident",async({page})=>{
+ await page.goto("/edu-036");
+ await openWorkflows(page);
+ await page.getByLabel("Incident title").fill("Classroom network outage");
+ await page.getByLabel("Severity").selectOption("High");
+ await page.getByRole("button",{name:"Create incident"}).click();
+ const incident=page.locator(".ops-evidence-list article").filter({hasText:"Classroom network outage"});
+ await expect(incident).toContainText("High");
+ await incident.getByRole("button",{name:"Advance incident state"}).click();
+ await expect(incident).toContainText("Investigating");
+});
