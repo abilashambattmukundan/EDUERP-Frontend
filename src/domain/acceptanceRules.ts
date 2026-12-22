@@ -166,3 +166,22 @@ export function canPublishCompetition(name:string,sport:string,coach:string,regi
 export function canActivateStudentSupport(studentId:string,concern:string,owner:string,actionPlan:string,reviewDate:string,now:string,consentRecorded:boolean){
  return !!studentId.trim()&&!!concern.trim()&&!!owner.trim()&&!!actionPlan.trim()&&validateDateRange(now,reviewDate)&&reviewDate>=now&&consentRecorded;
 }
+
+export function validateInstitutionSetup(name:string,code:string,branch:string,academicYear:string,start:string,end:string){
+ return !!name.trim()&&/^[A-Z0-9-]{3,20}$/.test(code)&&!!branch.trim()&&!!academicYear.trim()&&validateDateRange(start,end);
+}
+export function validateCmsDraft(title:string,slug:string,publishDate:string,now:string){
+ return !!title.trim()&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)&&validateDateRange(now,publishDate)&&publishDate>=now;
+}
+export function validateIdentityInvitation(name:string,email:string){
+ return !!name.trim()&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+}
+export function canActivateIdentity(current:"Invited"|"Verified"|"Active"|"Suspended"|"Revoked",mfa:"Required"|"Pending"|"Enabled"){
+ return current==="Verified"&&mfa==="Enabled";
+}
+export function validateAccessPolicy(name:string,permission:string,scope:string,requester:string,approver:string){
+ return !!name.trim()&&/^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/.test(permission)&&!!scope.trim()&&!!requester.trim()&&!!approver.trim()&&requester.trim().toLowerCase()!==approver.trim().toLowerCase();
+}
+export function validateCurriculum(programme:string,course:string,subject:string,term:string,capacity:number){
+ return !!programme.trim()&&/^[A-Z0-9-]{2,20}$/.test(course)&&!!subject.trim()&&!!term.trim()&&Number.isInteger(capacity)&&capacity>0;
+}
