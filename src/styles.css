@@ -755,3 +755,27 @@ body{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Seg
  .page-content button:not(.icon-button){font-size:10px}
  .page-content input,.page-content select,.page-content textarea{font-size:12px}
 }
+
+/* Module-level progressive disclosure: avoid stacking every workbench on long pages. */
+.module-section-tabs{display:flex;align-items:center;gap:6px;overflow-x:auto;margin:16px 0 13px;padding:5px;border:1px solid #e9ecf4;border-radius:12px;background:rgba(255,255,255,.84);scrollbar-width:thin}
+.module-section-tabs button{flex:0 0 auto;min-height:38px;padding:9px 13px;border:1px solid transparent;border-radius:8px;background:transparent;color:#68758e;font:700 9px "DM Sans",sans-serif;white-space:nowrap;cursor:pointer}
+.module-section-tabs button:hover{background:#f4f3ff;color:#6559bd}
+.module-section-tabs button.active{border-color:#e3defb;background:#f0efff;color:#5f53b7;box-shadow:0 2px 7px rgba(80,68,160,.08)}
+.module-section-tabs button:focus-visible{outline:3px solid #897be4;outline-offset:2px}
+.module-section-panel{min-width:0;outline:none}
+.module-section-panel:focus-visible{outline:2px solid #897be4;outline-offset:3px;border-radius:12px}
+.module-records-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:10px 0 13px}
+.module-records-heading h3{margin:5px 0;color:#40506d;font:700 15px Manrope,sans-serif}
+.module-records-heading p{margin:0;color:#8793a8;font-size:9px;line-height:1.6}
+.module-record-count{flex:0 0 auto;padding:6px 9px;border:1px solid #e9e6fb;border-radius:20px;background:#f5f3ff;color:#6f62c3;font-size:8px;font-weight:700}
+.module-screen-fields{margin:13px 0;padding:11px;border:1px solid #edf0f6;border-radius:9px;background:#fbfcff}
+.module-screen-fields>strong{font:700 9px Manrope;color:#4e5c77}
+.module-screen-fields ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0 0;padding:0;list-style:none}
+.module-screen-fields li{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:7px 8px;border:1px solid #eef0f6;border-radius:7px;background:white;color:#596782;font-size:8px}
+.module-screen-fields li small{flex:0 0 auto;color:#8d98ac;font-size:7px}
+@media(max-width:680px){
+ .module-section-tabs{margin-inline:-2px;padding:4px;gap:4px}
+ .module-section-tabs button{min-height:40px;padding:9px 11px}
+ .module-records-heading{align-items:flex-start;flex-direction:column}
+ .module-screen-fields ul{grid-template-columns:1fr}
+}

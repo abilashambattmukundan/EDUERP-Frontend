@@ -148,3 +148,31 @@ test("approval requires a reason and supports a reasoned rejection",async({page}
  await expect(control.getByRole("status")).toContainText("Approval marked rejected locally");
  await expect(control.locator(".ops-history")).toContainText("Rejected: Rejected after reviewing");
 });
+
+
+test("module sections provide progressive disclosure and real local-record report exports",async({page})=>{
+ await page.goto("/edu-001");
+ const sectionTabs=page.getByRole("tablist",{name:"Institution Management sections"});
+ const overview=sectionTabs.getByRole("tab",{name:"Overview"});
+ const workflows=sectionTabs.getByRole("tab",{name:"Workflows"});
+ await overview.focus();
+ await page.keyboard.press("ArrowRight");
+ await expect(workflows).toBeFocused();
+ await expect(workflows).toHaveAttribute("aria-selected","true");
+ await expect(page.getByRole("heading",{name:/Institution Management operations/i})).toBeVisible();
+
+ await sectionTabs.getByRole("tab",{name:"Actions & reports"}).click();
+ const reports=page.getByRole("button",{name:"Reports",exact:true});
+ await reports.click();
+ await expect(page.getByText(/CSV export · 0 visible local demo records/i)).toBeVisible();
+ const download=page.waitForEvent("download");
+ await page.getByRole("button",{name:/Institution directory/}).click();
+ expect((await download).suggestedFilename()).toContain("edu-001-institution-directory.csv");
+ await expect(page.getByRole("status")).toContainText("0 local demo records");
+
+ await sectionTabs.getByRole("tab",{name:"Records"}).click();
+ await expect(page.getByRole("heading",{name:"Institution Management records"})).toBeVisible();
+ await expect(page.getByRole("textbox",{name:"Search Institution Management"})).toBeVisible();
+ await sectionTabs.getByRole("tab",{name:"Requirements"}).click();
+ await expect(page.getByRole("heading",{name:"Functional requirement audit"})).toBeVisible();
+});
