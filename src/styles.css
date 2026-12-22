@@ -628,3 +628,9 @@ button[role="tab"],.module-operations-tabs>button,.module-screen-list>button,.wo
 .domain-domain-table td select{color:#263249!important}
 .ops-case-summary>span,.ops-history>p>span{color:#43516e!important}
 .ops-evidence-list small,.ops-two-col>section>p,.ops-control>header p{color:#536078!important}
+
+/* Payroll summary and helper-note contrast corrections */
+.domain-pay-summary span{color:#43516e!important}
+.domain-local-note{color:#536078!important}
+.domain-risk-list>strong{color:#5b4a35!important}
+.domain-risk-list p{color:#65543d!important}
