@@ -296,3 +296,27 @@ Run #557 reached 61 passing browser tests and identified:
 - Approval and reporting browser selectors matched duplicate labels elsewhere on the large module page; scoped them to the dedicated `.ops-control` workbench / unique reason placeholder in `4318a91f`.
 
 Runs #561 onward validate the identity contrast correction; runs #567/#568 validate the latest workflow selectors and final acceptance-document state. These new runs were queued at the last check.
+
+### Further accessibility and specialist test remediation — 2026-12-22
+
+The earlier all-module accessibility run identified:
+- EDU-006 table headings with low contrast.
+- EDU-029 investigation table headings and action controls with low contrast, and unnamed per-case status selects.
+- EDU-003 MFA/session status metadata with low contrast.
+
+The following corrections are now committed:
+- `9fd94288` — darken domain table headings/cells and row-action buttons; darken case summary and history metadata.
+- `591e3f08` — accessible name for each investigation case status selector.
+- `6a27a723` — accessible names for inline attendance, question-review and marks-moderation table controls.
+- `7496f834` — accessible name for each attendance-session row selector.
+- `3bf4e13b` — accessible name for each document signature-state selector.
+- `2118001f` — scope the approval decision test to the correct operations console, avoiding duplicate “Approve” buttons.
+- `764ae9b5` — add a human accessibility and visual review record with explicit unrun fields and sign-off requirements.
+
+### Current CI interpretation
+
+Runs #569/#570 and #573–#575 were against earlier commits and retain pre-remediation failures. Runs #579–#585 validate successive fixes; they were in progress or queued at the latest check. Do not treat earlier red runs as evidence that the new fixes failed, and do not treat new in-progress runs as a pass.
+
+### Manual review status
+
+The human review record is `docs/MANUAL-ACCESSIBILITY-AND-VISUAL-REVIEW.md`. It deliberately remains **Not run** until a human tester uses the running app with keyboard-only input and a screen reader and reviews actual rendered screenshots. The current environment cannot truthfully claim a manual NVDA/VoiceOver session or human visual sign-off.
