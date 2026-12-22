@@ -8,6 +8,7 @@ import {RecordCreateForm} from "../components/modules/RecordCreateForm";
 import {ApprovalQueueDemo} from "../components/modules/ApprovalQueueDemo";
 import {AuditTimeline} from "../components/modules/AuditTimeline";
 import {ModuleWorkspacePanel} from "../components/modules/ModuleWorkspacePanel";
+import {ModuleRequirementAuditPanel} from "../components/modules/ModuleRequirementAuditPanel";
 import {SectionHeading} from "../components/ui/SectionHeading";
 import {Button} from "../components/ui/Button";
 import {StatusBadge} from "../components/ui/StatusBadge";
@@ -73,6 +74,7 @@ export default function ModulePage(){
   <SectionHeading title={module.name} subtitle={module.description} action={<Button onClick={()=>setCreating(true)}><Plus size={15}/> Create record</Button>}/>
   <div className="module-stat-grid"><div className="panel"><small>VISIBLE RECORDS</small><strong>{visible.length}</strong><span>in this demo session</span></div><div className="panel"><small>MODULE FIELDS</small><strong>{module.fields.length}</strong><span>configured data fields</span></div><div className="panel"><small>RECORDS CREATED</small><strong>{records.length}</strong><span>local, non-persistent</span></div></div>
   <ModuleWorkspacePanel module={module} onCreate={()=>setCreating(true)}/>
+  <ModuleRequirementAuditPanel module={module}/>
   {settingsOpen&&<section className="panel table-settings"><div><div><span className="eyebrow">TABLE PREFERENCES</span><h3>Visible columns</h3><p>Choose which fields appear in this table. Export includes all fields.</p></div><button className="icon-button" onClick={()=>setSettingsOpen(false)} aria-label="Close table settings"><X size={17}/></button></div><div className="column-options">{module.fields.map(field=><label key={field.name}><input type="checkbox" checked={!hiddenFields.includes(field.name)} onChange={event=>setHiddenFields(current=>event.target.checked?current.filter(name=>name!==field.name):[...current,field.name])}/>{field.label}</label>)}</div><button className="text-link" onClick={()=>setHiddenFields([])}>Restore all columns</button></section>}
   <div className="panel data-panel">
    <div className="data-toolbar"><div className="data-search"><Search size={16}/><input aria-label={"Search "+module.name} placeholder={"Search "+module.name.toLowerCase()+"..."} value={query} onChange={event=>{setQuery(event.target.value);setPage(0)}}/></div>{statusField&&<select className="table-filter" aria-label={"Filter by "+statusField.label} value={statusFilter} onChange={event=>{setStatusFilter(event.target.value);setPage(0)}}><option value="all">All {statusField.label.toLowerCase()}s</option>{filterOptions.map(option=><option key={option} value={option}>{option}</option>)}</select>}<span className="data-count">{visible.length} local records</span><Button variant="secondary" onClick={exportCsv} disabled={visible.length===0}><Download size={14}/> Export CSV</Button></div>
