@@ -1,4 +1,4 @@
-import {useEffect,useRef} from "react";
+import {useEffect,useRef,type KeyboardEvent as ReactKeyboardEvent} from "react";
 import {NavLink,useNavigate} from "react-router-dom";
 import {ChevronDown,Command,GraduationCap,LogOut,PanelLeftClose,Sparkles,Plus} from "lucide-react";
 import {navigation} from "../../data/navigation";
@@ -15,8 +15,33 @@ export function Sidebar({collapsed,onToggle,mobileOpen,onNavigate,role}:Props){
  const closeNavigationRef=useRef<HTMLButtonElement>(null);
  useEffect(()=>{
   if(!mobileOpen)return;
+  const frame=window.requestAnimationFrame(()=>closeNavigationRef.current?.focus({preventScroll:true}));
   const timeout=window.setTimeout(()=>closeNavigationRef.current?.focus({preventScroll:true}),300);
-  return()=>window.clearTimeout(timeout);
+  return()=>{window.cancelAnimationFrame(frame);window.clearTimeout(timeout);};
  },[mobileOpen]);
- return <><button type="button" className={`sidebar-backdrop ${mobileOpen?"visible":""}`} onClick={onNavigate} aria-label="Dismiss navigation backdrop" tabIndex={-1}/><aside ref={dialogRef} tabIndex={-1} role={mobileOpen?"dialog":undefined} aria-modal={mobileOpen?true:undefined} aria-label={mobileOpen?"Main navigation":undefined} onTransitionEnd={event=>{if(mobileOpen&&event.propertyName==="transform")closeNavigationRef.current?.focus({preventScroll:true});}} className={`sidebar ${collapsed?"sidebar-collapsed":""} ${mobileOpen?"sidebar-mobile-open":""}`}><div className="brand-row"><div className="brand-mark"><GraduationCap size={21}/></div>{!collapsed&&<div className="brand-copy"><strong>forma<span>.</span></strong><small>EDUCATION OS</small></div>}<button ref={closeNavigationRef} key={mobileOpen?"mobile-navigation-close":"sidebar-collapse-toggle"} autoFocus={mobileOpen} type="button" className="collapse-button" onClick={mobileOpen?onNavigate:onToggle} aria-label={mobileOpen?"Close navigation":collapsed?"Expand sidebar":"Collapse sidebar"} aria-expanded={mobileOpen||!collapsed}><PanelLeftClose size={17}/></button></div><button type="button" className="workspace-switcher" onClick={()=>{navigate(roleHome[role]);onNavigate();}} title="Go to your portal home"><span className="workspace-logo">N</span>{!collapsed&&<span className="workspace-text"><strong>Northstar Academy</strong><small>{roleLabels[role]}</small></span>}{!collapsed&&<ChevronDown size={15}/>}</button><nav className="nav-scroll" aria-label="Main navigation">{groups.map(group=><div className="nav-group" key={group}>{!collapsed&&<p className="nav-label">{group}</p>}{navigation.filter(item=>item.group===group&&item.roles.includes(role)).map(item=>{const Icon=item.icon;return <NavLink key={item.path} to={item.path} end={item.path==="/"} title={collapsed?item.label:undefined} onClick={onNavigate} className={({isActive})=>`nav-link ${isActive?"active":""}`}><Icon size={18} strokeWidth={1.8}/><span>{item.label}</span></NavLink>})}</div>)}</nav><div className="sidebar-bottom">{!collapsed&&canViewInsights&&<div className="upgrade-card"><div className="upgrade-orb"><Sparkles size={16}/></div><strong>More room to grow</strong><p>Explore insights across every campus.</p><NavLink to="/edu-037" className="upgrade-link" onClick={onNavigate}>Explore insights <Plus size={13}/></NavLink></div>}<div className="profile-row"><Avatar name="Demo User" color="violet"/><div className="profile-copy"><strong>Demo User</strong><small>{roleLabels[role]}</small></div><button type="button" className="logout-button" aria-label="Sign out unavailable in demo" title="Authentication is not connected in this frontend preview" disabled><LogOut size={16}/></button></div>{!collapsed&&<div className="sidebar-shortcut"><Command size={12}/><span>Quick switch</span><kbd>Ctrl K</kbd></div>}</div></aside></>;
+ const containMobileTabFocus=(event:ReactKeyboardEvent<HTMLElement>)=>{
+  if(!mobileOpen||event.key!=="Tab")return;
+  const dialog=dialogRef.current;
+  if(!dialog)return;
+  const focusable=Array.from(dialog.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(element=>
+   element.getClientRects().length>0&&
+   getComputedStyle(element).visibility!=="hidden"&&
+   element.getAttribute("aria-hidden")!=="true"&&
+   !element.closest('[aria-hidden="true"]')
+  );
+  const first=focusable[0];
+  const last=focusable[focusable.length-1];
+  if(!first||!last)return;
+  const active=document.activeElement;
+  if(event.shiftKey&&(active===first||!dialog.contains(active))){
+   event.preventDefault();
+   event.stopPropagation();
+   last.focus({preventScroll:true});
+  }else if(!event.shiftKey&&(active===last||!dialog.contains(active))){
+   event.preventDefault();
+   event.stopPropagation();
+   first.focus({preventScroll:true});
+  }
+ };
+ return <><button type="button" className={`sidebar-backdrop ${mobileOpen?"visible":""}`} onClick={onNavigate} aria-label="Dismiss navigation backdrop" tabIndex={-1}/><aside ref={dialogRef} tabIndex={-1} role={mobileOpen?"dialog":undefined} aria-modal={mobileOpen?true:undefined} aria-label={mobileOpen?"Main navigation":undefined} onKeyDownCapture={containMobileTabFocus} onTransitionEnd={event=>{if(mobileOpen&&event.propertyName==="transform")closeNavigationRef.current?.focus({preventScroll:true});}} className={`sidebar ${collapsed?"sidebar-collapsed":""} ${mobileOpen?"sidebar-mobile-open":""}`}><div className="brand-row"><div className="brand-mark"><GraduationCap size={21}/></div>{!collapsed&&<div className="brand-copy"><strong>forma<span>.</span></strong><small>EDUCATION OS</small></div>}<button ref={closeNavigationRef} key={mobileOpen?"mobile-navigation-close":"sidebar-collapse-toggle"} autoFocus={mobileOpen} type="button" className="collapse-button" onClick={mobileOpen?onNavigate:onToggle} aria-label={mobileOpen?"Close navigation":collapsed?"Expand sidebar":"Collapse sidebar"} aria-expanded={mobileOpen||!collapsed}><PanelLeftClose size={17}/></button></div><button type="button" className="workspace-switcher" onClick={()=>{navigate(roleHome[role]);onNavigate();}} title="Go to your portal home"><span className="workspace-logo">N</span>{!collapsed&&<span className="workspace-text"><strong>Northstar Academy</strong><small>{roleLabels[role]}</small></span>}{!collapsed&&<ChevronDown size={15}/>}</button><nav className="nav-scroll" aria-label="Main navigation">{groups.map(group=><div className="nav-group" key={group}>{!collapsed&&<p className="nav-label">{group}</p>}{navigation.filter(item=>item.group===group&&item.roles.includes(role)).map(item=>{const Icon=item.icon;return <NavLink key={item.path} to={item.path} end={item.path==="/"} title={collapsed?item.label:undefined} onClick={onNavigate} className={({isActive})=>`nav-link ${isActive?"active":""}`}><Icon size={18} strokeWidth={1.8}/><span>{item.label}</span></NavLink>})}</div>)}</nav><div className="sidebar-bottom">{!collapsed&&canViewInsights&&<div className="upgrade-card"><div className="upgrade-orb"><Sparkles size={16}/></div><strong>More room to grow</strong><p>Explore insights across every campus.</p><NavLink to="/edu-037" className="upgrade-link" onClick={onNavigate}>Explore insights <Plus size={13}/></NavLink></div>}<div className="profile-row"><Avatar name="Demo User" color="violet"/><div className="profile-copy"><strong>Demo User</strong><small>{roleLabels[role]}</small></div><button type="button" className="logout-button" aria-label="Sign out unavailable in demo" title="Authentication is not connected in this frontend preview" disabled><LogOut size={16}/></button></div>{!collapsed&&<div className="sidebar-shortcut"><Command size={12}/><span>Quick switch</span><kbd>Ctrl K</kbd></div>}</div></aside></>;
 }

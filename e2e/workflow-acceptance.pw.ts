@@ -422,7 +422,7 @@ test("document file staging validates type and records metadata without uploadin
  await expect(page.getByText("student-policy.pdf selected for local metadata review")).toBeVisible();
  await page.getByRole("button",{name:"Attach file metadata"}).click();
  await expect(page.getByRole("status")).toContainText("file was not uploaded");
- const row=page.locator(".domain-domain-table tbody tr").filter({hasText:"Student conduct policy"});
+ const row=page.locator(".domain-domain-table tbody tr").filter({hasText:"student-policy.pdf"});
  await expect(row).toContainText("student-policy.pdf");
  await fileInput.setInputFiles({
   name:"unsafe-script.exe",
@@ -438,8 +438,8 @@ test("backup policy requires ownership and restore evidence before local review"
  await openWorkflows(page);
  await page.getByRole("button",{name:"Prepare policy"}).click();
  await expect(page.getByRole("status")).toContainText("Backup policy and responsible operator are required");
- await page.getByLabel("Backup policy").fill("Daily encrypted tenant backup");
- await page.getByLabel("Responsible operator").fill("Platform Operations");
+ await page.getByRole("textbox",{name:"Backup policy",exact:true}).fill("Daily encrypted tenant backup");
+ await page.getByRole("textbox",{name:"Responsible operator",exact:true}).fill("Platform Operations");
  await page.getByRole("button",{name:"Prepare policy"}).click();
  await expect(page.getByRole("status")).toContainText("Backup policy draft prepared locally");
  await page.getByLabel("Restore-test evidence reference").fill("RESTORE-DRILL-2026-014");
