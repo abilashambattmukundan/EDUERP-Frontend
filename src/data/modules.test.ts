@@ -2,6 +2,7 @@ import {describe,expect,it} from "vitest";
 import {modules} from "./modules";
 import {roles,roleGroups,roleLabels,roleHome} from "../domain/access";
 import {moduleApi} from "../services/moduleApi";
+import {moduleWorkspaceConfig} from "../components/modules/ModuleWorkspacePanel";
 
 describe("Education ERP requirements catalogue",()=>{
   it("contains all 44 baseline functional modules in stable ID order",()=>{
@@ -33,6 +34,16 @@ describe("Education ERP requirements catalogue",()=>{
         expect(module,role+" must have a valid home route").toBeTruthy();
         expect(module?.roles).toContain(role);
       }
+    }
+  });
+  it("provides a tailored operational workspace for every module",()=>{
+    expect(Object.keys(moduleWorkspaceConfig)).toHaveLength(44);
+    for(const item of modules){
+      const workspace=moduleWorkspaceConfig[item.code];
+      expect(workspace, item.code+" workspace configuration").toBeTruthy();
+      expect(workspace.focus.length).toBeGreaterThan(0);
+      expect(workspace.steps.length).toBeGreaterThanOrEqual(4);
+      expect(workspace.tasks.length).toBeGreaterThanOrEqual(3);
     }
   });
 });
