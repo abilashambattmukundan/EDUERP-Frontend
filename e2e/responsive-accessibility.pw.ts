@@ -31,6 +31,9 @@ test("all module workspaces remain within mobile, tablet and desktop viewports",
 });
 test("authentication and all 44 module workspaces expose no serious WCAG A/AA axe violations",async({page})=>{
  test.setTimeout(180000);
+ await page.goto("/"+modules[0].id);
+ const portal=page.getByRole("button",{name:/DEMO PORTAL/});
+ if(await portal.count()){await portal.click();const admin=page.getByRole("menuitem",{name:"Institution Admin",exact:true});if(await admin.count())await admin.click();}
  const tags=["wcag2a","wcag2aa","wcag21a","wcag21aa"];
  await page.goto("/auth");
  const authResults=await new AxeBuilder({page}).withTags(tags).analyze();
@@ -44,6 +47,9 @@ test("authentication and all 44 module workspaces expose no serious WCAG A/AA ax
 
 test("all 44 module record-entry dialogs pass WCAG 2.1 A/AA automated checks",async({page})=>{
  test.setTimeout(180000);
+ await page.goto("/"+modules[0].id);
+ const portal=page.getByRole("button",{name:/DEMO PORTAL/});
+ if(await portal.count()){await portal.click();const admin=page.getByRole("menuitem",{name:"Institution Admin",exact:true});if(await admin.count())await admin.click();}
  const tags=["wcag2a","wcag2aa","wcag21a","wcag21aa"];
  for(const module of modules){
   await page.goto(`/${module.id}`);
@@ -57,6 +63,9 @@ test("all 44 module record-entry dialogs pass WCAG 2.1 A/AA automated checks",as
 });
 test("all 44 module record forms expose labelled controls and keyboard dismissal",async({page})=>{
  test.setTimeout(180000);
+ await page.goto("/"+modules[0].id);
+ const portal=page.getByRole("button",{name:/DEMO PORTAL/});
+ if(await portal.count()){await portal.click();const admin=page.getByRole("menuitem",{name:"Institution Admin",exact:true});if(await admin.count())await admin.click();}
  for(const module of modules){
   await page.goto(`/${module.id}`);
   await page.getByRole("button",{name:/Create record/i}).first().click();
