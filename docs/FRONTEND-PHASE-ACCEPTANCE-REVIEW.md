@@ -1,0 +1,44 @@
+# Frontend phase acceptance review
+
+**Review date:** 2026-12-22  
+**Branch:** `feat/glassmorphism-education-erp-ui`  
+**Scope:** Frontend-only. Backend persistence, server authorization, external providers and infrastructure execution are explicitly deferred.
+
+## Phase review
+
+| Phase | Frontend acceptance scope | Current evidence | Status |
+|---|---|---|---|
+| 1. Foundation | Shell, design system, navigation, responsive base, accessible controls | Existing application shell, shared styles and responsive navigation | Implemented baseline; viewport/keyboard audit pending |
+| 2. Catalogue | All 44 module routes, metadata, roles, fields and navigation | Module catalogue and all-module rendering/coverage tests | Implemented baseline; route-by-route browser pass pending |
+| 3. Specialist workflows | Module-specific workbenches, forms, details, local state transitions | Dedicated workflow specs, workbenches, record detail drawer and specialist rendering tests | Implemented baseline; interaction acceptance pending |
+| 4. API experience | Loading, empty, error, retry, offline and conflict UI | Shared UI patterns exist; live service behaviour not connected | Partial; frontend state audit pending |
+| 5. Identity/access | Login/recovery, identity invitation, MFA, roles, permissions, sessions | Identity and policy workbench; MFA enrolment and session-revoke preview | Partial; sign-in/recovery journey audit pending |
+| 6. Workflow | Task, approval, delegation, decision reason and history UI | Approval routing/delegation and local decision history | Partial; cross-module workflow browser tests pending |
+| 7. Reports/notifications | Report builder, schedule, export, notification template and delivery UI | Report preview/schedule/export configuration; notification workbench | Partial; template and delivery console audit pending |
+| 8. Operations | Backup policy, restore evidence, incident register and status UI | Backup policy/restore evidence and local incident register | Partial; operational dashboards and responsive checks pending |
+| 9. Quality | Browser journeys, accessibility, responsive and error-state tests | Vitest component rendering and rule coverage | Partial; real browser and assistive-technology checks pending |
+| 10. Release | Go-live checklist, release sign-off, known issues and handover UI | All-phase delivery center and local checklists | Partial; complete release workflow and sign-off review pending |
+
+## New frontend work in this pass
+
+- Investigation case detail, severity/status, owner, evidence metadata, review state and local activity history (EDU-029).
+- Approval delegation, reasoned approve/reject actions and decision history (EDU-025).
+- Report format, period, schedule, preview and configuration CSV export (EDU-035).
+- Backup policy, owner, restore-test evidence and recovery checklist (EDU-034).
+- Operational incident creation and local state progression (EDU-036).
+- Responsive styling and rendering tests for the new consoles.
+
+## Validation boundary
+
+The new tests assert that the relevant module-specific interfaces render and expose the expected controls. They do not prove browser interaction, real file upload, immutable audit, scheduled execution, backup/restore, live reporting, authentication or server authorization.
+
+## Remaining frontend acceptance gates
+
+1. Complete real-browser interaction tests for create/edit/view, filters, lifecycle transitions, approval, evidence, report export and identity screens.
+2. Test all module routes at mobile, tablet, laptop and wide desktop sizes.
+3. Run keyboard-only, focus-order, accessible-name and reduced-motion checks.
+4. Inspect empty, invalid, loading, error, offline and retry states across module families.
+5. Complete the ten-phase checklist with recorded test evidence rather than treating local checklist ticks as proof.
+6. Run CI unit tests, TypeScript typecheck and production build on the final feature-branch head.
+
+**No phase is declared fully accepted by this document.** Phase-level status reflects implementation evidence only; outstanding acceptance gates remain visible.
