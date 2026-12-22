@@ -5,6 +5,8 @@ import {moduleApi} from "../services/moduleApi";
 import {moduleWorkspaceConfig} from "../components/modules/ModuleWorkspacePanel";
 import {moduleRequirementCoverage,commonRequirementCoverage} from "./requirementCoverage";
 import {domainWorkflowSpecs} from "../components/modules/DomainWorkflowWorkbench";
+import {AcademicFinanceWorkbench} from "../components/modules/AcademicFinanceWorkbench";
+import {GovernanceReportingWorkbench} from "../components/modules/GovernanceReportingWorkbench";
 
 describe("Education ERP requirements catalogue",()=>{
   it("contains all 44 baseline functional modules in stable ID order",()=>{
@@ -62,6 +64,13 @@ describe("Education ERP requirements catalogue",()=>{
       expect(domain.actions.length).toBeGreaterThanOrEqual(4);
       expect(domain.states.length).toBeGreaterThanOrEqual(3);
       expect(domain.evidence.length).toBeGreaterThan(10);
+    }
+  });
+  it("registers dedicated academic, finance, governance and reporting UI components",()=>{
+    expect(typeof AcademicFinanceWorkbench).toBe("function");
+    expect(typeof GovernanceReportingWorkbench).toBe("function");
+    for(const code of ["EDU-011","EDU-012","EDU-014","EDU-015","EDU-019","EDU-020","EDU-024","EDU-025","EDU-029","EDU-035"]){
+      expect(modules.find(item=>item.code===code),code+" must be a registered domain module").toBeTruthy();
     }
   });
   it("provides a tailored operational workspace for every module",()=>{
