@@ -1,6 +1,42 @@
 import {test,expect} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test("command palette traps keyboard focus, closes on Escape and restores its trigger",async({page})=>{
+ await page.goto("/edu-001");
+ const trigger=page.getByRole("button",{name:/Search anything/});
+ await trigger.focus();
+ await page.keyboard.press("Control+k");
+ const dialog=page.getByRole("dialog",{name:"Search workspaces"});
+ await expect(dialog).toBeVisible();
+ const search=dialog.getByRole("textbox",{name:"Search available workspaces"});
+ await expect(search).toBeFocused();
+ await page.keyboard.press("Shift+Tab");
+ await expect(dialog.getByRole("button",{name:"Close search"})).toBeFocused();
+ await page.keyboard.press("Tab");
+ await expect(search).toBeFocused();
+ await page.keyboard.press("Escape");
+ await expect(dialog).toHaveCount(0);
+ await expect(trigger).toBeFocused();
+});
+
+test("notification drawer traps keyboard focus, closes on Escape and restores its trigger",async({page})=>{
+ await page.goto("/edu-001");
+ const trigger=page.getByRole("button",{name:"Notifications"});
+ await trigger.click();
+ const dialog=page.getByRole("dialog",{name:"Notifications"});
+ await expect(dialog).toBeVisible();
+ const close=dialog.getByRole("button",{name:"Close notifications"});
+ await expect(close).toBeFocused();
+ await page.keyboard.press("Shift+Tab");
+ await expect(dialog.getByRole("button",{name:/Open notification settings/})).toBeFocused();
+ await page.keyboard.press("Tab");
+ await expect(close).toBeFocused();
+ await page.keyboard.press("Escape");
+ await expect(dialog).toHaveCount(0);
+ await expect(trigger).toBeFocused();
+});
+
+
 test("identity workbench supports MFA setup and local session revocation",async({page})=>{
  await page.goto("/edu-003");
  await expect(page.getByRole("heading",{name:/Identity invitation & account lifecycle/i})).toBeVisible();
