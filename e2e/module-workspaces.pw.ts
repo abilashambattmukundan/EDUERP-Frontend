@@ -88,6 +88,7 @@ test("record create, edit, detail, search, filter and delete journeys work local
  await expect(updatedRow).toBeVisible();
  page.once("dialog",dialogEvent=>dialogEvent.accept());
  await updatedRow.getByRole("button",{name:/Delete record/}).click();
+ await search.fill("");
  await expect(page.getByText("No records yet. Create a record")).toBeVisible();
 });
 test("record dialog traps keyboard focus and closes with Escape",async({page})=>{
