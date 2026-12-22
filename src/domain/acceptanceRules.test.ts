@@ -41,6 +41,7 @@ describe("Education ERP acceptance rules",()=>{
  it("requires complete employee onboarding evidence and a real date",()=>{
   const requiredDocuments=["Identity proof","Previous marksheet"];
   expect(validateEmployeeOnboarding({employeeCode:"EMP-1",joiningDate:"2026-06-01",requiredDocuments,verifiedDocuments:requiredDocuments})).toBe(true);
+  expect(validateEmployeeOnboarding({employeeCode:"EMP-1",joiningDate:"2026-06-01",requiredDocuments:[" Identity proof ","Previous Marksheet"],verifiedDocuments:["identity proof"," previous marksheet "]})).toBe(true);
   expect(validateEmployeeOnboarding({employeeCode:"",joiningDate:"2026-06-01",requiredDocuments,verifiedDocuments:requiredDocuments})).toBe(false);
   expect(validateEmployeeOnboarding({employeeCode:"EMP-1",joiningDate:"2026-02-30",requiredDocuments,verifiedDocuments:requiredDocuments})).toBe(false);
   expect(validateEmployeeOnboarding({employeeCode:"EMP-1",joiningDate:"2026-06-01",requiredDocuments,verifiedDocuments:["Identity proof"]})).toBe(false);
@@ -149,6 +150,7 @@ describe("Education ERP acceptance rules",()=>{
  });
  it("requires explicit consent for alumni outreach",()=>{
   expect(canRecordAlumniContact("Asha","asha@example.edu",true)).toBe(true);
+  expect(canRecordAlumniContact("Asha"," asha@example.edu ",true)).toBe(true);
   expect(canRecordAlumniContact("Asha","bad-email",true)).toBe(false);
   expect(canRecordAlumniContact("Asha","asha@example.edu",false)).toBe(false);
  });
