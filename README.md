@@ -7,9 +7,9 @@ A modular, responsive glassmorphism Education ERP frontend mapped to the Educati
 - Aurora glassmorphism app shell with desktop sidebar, mobile navigation, collapsible navigation, role switcher, command palette and notification drawer.
 - Role-oriented portal experiences for Institution Admin, Platform Owner, Teacher, Student and Parent/Guardian, plus specialist role workspaces.
 - Full 44-module catalogue (EDU-001–EDU-044), with module-specific data fields, descriptions and role visibility.
-- Dedicated operational workspace for every module: overview, next-action checklist, quick actions, lifecycle workflow stages and implementation insights.
+- Dedicated operational workspace for every module: overview, next-action checklist, interactive screen-area navigator, action checklist, validation catalogue, lifecycle stage preview and module report catalogue.
 - Configurable record tables with search, status filtering, sortable columns, column visibility preferences, pagination and CSV export.
-- Dynamic create/edit forms with Zod validation, accessible dialog focus management and local demo CRUD.
+- Dynamic create/edit forms with required, email, numeric, date and cross-field date-range validation, accessible dialog focus management and local demo CRUD.
 - Approval inbox and session audit timeline demonstrations.
 - Personal dashboards for Teacher, Student and Parent with schedule previews, task checklists and contextual shortcuts.
 - Responsive dashboard, platform control-plane preview, mobile/tablet layouts and reduced-motion support.
