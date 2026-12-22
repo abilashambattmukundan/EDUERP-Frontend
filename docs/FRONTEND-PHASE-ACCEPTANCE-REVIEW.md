@@ -42,3 +42,14 @@ The new tests assert that the relevant module-specific interfaces render and exp
 6. Run CI unit tests, TypeScript typecheck and production build on the final feature-branch head.
 
 **No phase is declared fully accepted by this document.** Phase-level status reflects implementation evidence only; outstanding acceptance gates remain visible.
+
+## Additional frontend acceptance work added
+
+- Added standalone `/auth` screens for sign-in, password-recovery preview and MFA challenge preview. These are intentionally non-authenticating UI journeys.
+- Added Playwright Chromium browser tests covering all 44 module routes, record-form opening, module search/table preferences, sign-in/MFA and recovery previews, mobile/tablet/desktop viewport overflow, and skip-link keyboard navigation.
+- Added a CI step to install Chromium and run `npm run test:e2e` after unit tests and type-checking.
+- Added reduced-motion handling to the standalone identity experience.
+
+## Latest validation status
+
+The browser suite and CI wiring have been committed, but the latest workflow has not yet completed. Do not treat browser acceptance, responsive validation or the ten-phase review as passed until the latest CI run is green and any failed browser cases are fixed. Manual keyboard/screen-reader review remains outstanding.
