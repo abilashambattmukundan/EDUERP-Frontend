@@ -49,6 +49,7 @@ describe("Education ERP acceptance rules",()=>{
 
  it("requires consent and contact details before guardian verification",()=>{
   expect(canSetGuardianVerification("Verified","Mother","parent@example.test","Granted")).toBe(true);
+  expect(canSetGuardianVerification("Verified"," Mother "," parent@example.test ","Granted")).toBe(true);
   expect(canSetGuardianVerification("Verified","Mother","invalid","Granted")).toBe(false);
   expect(canSetGuardianVerification("Verified","Mother","parent@example.test","Pending")).toBe(false);
   expect(canSetGuardianVerification("Revoked","","","Withdrawn")).toBe(true);
