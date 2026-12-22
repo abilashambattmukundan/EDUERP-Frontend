@@ -65,3 +65,15 @@ test("identity, investigation, approval and report workbenches have no serious W
   expect(results.violations.map(item=>({id:item.id,impact:item.impact,targets:item.nodes.map(node=>node.target)})),route+" WCAG A/AA violations").toEqual([]);
  }
 });
+
+test("approval requires a reason and supports a reasoned rejection",async({page})=>{
+ await page.goto("/edu-025");
+ const control=page.locator(".ops-control");
+ await expect(control.getByRole("heading",{name:/Approval routing & delegation/i})).toBeVisible();
+ await control.getByRole("button",{name:"Reject",exact:true}).click();
+ await expect(control.getByRole("status")).toContainText("Decision reason is required");
+ await control.getByPlaceholder("Reason and policy reference required").fill("Rejected after reviewing the eligibility policy and missing evidence.");
+ await control.getByRole("button",{name:"Reject",exact:true}).click();
+ await expect(control.getByRole("status")).toContainText("Approval marked rejected locally");
+ await expect(control.locator(".ops-history")).toContainText("Rejected: Rejected after reviewing");
+});
