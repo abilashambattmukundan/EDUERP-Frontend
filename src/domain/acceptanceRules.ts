@@ -87,3 +87,21 @@ export function validateStockMovement(currentStock:number,quantity:number,kind:"
 export function validateFeePayment(amountDue:number,alreadyPaid:number,paymentAmount:number){
  return [amountDue,alreadyPaid,paymentAmount].every(Number.isFinite)&&amountDue>0&&alreadyPaid>=0&&alreadyPaid<=amountDue&&paymentAmount>0&&paymentAmount<=amountDue-alreadyPaid;
 }
+
+export function canSendCommunication(subject:string,body:string,audience:string,scheduledDate:string,now:string){
+ return !!subject.trim()&&!!body.trim()&&!!audience.trim()&&validateDateRange(now,scheduledDate)&&scheduledDate>=now;
+}
+export type NotificationState="Draft"|"Queued"|"Delivered"|"Failed"|"Retrying"|"Escalated";
+export function canTransitionNotification(current:NotificationState,next:NotificationState,retryCount:number){
+ const allowed:Record<NotificationState,NotificationState[]>={Draft:["Queued"],Queued:["Delivered","Failed"],Delivered:[],Failed:["Retrying","Escalated"],Retrying:["Delivered","Failed","Escalated"],Escalated:[]};
+ return allowed[current].includes(next)&&Number.isInteger(retryCount)&&retryCount>=0&&retryCount<=5&&((next!=="Retrying"&&next!=="Escalated")||retryCount>0);
+}
+export function canIssueCertificate(studentId:string,certificateType:string,eligibilityApproved:boolean,verificationCode:string){
+ return !!studentId.trim()&&!!certificateType.trim()&&eligibilityApproved&&/^[A-Z0-9-]{6,32}$/.test(verificationCode);
+}
+export function canSignDocument(classification:"Public"|"Internal"|"Confidential"|"Restricted",version:string,signer:string,signatureRequested:boolean){
+ return !!version.trim()&&!!signer.trim()&&signatureRequested&&classification!=="Public";
+}
+export function canDecideApproval(current:"Pending"|"Approved"|"Rejected",decision:"Approved"|"Rejected",reason:string,approverRole:string,requesterRole:string){
+ return current==="Pending"&&!!reason.trim()&&!!approverRole.trim()&&approverRole!==requesterRole;
+}
