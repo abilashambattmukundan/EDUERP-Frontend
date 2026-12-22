@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {Activity,Archive,CalendarClock,CheckCircle2,ClipboardList,FilePlus2,History,ShieldAlert,UserRoundCog} from "lucide-react";
+import {Activity,Archive,CalendarClock,FilePlus2,History,ShieldAlert,UserRoundCog} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
 
 type Evidence={id:string;name:string;kind:string;note:string;state:"Draft"|"Reviewed"};
