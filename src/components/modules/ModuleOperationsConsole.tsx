@@ -15,10 +15,14 @@ const tabs:Array<{id:Tab;label:string;icon:typeof FileText}>=[
  {id:"workflow",label:"Workflow",icon:Workflow},
  {id:"reports",label:"Reports",icon:GitBranch}
 ];
-function fieldsForAction(fields:ModuleField[],index:number){
+function matchingFields(fields:ModuleField[],phrase:string,fallbackIndex:number){
+ const tokens=phrase.toLowerCase().split(/[^a-z0-9]+/).filter(token=>token.length>3);
+ const ranked=fields.map((field,index)=>({field,index,score:tokens.reduce((score,token)=>score+((field.name+" "+field.label).toLowerCase().includes(token)?1:0),0)})).sort((a,b)=>b.score-a.score||a.index-b.index);
+ const matched=ranked.filter(item=>item.score>0).slice(0,3).map(item=>item.field);
+ if(matched.length)return matched;
  if(fields.length<=3)return fields;
- const start=(index*2)%fields.length;
- return [...fields.slice(start),...fields.slice(0,start)].slice(0,3);
+ const offset=(fallbackIndex*2)%fields.length;
+ return [...fields.slice(offset),...fields.slice(0,offset)].slice(0,3);
 }
 export function ModuleOperationsConsole({module,onCreate,recordCount}:Props){
  const spec=moduleRequirementCoverage[module.code];
