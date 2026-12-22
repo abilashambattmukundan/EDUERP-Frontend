@@ -130,9 +130,7 @@ export default function ModulePage(){
    <ModuleWorkspacePanel module={module} onCreate={()=>setCreating(true)}/>
   </section>}
   {activeSection==="workflows"&&<section id="module-section-panel-workflows" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-workflows" tabIndex={0}>
-  <ModuleWorkspacePanel module={module} onCreate={()=>setCreating(true)}/>
   <DomainWorkflowWorkbench module={module} onCreate={()=>setCreating(true)}/>
-  <ModuleOperationsConsole module={module} recordCount={records.length} onCreate={()=>setCreating(true)}/>
   <AcademicFinanceWorkbench module={module}/>
   <GovernanceReportingWorkbench module={module}/>
   <AdmissionsLifecycleWorkbench module={module}/>
