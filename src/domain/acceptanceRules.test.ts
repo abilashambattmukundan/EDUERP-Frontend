@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {calculateProratedPayroll,canAdvanceAdmission,canMoveStudent,canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,canPublishAssignment,canStartLabSession,validateFeePayment,validateStockMovement,canSendCommunication,canTransitionNotification,canIssueCertificate,canSignDocument,canDecideApproval,findTimetableConflicts,validateDateRange,validateEmployeeOnboarding,validateMark,validateRefund,canPublishCalendarEvent,canApproveTransfer,canRecordAlumniContact,canResolveGrievance,canIssueLibraryBook,canDispatchTransport,canAssignAsset,canPublishPlacement,canValidateBackup,canPrepareReport} from "./acceptanceRules";
+import {calculateProratedPayroll,canAdvanceAdmission,canMoveStudent,canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,canPublishAssignment,canStartLabSession,validateFeePayment,validateStockMovement,canSendCommunication,canTransitionNotification,canIssueCertificate,canSignDocument,canDecideApproval,findTimetableConflicts,validateDateRange,validateEmployeeOnboarding,validateMark,validateRefund,canPublishCalendarEvent,canApproveTransfer,canRecordAlumniContact,canResolveGrievance,canIssueLibraryBook,canDispatchTransport,canAssignAsset,canPublishPlacement,canValidateBackup,canPrepareReport,canCloseAuditFinding,canPrepareEducationAnalytics,canUpdateStudentDevelopment,canSubmitTeacherEvaluation,canStartPhysicalEducationSession} from "./acceptanceRules";
 describe("Education ERP acceptance rules",()=>{
  it("detects overlapping teacher and room assignments but ignores adjacent slots",()=>{
   const slots=[{id:"a",day:"Mon",start:9,end:10,teacher:"T1",room:"R1"},{id:"b",day:"Mon",start:9.5,end:10.5,teacher:"t1",room:"R2"},{id:"c",day:"Mon",start:10.5,end:11,teacher:"T1",room:"R1"}];
@@ -178,4 +178,33 @@ describe("Education ERP acceptance rules",()=>{
   expect(canPrepareReport("Attendance","2026-12-01","2026-12-22")).toBe(true);
   expect(canPrepareReport("Attendance","2026-12-23","2026-12-22")).toBe(false);
   expect(canPrepareReport("","2026-12-01","2026-12-22")).toBe(false);
+ });
+
+ it("requires control, evidence, owner and remediation before audit closure",()=>{
+  expect(canCloseAuditFinding("AC-01","Evidence-1","Auditor","Access policy corrected")).toBe(true);
+  expect(canCloseAuditFinding("AC-01","","Auditor","Access policy corrected")).toBe(false);
+  expect(canCloseAuditFinding("AC-01","Evidence-1","","Access policy corrected")).toBe(false);
+ });
+ it("requires metric, cohort and valid dates for analytics",()=>{
+  expect(canPrepareEducationAnalytics("Attendance rate","Grade 8","2026-12-01","2026-12-22")).toBe(true);
+  expect(canPrepareEducationAnalytics("","Grade 8","2026-12-01","2026-12-22")).toBe(false);
+  expect(canPrepareEducationAnalytics("Attendance rate","Grade 8","2026-12-23","2026-12-22")).toBe(false);
+ });
+ it("validates student development targets and review dates",()=>{
+  expect(canUpdateStudentDevelopment("STU-1",55,68,80,"2027-01-15","2026-12-22")).toBe(true);
+  expect(canUpdateStudentDevelopment("",55,68,80,"2027-01-15","2026-12-22")).toBe(false);
+  expect(canUpdateStudentDevelopment("STU-1",55,68,101,"2027-01-15","2026-12-22")).toBe(false);
+  expect(canUpdateStudentDevelopment("STU-1",55,68,80,"2026-12-21","2026-12-22")).toBe(false);
+ });
+ it("requires independent evaluator, evidence and valid teacher rating",()=>{
+  expect(canSubmitTeacherEvaluation("T-1","HOD-1","2026-12-01","2026-12-22",4,"Observation record")).toBe(true);
+  expect(canSubmitTeacherEvaluation("T-1","T-1","2026-12-01","2026-12-22",4,"Observation record")).toBe(false);
+  expect(canSubmitTeacherEvaluation("T-1","HOD-1","2026-12-01","2026-12-22",6,"Observation record")).toBe(false);
+  expect(canSubmitTeacherEvaluation("T-1","HOD-1","2026-12-01","2026-12-22",4,"")).toBe(false);
+ });
+ it("requires PE coach, safety clearance and available capacity",()=>{
+  expect(canStartPhysicalEducationSession("Athletics","Coach-1",true,30,24)).toBe(true);
+  expect(canStartPhysicalEducationSession("Athletics","Coach-1",false,30,24)).toBe(false);
+  expect(canStartPhysicalEducationSession("Athletics","Coach-1",true,30,31)).toBe(false);
+  expect(canStartPhysicalEducationSession("","Coach-1",true,30,24)).toBe(false);
  });
