@@ -58,9 +58,9 @@ test("record create, edit, detail, search, filter and delete journeys work local
  await page.goto(`/${module.id}`);
  await page.getByRole("button",{name:/Create record/i}).first().click();
  let dialog=page.getByRole("dialog");
- for(const field of module.fields.filter(item=>item.required)){
+ for(const field of module.fields){
   const control=dialog.getByLabel(field.label,{exact:false});
-  if(field.type==="select")await control.selectOption({index:1});
+  if(field.type==="select"&&field.options?.length)await control.selectOption({index:1});
   else if(field.type==="email")await control.fill("demo@institution.edu");
   else if(field.type==="date")await control.fill("2026-12-22");
   else if(field.type==="number")await control.fill("10");
