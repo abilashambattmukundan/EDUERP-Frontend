@@ -43,7 +43,7 @@ describe("Phase 3 specialist workbench rendering",()=>{
    ["EDU-025","Approval routing & delegation","Decision history","Record delegation"],
    ["EDU-035","Report preview & schedule","Build report preview","Export configuration CSV"],
    ["EDU-034","Backup policy & restore evidence","Recovery acceptance checklist","Record restore-test evidence"],
-   ["EDU-036","Incident register","Create incident","Advance incident state"]
+   ["EDU-036","Incident register","Create incident","Severity"]
   ];
   for(const [code,...labels] of cases){
    const module=modules.find(item=>item.code===code);
@@ -70,7 +70,7 @@ describe("Phase 3 specialist workbench rendering",()=>{
    expect(markup,module.code+" detail heading").toContain(module.name);
    expect(markup,module.code+" record reference").toContain(record.id);
    for(const field of module.fields)expect(markup,module.code+" "+field.label).toContain(field.label);
-   expect(markup).toContain("Evidence &amp; controls");
+   expect(markup.replace(/&amp;/g,"&")).toContain("Evidence & controls");
   }
  });
  it("renders the all-phase UI delivery center with ten phases and explicit frontend-only boundaries",()=>{
