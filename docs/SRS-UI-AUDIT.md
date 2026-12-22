@@ -80,17 +80,17 @@ The SRS module catalogue provides high-level scope, not complete field-level acc
 | FR-COM-009 | Loading, empty, error, permission-denied, success and retry states | Generic empty state exists; full API states pending |
 | FR-COM-010 | Entitlement-aware module disabled/unavailable states | Demo navigation only; server entitlement checks pending |
 
-## Work completed in this audit pass
+## Work completed in this implementation pass
 
 - Added a structured requirement inventory for all 44 module codes: screen areas, user actions, validation rules, workflow stages and report catalogue.
 - Added an expandable SRS traceability panel to every module workspace.
 - Added all ten cross-cutting requirement IDs to the module audit panel.
-- Added automated coverage assertions for all 44 module maps and the ten common requirements.
+- Added automated coverage assertions for all 44 module maps and the ten common requirements.\n- Added a shared interactive operations console to every module with screen-area navigation, action checklist, validation catalogue, workflow-stage preview and report catalogue.\n- Added local CSV report metadata exports and stage navigation; clearly labelled as demo-only, not live report execution.\n- Strengthened dynamic forms with email, numeric, date and cross-field date-range validation and accessible validation feedback.
 - Added responsive styling for the audit panel.
 
 ## Remaining work to reach frontend UI completion
 
-1. Implement dedicated module screen routes and domain-specific forms instead of relying on one generic record form.
+1. Replace the shared screen-area navigator and generic record form with dedicated domain-specific screens and field models for each SRS workflow.
 2. Implement the actions and state transitions for each module, with client validation and accessible feedback.
 3. Implement module-specific report builders/previews and export controls.
 4. Implement shared loading, empty, error, retry, permission, concurrency and approval states.
