@@ -596,3 +596,15 @@ body{margin:0!important}
 .page-content p,.page-content small,.page-content label,.page-content .eyebrow,.page-content .muted,.page-content .data-count,.page-content .nav-label,.page-content .module-guidance,.page-content .module-stat-grid span{color:#536078!important}
 .page-content .field-error,.page-content [role="alert"]{color:#a12e2e!important}
 .page-content .status-badge,.page-content [class*="badge"]{font-weight:650}
+
+/* WCAG AA contrast corrections for module workspace metadata and actions */
+.upgrade-link,.module-operations-footer>button{color:#51439a!important}
+.portal-switch-trigger>span>small,.workspace-subheading>span,.domain-action-heading>span,footer>span,.module-operations-footer>span{color:#536078!important}
+.workspace-live,.domain-ui-label{color:#286347!important}
+button[role="tab"],.module-operations-tabs>button,.module-screen-list>button,.workspace-quick>button,.domain-secondary-action{color:#4b5870!important}
+.workspace-metrics>div>span,.requirement-audit-summary>div>span{color:#536078!important}
+.domain-primary-action[type="button"]{background-color:#55469f!important;color:#fff!important}
+.domain-contract>button[type="button"]{color:#51439a!important}
+.module-demo-tag,.requirement-status,.requirement-common>div>span,.module-screen-detail-meta>span{color:#51439a!important}
+.module-operations-tabs>.active{color:#51439a!important}
+.selected>span,.module-screen-list>button>span{color:#536078!important}
