@@ -1,4 +1,5 @@
 import {useMemo,useState} from "react";
+import type {FormEvent} from "react";
 import {Activity,ArrowLeft,ArrowRight,CheckCircle2,ClipboardCheck,Download,FileText,GitBranch,Play,Plus,Save,ShieldCheck,Workflow} from "lucide-react";
 import type {EducationModule,ModuleField} from "../../data/modules";
 import {moduleRequirementCoverage} from "../../data/requirementCoverage";
@@ -41,7 +42,7 @@ export function ModuleOperationsConsole({module,onCreate,recordCount}:Props){
  const nextStage=()=>setStage(value=>Math.min(value+1,spec.workflow.length-1));
  const previousStage=()=>setStage(value=>Math.max(0,value-1));
  const openAction=(index:number)=>{setActiveAction(index);setActionValues({});setFormMessage("");};
- const saveAction=(event:React.FormEvent<HTMLFormElement>)=>{
+ const saveAction=(event:FormEvent<HTMLFormElement>)=>{
   event.preventDefault();
   if(activeAction===null)return;
   const missing=activeFields.find(field=>field.required&&!actionValues[field.name]?.trim());
@@ -53,8 +54,8 @@ export function ModuleOperationsConsole({module,onCreate,recordCount}:Props){
  const updateWorkItem=(id:string,status:WorkItem["status"])=>setWorkItems(current=>current.map(item=>item.id===id?{...item,status}:item));
  return <section className="panel module-operations" aria-label={module.name+" operational workspace"}>
   <div className="module-operations-heading"><div><span className="eyebrow">OPERATIONAL WORKSPACE · {module.code}</span><h3>{module.name} work areas & controls</h3><p>Module-specific screens, actions, validation rules, lifecycle stages and report definitions. UI changes remain local demo state.</p></div><span className="module-demo-tag"><ShieldCheck size={13}/> UI demo</span></div>
-  <div className="module-operations-tabs" role="tablist" aria-label={module.name+" workspace views"}>
-   {tabs.map(item=>{const Icon=item.icon;return <button type="button" role="tab" id={"module-tab-"+module.id+"-"+item.id} aria-controls={"module-panel-"+module.id} aria-selected={tab===item.id} className={tab===item.id?"active":""} key={item.id} onClick={()=>setTab(item.id)}><Icon size={14}/>{item.label}</button>})}
+  <nav className="module-operations-tabs" aria-label={module.name+" workspace views"}>
+   {tabs.map(item=>{const Icon=item.icon;return <button type="button" aria-pressed={tab===item.id} className={tab===item.id?"active":""} key={item.id} onClick={()=>setTab(item.id)}><Icon size={14}/>{item.label}</button>})}
   </div>
   <div className="module-operations-body" id={"module-panel-"+module.id} role="tabpanel" aria-labelledby={"module-tab-"+module.id+"-"+tab} tabIndex={0}>
    {tab==="screens"&&<div className="module-screen-browser"><div className="module-screen-list" aria-label={module.name+" screens"}>{spec.screens.map((item,index)=><button type="button" aria-current={selectedScreen===index?"page":undefined} className={selectedScreen===index?"selected":""} key={item} onClick={()=>setSelectedScreen(index)}><span>{String(index+1).padStart(2,"0")}</span>{item}<ArrowRight size={13}/></button>)}</div><article className="module-screen-detail"><span className="eyebrow">WORK AREA {String(selectedScreen+1).padStart(2,"0")}</span><h4>{spec.screens[selectedScreen]}</h4><p>{module.description} This work area supports the module actions, validations and lifecycle controls defined below.</p><div className="module-screen-detail-meta"><span>{spec.actions.length} configured actions</span><span>{spec.validations.length} validation rules</span></div><button className="module-console-primary" type="button" onClick={onCreate}>Open {module.name.toLowerCase()} form <ArrowRight size={14}/></button></article></div>}
