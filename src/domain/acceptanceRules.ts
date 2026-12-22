@@ -49,3 +49,28 @@ export function validateEmployeeOnboarding(input:{employeeCode:string;joiningDat
  const validDate=validateDateRange(input.joiningDate,input.joiningDate);
  return input.employeeCode.trim().length>0&&validDate&&input.requiredDocuments.length>0&&input.requiredDocuments.every(document=>input.verifiedDocuments.includes(document));
 }
+
+export type GuardianVerification="Pending"|"Verified"|"Rejected"|"Revoked";
+export function canSetGuardianVerification(next:GuardianVerification,relationship:string,contact:string,consent:"Not requested"|"Pending"|"Granted"|"Withdrawn"){
+ if(next==="Verified")return !!relationship.trim()&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)&&consent==="Granted";
+ if(next==="Revoked")return true;
+ return next==="Pending"||next==="Rejected";
+}
+export type AttendanceSessionState="Open"|"Submitted"|"Correction review"|"Locked";
+export function canTransitionAttendance(current:AttendanceSessionState,next:AttendanceSessionState,hasRecords:boolean,reason=""){
+ if(current==="Open"&&next==="Submitted")return hasRecords;
+ if(current==="Submitted"&&next==="Correction review")return !!reason.trim();
+ if(current==="Correction review"&&next==="Open")return !!reason.trim();
+ if(current==="Submitted"&&next==="Locked")return hasRecords;
+ return false;
+}
+export function canIssueQrCredential(personId:string,deviceId:string,expiresAt:string,now:string){
+ return !!personId.trim()&&!!deviceId.trim()&&validateDateRange(now,expiresAt)&&expiresAt>now;
+}
+export type ResultState="Draft"|"Submitted"|"Moderated"|"Approved"|"Published"|"Under revaluation";
+export function canTransitionResult(current:ResultState,next:ResultState,score:number,maximum:number,moderationNote=""){
+ const allowed:Record<ResultState,ResultState[]>={Draft:["Submitted"],Submitted:["Moderated"],Moderated:["Approved","Under revaluation"],Approved:["Published","Under revaluation"],Published:["Under revaluation"],"Under revaluation":["Submitted"]};
+ if(!allowed[current].includes(next)||!validateMark(score,maximum))return false;
+ if(next==="Moderated"||next==="Approved")return !!moderationNote.trim();
+ return true;
+}
