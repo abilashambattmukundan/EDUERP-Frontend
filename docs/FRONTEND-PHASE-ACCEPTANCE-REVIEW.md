@@ -288,3 +288,11 @@ The code and CI now provide broad automated evidence, but the following must sti
 - Record reviewer, browser/OS, assistive technology, date, findings and remediation for each test pass.
 
 Manual sign-off must remain open until those observations are recorded. CI cannot attest to a human screen-reader test or subjective visual quality.
+
+### Remediation from specialist-workflow test run
+
+Run #557 reached 61 passing browser tests and identified:
+- The EDU-003 status labels needed darker contrast; corrected in `ab7aa6c6`.
+- Approval and reporting browser selectors matched duplicate labels elsewhere on the large module page; scoped them to the dedicated `.ops-control` workbench / unique reason placeholder in `4318a91f`.
+
+Runs #561 onward validate the identity contrast correction; runs #567/#568 validate the latest workflow selectors and final acceptance-document state. These new runs were queued at the last check.
