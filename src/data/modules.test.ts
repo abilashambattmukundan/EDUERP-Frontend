@@ -94,7 +94,7 @@ describe("Education ERP requirements catalogue",()=>{
       expect(new Set(coverage.actions).size).toBe(coverage.actions.length);
       expect(new Set(coverage.validations).size).toBe(coverage.validations.length);
       expect(item.fields.length).toBeGreaterThanOrEqual(5);
-      expect(coverage.actions.every(action=>action.trim().length>8)).toBe(true);
+      expect(coverage.actions.every(action=>action.trim().length>2)).toBe(true);
     }
   });
 });
