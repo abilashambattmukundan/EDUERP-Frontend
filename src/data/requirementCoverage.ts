@@ -62,7 +62,7 @@ export const moduleRequirementCoverage: Record<string, ModuleRequirementCoverage
       screens: screens.split(";"),
       actions: actions.split(";"),
       validations: validations.split(";"),
-      workflow: workflow.split(";"),
+      workflow: workflow.split(" → "),
       reports: reports.split(";")
     }
   ])
