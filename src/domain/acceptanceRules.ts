@@ -153,3 +153,16 @@ export function canSubmitTeacherEvaluation(teacherId:string,evaluatorId:string,f
 export function canStartPhysicalEducationSession(activity:string,coach:string,safetyPassed:boolean,capacity:number,participants:number){
  return !!activity.trim()&&!!coach.trim()&&safetyPassed&&Number.isInteger(capacity)&&capacity>0&&Number.isInteger(participants)&&participants>0&&participants<=capacity;
 }
+
+export function canApproveEducationalVisit(title:string,organizer:string,start:string,end:string,consentRequired:boolean,consentComplete:boolean){
+ return !!title.trim()&&!!organizer.trim()&&validateDateRange(start,end)&&(!consentRequired||consentComplete);
+}
+export function canConfirmIndustryVisit(partner:string,objective:string,supervisor:string,capacity:number,participants:number){
+ return !!partner.trim()&&!!objective.trim()&&!!supervisor.trim()&&Number.isInteger(capacity)&&capacity>0&&Number.isInteger(participants)&&participants>0&&participants<=capacity;
+}
+export function canPublishCompetition(name:string,sport:string,coach:string,registrationDeadline:string,eventDate:string,now:string){
+ return !!name.trim()&&!!sport.trim()&&!!coach.trim()&&validateDateRange(now,registrationDeadline)&&registrationDeadline>=now&&validateDateRange(registrationDeadline,eventDate);
+}
+export function canActivateStudentSupport(studentId:string,concern:string,owner:string,actionPlan:string,reviewDate:string,now:string,consentRecorded:boolean){
+ return !!studentId.trim()&&!!concern.trim()&&!!owner.trim()&&!!actionPlan.trim()&&validateDateRange(now,reviewDate)&&reviewDate>=now&&consentRecorded;
+}
