@@ -506,3 +506,72 @@ The 68 browser checks include the mobile drawer open/close path, all 44 route sm
 The subsequent mobile typography legibility adjustment was committed as `2ae31b07`; runs #627/#628 were in progress at the latest status check, so that additional visual refinement is not yet included in the green 68-test result.
 
 Visual review artifact from the successful 68-test run: [frontend-ui-review-623 screenshots and traces](https://github.com/abilashkannan155/EDUERP-Frontend/actions/runs/51152000380/artifacts/17587691588). The visual review protocol and manual reviewer record are in `docs/MANUAL-SCREEN-READER-AND-VISUAL-SIGNOFF.md`.
+
+## Consolidated UI implementation and final automated acceptance — 2026-12-23
+
+This section supersedes earlier in-progress CI notes above for the current feature-branch head. It records frontend implementation and automated evidence only; it does not turn local previews into production integrations or substitute for human sign-off.
+
+### UI work completed in this pass
+
+- Reorganised all 44 module workspaces into five progressive sections: Overview, Workflows, Actions & reports, Records and Requirements. Section navigation supports ArrowLeft, ArrowRight, Home and End, and panels remain mounted while hidden so local form and preview state is retained when moving between sections.
+- Added or expanded institution profile, department directory, letterhead preview, website CMS editor, SEO metadata, image alternative text, accessibility checklist, identity invitation, MFA setup preview, session review, recovery handoff preview, access recertification and curriculum assignment controls.
+- Completed frontend journeys for admissions evidence/eligibility/offer gates, student movement, employee onboarding, timetable conflicts, attendance corrections, QR identity preview, question setup, marks moderation, fee allocation/refund, payroll proration, document staging/version/signing, approval delegation and reasoned decisions, notification/composer previews, report schedules/CSV exports, backup policy/restore evidence and incident progression.
+- Added local CSV exports containing the visible demo records and module fields. Export scopes, persistence, approval and audit are still server responsibilities.
+- Reworked the mobile navigation drawer with a standalone focus lifecycle and focus restoration, and tightened its responsive navigation controls.
+- Refined mobile module summary cards and added a small-screen check at 390px, 360px and 320px.
+
+### Final CI evidence for feature-branch head
+
+Head at validation: `41719ea850a0eb3a2df3e4265d1097d50483d548`
+
+Both the push workflow and pull-request workflow completed successfully:
+
+- Push run [#711](https://github.com/abilashkannan155/EDUERP-Frontend/actions/runs/51181154270): success.
+- Pull-request run [#712](https://github.com/abilashkannan155/EDUERP-Frontend/actions/runs/51181167988): success.
+- Unit tests: 4 test files, **69 passed**.
+- Browser acceptance: **94 passed, 0 failed**.
+- TypeScript type check: passed.
+- Dependency audit: **0 vulnerabilities** reported.
+- Browser screenshot/trace artifact upload: passed.
+- Production build: passed (Vite 8.4.5; 1,771 modules transformed).
+
+Visual review artifact: [Run #711 frontend UI review screenshots and traces](https://github.com/abilashkannan155/EDUERP-Frontend/actions/runs/51181154270/artifacts/17597834501).
+
+The production build still emits a non-blocking bundle-size warning: the main minified JavaScript chunk is approximately 674.7 kB, above Vite's 500 kB warning threshold. The build itself succeeds. Code splitting is a performance follow-up, not a test failure.
+
+### Automated coverage represented by the green browser run
+
+- All 44 module routes expose the five module sections.
+- All 44 module forms complete a valid local create journey.
+- Record create, detail, edit, search, filter and delete interactions are exercised.
+- Demo-role allow/deny presentation and role-switch navigation are exercised; this is not server authorization.
+- All 44 module routes are checked for horizontal overflow at mobile, tablet and desktop reference widths.
+- Every module's five section states is checked at mobile width; representative module families are sampled at tablet and desktop widths.
+- axe-core WCAG 2.1 A/AA scans cover authentication, all 44 module workspaces, all 44 record-entry dialogs, and representative workflow/actions/records/requirements states.
+- Keyboard checks cover skip navigation, module-tab roving focus, record dialogs, command palette, notification drawer and mobile navigation focus management.
+- Specialist journeys cover institution/CMS/identity, admissions/student movement, onboarding, curriculum/timetable, question setup, attendance/exams, fees/payroll, documents/signing, notifications, approvals, reports, backup and incidents.
+
+### Ten-phase status after this pass
+
+| Phase | Current status |
+|---|---|
+| 1. Foundation and navigation | Frontend implementation and automated browser/accessibility checks green; human assistive-technology review remains open. |
+| 2. Catalogue and module coverage | All 44 routes and five-section navigation covered by green browser tests; manual visual review remains open. |
+| 3. Specialist workflows | Local frontend workflows and principal UI journeys are covered by green browser tests; server persistence and authoritative decisions remain unconnected. |
+| 4. API experience | Partial. Live API integration, server loading/error/retry/offline/conflict contracts remain to be connected and validated. |
+| 5. Identity and access | UI preview implemented. Production authentication, MFA verification, server RBAC, tenant/branch scoping and session enforcement remain open. |
+| 6. Workflow and approvals | UI preview and local state journeys implemented. Durable workflow orchestration, delegated authority and immutable decisions remain backend work. |
+| 7. Reports and notifications | UI preview, configuration and local CSV export implemented. Authoritative datasets, delivery providers, schedules and delivery retries remain backend work. |
+| 8. Operations and recovery | Backup/restore evidence and incident UI previews implemented. Actual backups, restore drills, monitoring and operational service integration remain open. |
+| 9. Quality | Automated unit, TypeScript, browser, responsive and axe checks green on the recorded head. Human keyboard/screen-reader testing remains open. |
+| 10. Release | Not accepted. Human review, backend integration, release-owner sign-off and production readiness remain outstanding. |
+
+### Explicit outstanding gates
+
+1. A human tester must complete the NVDA/VoiceOver and keyboard-only protocols in `docs/MANUAL-SCREEN-READER-AND-VISUAL-REVIEW.md` / `docs/MANUAL-SCREEN-READER-AND-VISUAL-SIGNOFF.md`, recording OS, browser, assistive-technology version, reviewer, date, findings and evidence.
+2. A human reviewer must inspect the visual review artifact and representative live UI states across roles, responsive breakpoints, content density, themes and focus/overlay states.
+3. The backend OpenAPI contract must be confirmed before connecting authentication, institution/branch scope, admissions, attendance, finance/payroll, signing/storage, approvals, reporting/notifications, audit and recovery operations.
+4. The main JavaScript bundle should be code-split before production performance sign-off.
+
+**Manual screen-reader review: Not run. Human visual review: Not run. Reviewer approval: Pending. No phase is declared fully accepted or production-ready by this automated pass.**
+
