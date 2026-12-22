@@ -3,7 +3,7 @@ import {ArrowRight,CheckCircle2,ClipboardList,LockKeyhole,PlayCircle,RotateCcw} 
 import type {EducationModule} from "../../data/modules";
 
 type DomainSpec={areas:string[];primary:string;actions:string[];states:string[];evidence:string};
-const specs:Record<string,DomainSpec>={
+export const domainWorkflowSpecs:Record<string,DomainSpec>={
 "EDU-001":{areas:["Institution profile","Branches & campuses","Departments","Academic years","Institution policies"],primary:"Configure institution",actions:["Review institution identity","Validate branch registration","Assign department ownership","Set active academic year"],states:["Draft","Review","Approved","Active"],evidence:"Institution registry and branch configuration"},
 "EDU-002":{areas:["Page library","Programme pages","Faculty directory","Media library","Publication calendar"],primary:"Prepare publication",actions:["Edit page content","Validate URL and metadata","Submit content for review","Schedule publication"],states:["Draft","In review","Scheduled","Published","Archived"],evidence:"Content version and publication approval"},
 "EDU-003":{areas:["Account directory","Invitations","MFA enrolment","Sessions","Recovery & suspension"],primary:"Review identity",actions:["Invite account holder","Verify identity attributes","Require MFA","Review active sessions"],states:["Invited","Pending verification","Active","Suspended","Revoked"],evidence:"Identity provider events and session audit"},
@@ -52,7 +52,7 @@ const specs:Record<string,DomainSpec>={
 
 type Props={module:EducationModule;onCreate:()=>void};
 export function DomainWorkflowWorkbench({module,onCreate}:Props){
- const spec=specs[module.code];
+ const spec=domainWorkflowSpecs[module.code];
  const [area,setArea]=useState(0);
  const [state,setState]=useState(spec?.states[0]??"Draft");
  const [checked,setChecked]=useState<string[]>([]);
