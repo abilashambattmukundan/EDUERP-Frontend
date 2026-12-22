@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {ArrowRight,BookOpen,CalendarDays,CheckCircle2,ClipboardCheck,Clock3,GraduationCap,MessageCircle,Users} from "lucide-react";
+import {ArrowRight,BookOpen,CalendarDays,CheckCircle2,ClipboardCheck,Users} from "lucide-react";
 import type {Role} from "../../domain/access";
 type Props={role:Role;onOpen:(path:string)=>void};
 const views={
