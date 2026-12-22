@@ -13,7 +13,13 @@ export function RecordCreateForm({module,onClose,onCreate,initialValues,mode="cr
   if(field.type==="date")value=value.refine(input=>input===""||!Number.isNaN(Date.parse(input)),field.label+" must be a valid date");
   if(field.required)value=value.trim().min(1,field.label+" is required");
   return [field.name,value];
- }))),[module]);
+ }))).superRefine((values,context)=>{
+  const start=module.fields.find(field=>/^(startDate|fromDate|sessionDate|publishDate)$/i.test(field.name));
+  const end=module.fields.find(field=>/^(endDate|toDate|dueDate)$/i.test(field.name));
+  if(start&&end&&values[start.name]&&values[end.name]&&Date.parse(values[end.name])<Date.parse(values[start.name])){
+   context.addIssue({code:"custom",path:[end.name],message:end.label+" cannot be earlier than "+start.label.toLowerCase()});
+  }
+ }),[module]);
  const[success,setSuccess]=useState(false);
  const dialogRef=useRef<HTMLElement>(null);
  const closeRef=useRef(onClose);
