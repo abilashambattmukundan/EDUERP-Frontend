@@ -38,7 +38,7 @@ test("approval screen supports delegation and reasoned decisions",async({page})=
  await page.getByRole("button",{name:"Record delegation"}).click();
  await expect(page.getByRole("status")).toContainText("no permission was granted");
  await page.locator(".ops-control").getByPlaceholder("Reason and policy reference required").fill("Reviewed eligibility and supporting policy reference POL-2026-01.");
- await page.getByRole("button",{name:"Approve",exact:true}).click();
+ await page.locator(".ops-control").getByRole("button",{name:"Approve",exact:true}).click();
  await expect(page.getByRole("status")).toContainText("Approval marked approved locally");
  await expect(page.locator(".ops-history")).toContainText("Approved: Reviewed eligibility");
 });
