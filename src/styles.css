@@ -402,3 +402,11 @@
 .async-state-success .async-state-icon{background:#edf8f2;color:#478c69}
 .async-state>button{display:inline-flex;align-items:center;gap:5px;flex:none;border:1px solid #dfe4ee;border-radius:7px;padding:7px 9px;background:#fff;color:#596783;font-size:10px;cursor:pointer}
 @keyframes async-state-spin{to{transform:rotate(360deg)}}
+
+.module-screen-fields{margin:14px 0;padding:12px;border:1px solid #e9edf5;border-radius:9px;background:#fbfcff}
+.module-screen-fields>strong{font-size:10px;color:#53617b}
+.module-screen-fields ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.module-screen-fields li{display:flex;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:7px;background:#f1f3fa}
+.module-screen-fields li span{font-size:9px;color:#56637d}
+.module-screen-fields li small{font-size:8px;color:#8a95a9;white-space:nowrap}
+@media(max-width:600px){.module-screen-fields ul{grid-template-columns:1fr}}
