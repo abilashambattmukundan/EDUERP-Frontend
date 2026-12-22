@@ -42,5 +42,9 @@ jobs:
         run: npm test
       - name: Type check
         run: npm run typecheck
+      - name: Install Chromium for browser acceptance tests
+        run: npx playwright install --with-deps chromium
+      - name: Browser interaction and responsive acceptance tests
+        run: npm run test:e2e
       - name: Production build
         run: npm run build
