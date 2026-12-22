@@ -11,6 +11,7 @@ import {ModuleOperationsConsole} from "../components/modules/ModuleOperationsCon
 import {AsyncState} from "../components/ui/AsyncState";
 import {PerformanceComplianceWorkbench} from "../components/modules/PerformanceComplianceWorkbench";
 import {VisitsEngagementSupportWorkbench} from "../components/modules/VisitsEngagementSupportWorkbench";
+import {InstitutionIdentityWorkbench} from "../components/modules/InstitutionIdentityWorkbench";
 
 describe("Education ERP requirements catalogue",()=>{
   it("contains all 44 baseline functional modules in stable ID order",()=>{
@@ -70,6 +71,7 @@ describe("Education ERP requirements catalogue",()=>{
       expect(domain.evidence.length).toBeGreaterThan(10);
     }
   });
+  it("registers the institution, CMS, identity, authorization and academic-structure workbench",()=>{expect(typeof InstitutionIdentityWorkbench).toBe("function");for(const code of ["EDU-001","EDU-002","EDU-003","EDU-004","EDU-010"])expect(modules.find(item=>item.code===code)).toBeTruthy();});
   it("registers specialist workbench components for the final eight module codes",()=>{
     expect(typeof PerformanceComplianceWorkbench).toBe("function");
     expect(typeof VisitsEngagementSupportWorkbench).toBe("function");
