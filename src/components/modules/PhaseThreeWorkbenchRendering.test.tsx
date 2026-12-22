@@ -1,4 +1,6 @@
 import {createElement} from "react";
+import {MemoryRouter} from "react-router-dom";
+import {PhaseDeliveryCenter} from "../dashboard/PhaseDeliveryCenter";
 import {renderToStaticMarkup} from "react-dom/server";
 import {describe,expect,it} from "vitest";
 import {modules} from "../../data/modules";
@@ -32,6 +34,13 @@ const specialistWorkbenches=[
 ];
 
 describe("Phase 3 specialist workbench rendering",()=>{
+ it("renders the all-phase UI delivery center with ten phases and explicit frontend-only boundaries",()=>{
+  const markup=renderToStaticMarkup(createElement(MemoryRouter,null,createElement(PhaseDeliveryCenter)));
+  expect(markup).toContain("All-phase UI completion");
+  expect(markup).toContain("Authentication and access experience");
+  expect(markup).toContain("Production acceptance and release experience");
+  expect(markup).toContain("backend later");
+ });
  it("renders the shared operational and requirement panels for all 44 modules",()=>{
   for(const module of modules){
    const workspace=renderToStaticMarkup(createElement(ModuleWorkspacePanel,{module,onCreate:()=>{}}));
