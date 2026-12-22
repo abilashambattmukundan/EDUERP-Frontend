@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {ArrowUpRight,Download,Plus,Search,ShieldAlert,SlidersHorizontal,Pencil,Trash2,ChevronLeft,ChevronRight} from "lucide-react";
+import {ArrowDown,ArrowUp,ArrowUpRight,Download,Plus,Search,ShieldAlert,SlidersHorizontal,Pencil,Trash2,ChevronLeft,ChevronRight,Settings2,X} from "lucide-react";
 import {useLocation,useOutletContext} from "react-router-dom";
 import {modules} from "../data/modules";
 import {roleLabels} from "../domain/access";
@@ -19,11 +19,33 @@ export default function ModulePage(){
  const{role,auditEvents,recordAudit}=useOutletContext<ShellContext>();
  const module=modules.find(item=>"/"+item.id===location.pathname);
  const[query,setQuery]=useState("");
+ const[statusFilter,setStatusFilter]=useState("all");
+ const[sortBy,setSortBy]=useState("");
+ const[sortDirection,setSortDirection]=useState<"asc"|"desc">("asc");
  const[creating,setCreating]=useState(false);
  const[editing,setEditing]=useState<LocalRecord|null>(null);
  const[records,setRecords]=useState<LocalRecord[]>([]);
  const[page,setPage]=useState(0);
- const visible=useMemo(()=>records.filter(record=>Object.values(record.values).join(" ").toLowerCase().includes(query.trim().toLowerCase())),[records,query]);
+ const[settingsOpen,setSettingsOpen]=useState(false);
+ const[hiddenFields,setHiddenFields]=useState<string[]>([]);
+ const displayFields=module?.fields.filter(field=>!hiddenFields.includes(field.name))??[];
+ const statusField=module?.fields.find(field=>/status|state|stage/i.test(field.name));
+ const filterOptions=statusField?[...new Set(records.map(record=>record.values[statusField.name]).filter(Boolean))]:[];
+ const visible=useMemo(()=>{
+  if(!module)return [];
+  const filtered=records.filter(record=>{
+   const matchesQuery=Object.values(record.values).join(" ").toLowerCase().includes(query.trim().toLowerCase());
+   const matchesStatus=!statusField||statusFilter==="all"||record.values[statusField.name]===statusFilter;
+   return matchesQuery&&matchesStatus;
+  });
+  if(!sortBy)return filtered;
+  return [...filtered].sort((a,b)=>{
+   const left=a.values[sortBy]??"",right=b.values[sortBy]??"";
+   const numeric=left!==""&&right!==""&&!Number.isNaN(Number(left))&&!Number.isNaN(Number(right));
+   const compared=numeric?Number(left)-Number(right):left.localeCompare(right,undefined,{numeric:true,sensitivity:"base"});
+   return sortDirection==="asc"?compared:-compared;
+  });
+ },[module,records,query,statusFilter,statusField,sortBy,sortDirection]);
  const pages=Math.max(1,Math.ceil(visible.length/PAGE_SIZE));
  const pageRecords=visible.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE);
  if(!module)return <div className="panel"><h2>Workspace route not found</h2><p>Choose a module from the navigation.</p></div>;
@@ -31,6 +53,7 @@ export default function ModulePage(){
  const saveRecord=(values:Record<string,string>)=>{
   if(editing){setRecords(current=>current.map(record=>record.id===editing.id?{...record,values}:record));recordAudit({actor:roleLabels[role],action:"Updated demo record",module:module.name,reference:editing.id});setEditing(null);}
   else{const id=crypto.randomUUID();setRecords(current=>[{id,values},...current]);recordAudit({actor:roleLabels[role],action:"Created demo record",module:module.name,reference:id});setCreating(false);}
+  setPage(0);
  };
  const exportCsv=()=>{
   const headings=module.fields.map(field=>field.label);
@@ -44,14 +67,16 @@ export default function ModulePage(){
   setRecords(current=>current.filter(item=>item.id!==record.id));
   recordAudit({actor:roleLabels[role],action:"Deleted demo record",module:module.name,reference:record.id});
  };
+ const toggleSort=(field:string)=>{if(sortBy===field)setSortDirection(current=>current==="asc"?"desc":"asc");else{setSortBy(field);setSortDirection("asc");}setPage(0);};
  return <div className="module-page">
-  <div className="page-toolbar"><div><span className="eyebrow">{module.code} · {module.group.toUpperCase()}</span><p className="muted">Northstar Academy · North Campus</p></div><Button variant="secondary"><SlidersHorizontal size={15}/> View settings</Button></div>
+  <div className="page-toolbar"><div><span className="eyebrow">{module.code} · {module.group.toUpperCase()}</span><p className="muted">Northstar Academy · North Campus</p></div><Button variant="secondary" onClick={()=>setSettingsOpen(value=>!value)}><SlidersHorizontal size={15}/> View settings</Button></div>
   <SectionHeading title={module.name} subtitle={module.description} action={<Button onClick={()=>setCreating(true)}><Plus size={15}/> Create record</Button>}/>
   <div className="module-stat-grid"><div className="panel"><small>VISIBLE RECORDS</small><strong>{visible.length}</strong><span>in this demo session</span></div><div className="panel"><small>MODULE FIELDS</small><strong>{module.fields.length}</strong><span>configured data fields</span></div><div className="panel"><small>RECORDS CREATED</small><strong>{records.length}</strong><span>local, non-persistent</span></div></div>
   <ModuleWorkspacePanel module={module} onCreate={()=>setCreating(true)}/>
+  {settingsOpen&&<section className="panel table-settings"><div><div><span className="eyebrow">TABLE PREFERENCES</span><h3>Visible columns</h3><p>Choose which fields appear in this table. Export includes all fields.</p></div><button className="icon-button" onClick={()=>setSettingsOpen(false)} aria-label="Close table settings"><X size={17}/></button></div><div className="column-options">{module.fields.map(field=><label key={field.name}><input type="checkbox" checked={!hiddenFields.includes(field.name)} onChange={event=>setHiddenFields(current=>event.target.checked?current.filter(name=>name!==field.name):[...current,field.name])}/>{field.label}</label>)}</div><button className="text-link" onClick={()=>setHiddenFields([])}>Restore all columns</button></section>}
   <div className="panel data-panel">
-   <div className="data-toolbar"><div className="data-search"><Search size={16}/><input aria-label={"Search "+module.name} placeholder={"Search "+module.name.toLowerCase()+"..."} value={query} onChange={event=>{setQuery(event.target.value);setPage(0)}}/></div><span className="data-count">{visible.length} local records</span><Button variant="secondary" onClick={exportCsv} disabled={visible.length===0}><Download size={14}/> Export CSV</Button></div>
-   <div className="table-scroll"><table><thead><tr>{module.fields.map(field=><th key={field.name}>{field.label}</th>)}<th>Actions</th></tr></thead><tbody>{pageRecords.map(record=><tr key={record.id}>{module.fields.map(field=><td key={field.name}>{field.name.toLowerCase().includes("status")?<StatusBadge tone={record.values[field.name]==="Approved"||record.values[field.name]==="Active"||record.values[field.name]==="Present"?"success":"info"}>{record.values[field.name]||"Draft"}</StatusBadge>:record.values[field.name]||"—"}</td>)}<td><div className="row-actions"><button className="row-action" aria-label={"Edit record "+record.id} title="Edit" onClick={()=>setEditing(record)}><Pencil size={14}/></button><button className="row-action danger" aria-label={"Delete record "+record.id} title="Delete" onClick={()=>removeRecord(record)}><Trash2 size={14}/></button><button className="row-action" aria-label={"View record "+record.id} title="View record" onClick={()=>setEditing(record)}><ArrowUpRight size={14}/></button></div></td></tr>)}{pageRecords.length===0&&<tr><td colSpan={module.fields.length+1} className="empty-cell">{query?"No records match your search.":"No records yet. Create a record to explore this module's form and table experience."}</td></tr>}</tbody></table></div>
+   <div className="data-toolbar"><div className="data-search"><Search size={16}/><input aria-label={"Search "+module.name} placeholder={"Search "+module.name.toLowerCase()+"..."} value={query} onChange={event=>{setQuery(event.target.value);setPage(0)}}/></div>{statusField&&<select className="table-filter" aria-label={"Filter by "+statusField.label} value={statusFilter} onChange={event=>{setStatusFilter(event.target.value);setPage(0)}}><option value="all">All {statusField.label.toLowerCase()}s</option>{filterOptions.map(option=><option key={option} value={option}>{option}</option>)}</select>}<span className="data-count">{visible.length} local records</span><Button variant="secondary" onClick={exportCsv} disabled={visible.length===0}><Download size={14}/> Export CSV</Button></div>
+   <div className="table-scroll"><table><thead><tr>{displayFields.map(field=><th key={field.name}><button className="sort-heading" onClick={()=>toggleSort(field.name)}>{field.label}{sortBy===field.name&&(sortDirection==="asc"?<ArrowUp size={12}/>:<ArrowDown size={12}/>)}</button></th>)}<th>Actions</th></tr></thead><tbody>{pageRecords.map(record=><tr key={record.id}>{displayFields.map(field=><td key={field.name}>{/status|state|stage/i.test(field.name)?<StatusBadge tone={record.values[field.name]==="Approved"||record.values[field.name]==="Active"||record.values[field.name]==="Present"||record.values[field.name]==="Published"?"success":record.values[field.name]==="Rejected"||record.values[field.name]==="Failed"?"danger":"info"}>{record.values[field.name]||"Draft"}</StatusBadge>:record.values[field.name]||"—"}</td>)}<td><div className="row-actions"><button className="row-action" aria-label={"Edit record "+record.id} title="Edit" onClick={()=>setEditing(record)}><Pencil size={14}/></button><button className="row-action danger" aria-label={"Delete record "+record.id} title="Delete" onClick={()=>removeRecord(record)}><Trash2 size={14}/></button><button className="row-action" aria-label={"View record "+record.id} title="View record" onClick={()=>setEditing(record)}><ArrowUpRight size={14}/></button></div></td></tr>)}{pageRecords.length===0&&<tr><td colSpan={displayFields.length+1} className="empty-cell">{query||statusFilter!=="all"?"No records match the current filters.":"No records yet. Create a record to explore this module's form and table experience."}</td></tr>}</tbody></table></div>
    <div className="table-footer"><span>Local demo session only · {module.code}</span><div className="table-pagination"><span>Page {page+1} of {pages}</span><button aria-label="Previous page" disabled={page===0} onClick={()=>setPage(value=>Math.max(0,value-1))}><ChevronLeft size={15}/></button><button aria-label="Next page" disabled={page+1>=pages} onClick={()=>setPage(value=>Math.min(pages-1,value+1))}><ChevronRight size={15}/></button></div></div>
   </div>
   {module.code==="EDU-025"&&<ApprovalQueueDemo onDecision={(request,decision,reason)=>recordAudit({actor:roleLabels[role],action:decision+" demo approval: "+reason,module:"Approval & Workflow Engine",reference:request.id})}/>}
