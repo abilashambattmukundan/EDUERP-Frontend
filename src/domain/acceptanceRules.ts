@@ -18,8 +18,8 @@ export function calculateProratedPayroll(input:{basic:number;allowances:number;d
  const deductions=input.deductions*factor;
  return {valid:deductions<=gross,gross,deductions,net:Math.max(0,gross-deductions)};
 }
-export function validateRefund(amount:number,capturedPayment:number){
- return Number.isFinite(amount)&&Number.isFinite(capturedPayment)&&amount>0&&amount<=capturedPayment;
+export function validateRefund(amount:number,capturedPayment:number,alreadyRefunded=0){
+ return [amount,capturedPayment,alreadyRefunded].every(Number.isFinite)&&amount>0&&capturedPayment>0&&alreadyRefunded>=0&&alreadyRefunded<=capturedPayment&&amount<=capturedPayment-alreadyRefunded;
 }
 export function validateMark(score:number,maximum:number){
  return Number.isFinite(score)&&Number.isFinite(maximum)&&maximum>0&&score>=0&&score<=maximum;
