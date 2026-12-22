@@ -376,3 +376,42 @@ Successful runs #593/#594 had no files under the artifact upload path despite th
 **Manual screen-reader, keyboard-only and subjective visual sign-off: not performed.** Use `docs/MANUAL-ACCESSIBILITY-AND-VISUAL-REVIEW.md` to record a human review session. It must remain Not run until the tester records actual OS/browser/assistive-technology results and screenshot findings.
 
 Backend persistence, real server-side authorization, real authentication/session revocation, durable approval/investigation audit, report scheduling, backup/restore execution and provider delivery remain deferred.
+
+## Expanded role-matrix and visual evidence results — 2026-12-23
+
+### Role allow/deny test
+
+Run #596 on commit `87080d56076123f8bc962345f142750bd99931f0` passed the expanded Playwright role-switcher test:
+- The browser test iterates module role definitions.
+- For each supported scoped pair, it switches to a role allowed to see the module and verifies the module heading.
+- It then switches to a role excluded from that module and verifies the access-denied presentation.
+- The full suite passed: **67 browser tests**, unit tests, TypeScript and production build.
+
+This is frontend demo-role presentation coverage only. It is not server authorization, tenant isolation or security certification.
+
+### Visual evidence artifact verified
+
+The screenshot test now writes image files to Playwright's output directory. Runs #597–#600 completed successfully and uploaded the actual `frontend-ui-review` artifact:
+- [Run #597 visual evidence](https://github.com/abilashkannan155/EDUERP-Frontend/actions/runs/51144868574/artifacts/17584277832) — 27,922,264 bytes.
+- [Run #598 visual evidence](https://github.com/abilashkannan155/EDUERP-Frontend/actions/runs/51144883837/artifacts/17582828978) — 27,922,264 bytes.
+- [Run #599 visual evidence](https://github.com/abilashkannan155/EDUERP-Frontend/actions/runs/51144904531/artifacts/17583881731) — 27,922,264 bytes.
+- [Run #600 visual evidence](https://github.com/abilashkannan155/EDUERP-Frontend/actions/runs/51144920006/artifacts/17584248029) — 27,922,264 bytes.
+
+These archives contain screenshot review material generated from the automated visual capture suite. They do not mean a human has inspected the images.
+
+### Current automated acceptance status
+
+- The all-module accessibility and specialist workflows passed in #593/#594 (67/67 browser tests, unit tests, TypeScript, production build).
+- The broader role-matrix and test screenshot generation passed in #596.
+- Screenshot artifacts were uploaded successfully in #597–#600.
+- A final Playwright config hardening commit `4aec29f3` sets `preserveOutput: "always"` so successful-test output folders are retained consistently. Runs #603/#604 are validating this setting.
+
+### Final sign-off boundary
+
+Automated frontend acceptance is substantially complete. Manual NVDA/VoiceOver testing and a human visual inspection are still **Not run**. Continue to use `docs/MANUAL-ACCESSIBILITY-AND-VISUAL-REVIEW.md` to record those actual human results.
+
+The ten-phase phase matrix should therefore be interpreted as:
+- Frontend UI and automated evidence: implemented and automated baseline green.
+- Human accessibility/visual sign-off: open.
+- Backend and production integrations: deferred by explicit project scope.
+- Release/production sign-off: open until human review and later backend integration.
