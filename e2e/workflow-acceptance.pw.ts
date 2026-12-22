@@ -206,9 +206,9 @@ test("institution setup, department directory and letterhead preview are usable"
 test("CMS content editor requires content metadata and an accessibility review before scheduling",async({page})=>{
  await page.goto("/edu-002");
  await openWorkflows(page);
- await page.getByLabel("Page content").fill("The admissions office supports applicants and families with programme information.");
- await page.getByLabel("SEO description").fill("Northstar Academy admissions and programme information.");
- await page.getByLabel("Hero image alternative text").fill("Applicants speaking with an admissions adviser");
+ await page.getByRole("textbox",{name:"Page content",exact:true}).fill("The admissions office supports applicants and families with programme information.");
+ await page.getByRole("textbox",{name:"SEO description",exact:true}).fill("Northstar Academy admissions and programme information.");
+ await page.getByRole("textbox",{name:"Hero image alternative text",exact:true}).fill("Applicants speaking with an admissions adviser");
  await page.getByRole("button",{name:"Submit editorial review"}).click();
  await expect(page.getByRole("status")).toContainText("Content submitted to editorial review locally");
  await page.getByRole("button",{name:"Pass editorial review"}).click();

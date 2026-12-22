@@ -779,3 +779,6 @@ body{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Seg
  .module-records-heading{align-items:flex-start;flex-direction:column}
  .module-screen-fields ul{grid-template-columns:1fr}
 }
+
+/* Readable status metadata for workflow action summaries. */
+.domain-workbench-actions>span{color:#43516e;font-size:9px;font-weight:600;line-height:1.5}
