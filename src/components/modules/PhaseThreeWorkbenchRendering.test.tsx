@@ -4,7 +4,6 @@ import {PhaseDeliveryCenter} from "../dashboard/PhaseDeliveryCenter";
 import {RecordDetailPanel} from "./RecordDetailPanel";
 import {InstitutionIdentityWorkbench} from "./InstitutionIdentityWorkbench";
 import {OperationsControlWorkbench} from "./OperationsControlWorkbench";
-import {OperationsControlWorkbench} from "./OperationsControlWorkbench";
 import {renderToStaticMarkup} from "react-dom/server";
 import {describe,expect,it} from "vitest";
 import {modules} from "../../data/modules";
