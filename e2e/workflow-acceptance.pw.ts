@@ -1,5 +1,11 @@
-import {test,expect} from "@playwright/test";
+import {test,expect,type Page} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+
+async function openWorkflows(page:Page){
+ const tab=page.getByRole("tab",{name:"Workflows",exact:true});
+ await tab.click();
+ await expect(tab).toHaveAttribute("aria-selected","true");
+}
 
 test("portal switcher supports arrow keys, Home, End, Escape and focus restoration",async({page})=>{
  await page.goto("/edu-001");
@@ -74,6 +80,7 @@ test("notification drawer traps keyboard focus, closes on Escape and restores it
 
 test("identity workbench supports MFA setup and local session revocation",async({page})=>{
  await page.goto("/edu-003");
+ await openWorkflows(page);
  await expect(page.getByRole("heading",{name:/Identity invitation & account lifecycle/i})).toBeVisible();
  await page.getByLabel("MFA method").selectOption("Security key");
  await page.getByRole("button",{name:"Prepare enrolment"}).click();
@@ -88,6 +95,7 @@ test("identity workbench supports MFA setup and local session revocation",async(
 
 test("investigation screen supports evidence metadata, review and case activity",async({page})=>{
  await page.goto("/edu-029");
+ await openWorkflows(page);
  await expect(page.getByRole("heading",{name:/Investigation evidence & case history/i})).toBeVisible();
  await page.getByLabel("Evidence title").fill("Interview summary");
  await page.getByLabel("Reference / handling note").fill("REF-INTERVIEW-001 · stored in test fixture");
@@ -104,6 +112,7 @@ test("investigation screen supports evidence metadata, review and case activity"
 
 test("approval screen supports delegation and reasoned decisions",async({page})=>{
  await page.goto("/edu-025");
+ await openWorkflows(page);
  await expect(page.getByRole("heading",{name:/Approval routing & delegation/i})).toBeVisible();
  await page.getByLabel("Delegate").fill("Vice Principal");
  await page.getByRole("button",{name:"Record delegation"}).click();
@@ -116,6 +125,7 @@ test("approval screen supports delegation and reasoned decisions",async({page})=
 
 test("report screen validates period, previews configuration and exports CSV settings",async({page})=>{
  await page.goto("/edu-035");
+ await openWorkflows(page);
  await expect(page.getByRole("heading",{name:/Report preview & schedule/i})).toBeVisible();
  await page.locator(".ops-control").getByLabel("From").fill("2026-12-01");
  await page.locator(".ops-control").getByLabel("To").fill("2026-12-22");
@@ -132,6 +142,7 @@ test("report screen validates period, previews configuration and exports CSV set
 test("identity, investigation, approval and report workbenches have no serious WCAG A/AA violations",async({page})=>{
  for(const route of ["/edu-003","/edu-029","/edu-025","/edu-035"]){
   await page.goto(route);
+  await openWorkflows(page);
   const results=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
   expect(results.violations.map(item=>({id:item.id,impact:item.impact,targets:item.nodes.map(node=>node.target)})),route+" WCAG A/AA violations").toEqual([]);
  }
@@ -150,7 +161,7 @@ test("approval requires a reason and supports a reasoned rejection",async({page}
 });
 
 
-test("module sections provide progressive disclosure and real local-record report exports",async({page})=>{
+test("module sections provide progressive disclosure and module report CSV exports",async({page})=>{
  await page.goto("/edu-001");
  const sectionTabs=page.getByRole("tablist",{name:"Institution Management sections"});
  const overview=sectionTabs.getByRole("tab",{name:"Overview"});
@@ -166,7 +177,7 @@ test("module sections provide progressive disclosure and real local-record repor
  await reports.click();
  await expect(page.getByText(/CSV export · 0 visible local demo records/i)).toBeVisible();
  const download=page.waitForEvent("download");
- await page.getByRole("button",{name:/Institution directory/}).click();
+ await page.locator(".module-report-row").filter({hasText:"Institution directory"}).getByRole("button",{name:"Export"}).click();
  expect((await download).suggestedFilename()).toContain("edu-001-institution-directory.csv");
  await expect(page.getByRole("status")).toContainText("0 local demo records");
 

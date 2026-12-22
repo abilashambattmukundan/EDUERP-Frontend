@@ -3,12 +3,22 @@ import {modules} from "../src/data/modules";
 import {roles,roleGroups,roleLabels,type Role} from "../src/domain/access";
 
 for(const module of modules){
- test(`${module.code} ${module.name} opens with usable workspace controls`,async({page})=>{
+ test(`${module.code} ${module.name} exposes all five progressive module sections`,async({page})=>{
   await page.goto(`/${module.id}`);
   await expect(page.getByRole("heading",{name:module.name,exact:true}).first()).toBeVisible();
   await expect(page.getByRole("button",{name:/Create record/i}).first()).toBeVisible();
   await expect(page.getByRole("button",{name:/View settings/i})).toBeVisible();
+  const tabs=page.getByRole("tablist",{name:module.name+" sections"});
+  await expect(tabs).toBeVisible();
+  await tabs.getByRole("tab",{name:"Overview"}).toHaveAttribute("aria-selected","true");
+  await tabs.getByRole("tab",{name:"Workflows"}).click();
   await expect(page.getByRole("heading",{name:new RegExp(module.name+" operations","i")})).toBeVisible();
+  await tabs.getByRole("tab",{name:"Actions & reports"}).click();
+  await expect(page.getByRole("heading",{name:module.name+" work areas & controls"})).toBeVisible();
+  await tabs.getByRole("tab",{name:"Records"}).click();
+  await expect(page.getByRole("textbox",{name:new RegExp("Search "+module.name,"i")})).toBeVisible();
+  await tabs.getByRole("tab",{name:"Requirements"}).click();
+  await expect(page.getByRole("heading",{name:"Functional requirement audit"})).toBeVisible();
  });
 }
 test("module record form opens and supports required-field feedback",async({page})=>{
@@ -18,6 +28,7 @@ test("module record form opens and supports required-field feedback",async({page
 });
 test("module search and table preferences are keyboard reachable",async({page})=>{
  await page.goto(`/${modules[0].id}`);
+ await page.getByRole("tab",{name:"Records"}).click();
  await expect(page.getByRole("textbox",{name:new RegExp("Search "+modules[0].name,"i")})).toBeVisible();
  await page.getByRole("button",{name:/View settings/i}).click();
  await expect(page.getByRole("heading",{name:"Visible columns"})).toBeVisible();
@@ -47,6 +58,7 @@ test("all 44 modules support a complete local create-record journey",async({page
   try{await expect(dialog.locator(".form-success")).toBeVisible({timeout:2500});}catch{const errors=await dialog.locator(".field-error").allTextContents();throw new Error(module.code+" create validation failed: "+errors.join(" | ")+"; values="+JSON.stringify(await dialog.locator("input,select").evaluateAll(nodes=>nodes.map(node=>({name:(node as HTMLInputElement).name,value:(node as HTMLInputElement).value})))));}
   await expect(dialog.locator(".form-success")).toContainText("Added in this demo session");
   await dialog.locator(".form-success").getByRole("button",{name:"Done"}).click();
+  await page.getByRole("tab",{name:"Records"}).click();
   await expect(page.getByText("1 local records")).toBeVisible();
  }
 });
@@ -92,6 +104,7 @@ test("record create, edit, detail, search, filter and delete journeys work local
  await dialog.getByRole("button",{name:"Create record",exact:true}).click();
  await expect(dialog.locator(".form-success")).toBeVisible();
  await dialog.locator(".form-success").getByRole("button",{name:"Done"}).click();
+ await page.getByRole("tab",{name:"Records"}).click();
  const row=page.locator("tbody tr").filter({hasText:"Demo"});
  await expect(row).toBeVisible();
  await row.getByRole("button",{name:/View record/}).click();

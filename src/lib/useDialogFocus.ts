@@ -1,4 +1,6 @@
-import {useLayoutEffect,useRef} from "react";
+import {useEffect,useLayoutEffect,useRef} from "react";
+
+const useIsomorphicLayoutEffect=typeof window==="undefined"?useEffect:useLayoutEffect;
 
 const FOCUSABLE_SELECTOR = [
  "a[href]",
@@ -20,7 +22,7 @@ const FOCUSABLE_SELECTOR = [
  */
 export function useDialogFocus<T extends HTMLElement>(open:boolean){
  const dialogRef=useRef<T>(null);
- useLayoutEffect(()=>{
+ useIsomorphicLayoutEffect(()=>{
   if(!open)return;
   const previouslyFocused=document.activeElement instanceof HTMLElement?document.activeElement:null;
   const dialog=dialogRef.current;

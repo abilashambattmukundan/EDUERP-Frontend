@@ -119,3 +119,54 @@ test("application shell renders styled desktop navigation and functional mobile 
  await expect(sidebar).toBeHidden();
  await expect(openButton).toBeFocused();
 });
+
+
+test("all 44 modules keep every progressive section within mobile, tablet and desktop widths",async({page})=>{
+ test.setTimeout(300000);
+ const sections=["Overview","Workflows","Actions & reports","Records","Requirements"];
+ await page.setViewportSize({width:390,height:844});
+ for(const module of modules){
+  await page.goto(`/${module.id}`);
+  const tabs=page.getByRole("tablist",{name:module.name+" sections"});
+  for(const section of sections){
+   const tab=tabs.getByRole("tab",{name:section,exact:true});
+   await tab.click();
+   await expect(tab).toHaveAttribute("aria-selected","true");
+   await expect(page.locator("#module-section-panel-"+({Overview:"overview",Workflows:"workflows","Actions & reports":"actions",Records:"records",Requirements:"requirements"} as Record<string,string>)[section])).toBeVisible();
+   const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+   expect(dimensions.scroll,module.code+" "+section+" mobile horizontal overflow").toBeLessThanOrEqual(dimensions.client+1);
+  }
+ }
+ for(const viewport of [{width:820,height:1180},{width:1440,height:1000}]){
+  await page.setViewportSize(viewport);
+  for(const module of [modules[0],modules[2],modules[4],modules[10],modules[18],modules[23],modules[28],modules[34],modules[43]]){
+   if(!module)continue;
+   await page.goto(`/${module.id}`);
+   const tabs=page.getByRole("tablist",{name:module.name+" sections"});
+   for(const section of sections){
+    const tab=tabs.getByRole("tab",{name:section,exact:true});
+    await tab.click();
+    const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+    expect(dimensions.scroll,viewport.width+"px "+module.code+" "+section+" horizontal overflow").toBeLessThanOrEqual(dimensions.client+1);
+   }
+  }
+ }
+});
+
+test("representative module section states expose no serious WCAG A/AA axe violations",async({page})=>{
+ test.setTimeout(240000);
+ const routes=["/edu-001","/edu-003","/edu-005","/edu-011","/edu-019","/edu-024","/edu-029","/edu-035","/edu-044"];
+ const sections=[["Overview","overview"],["Workflows","workflows"],["Actions & reports","actions"],["Records","records"],["Requirements","requirements"]] as const;
+ const tags=["wcag2a","wcag2aa","wcag21a","wcag21aa"];
+ for(const route of routes){
+  await page.goto(route);
+  const moduleName=await page.locator(".module-page h1").first().textContent()??"";
+  const tabs=page.getByRole("tablist").first();
+  for(const [label,id] of sections){
+   await tabs.getByRole("tab",{name:label,exact:true}).click();
+   await expect(page.locator("#module-section-panel-"+id)).toBeVisible();
+   const results=await new AxeBuilder({page}).withTags(tags).analyze();
+   expect(results.violations.map(item=>({id:item.id,impact:item.impact,targets:item.nodes.map(node=>node.target)})),route+" "+label+" WCAG A/AA violations").toEqual([]);
+  }
+ }
+});
