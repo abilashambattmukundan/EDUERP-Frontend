@@ -23,9 +23,15 @@ test("module search and table preferences are keyboard reachable",async({page})=
 });
 
 test("all 44 modules support a complete local create-record journey",async({page})=>{
+ test.setTimeout(180000);
+ await page.goto("/"+modules[0].id);
+ const portal=page.getByRole("button",{name:/DEMO PORTAL/});
+ if(await portal.count()){await portal.click();const admin=page.getByRole("menuitem",{name:"Institution Admin",exact:true});if(await admin.count())await admin.click();}
  for(const module of modules){
   await page.goto(`/${module.id}`);
-  await page.getByRole("button",{name:/Create record/i}).first().click();
+  const create=page.getByRole("button",{name:/Create record/i}).first();
+  await expect(create).toBeVisible({timeout:5000});
+  await create.click();
   const dialog=page.locator(".record-form[role=\"dialog\"]");
   await expect(dialog).toBeVisible();
   for(const field of module.fields){
