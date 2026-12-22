@@ -169,3 +169,17 @@ test("representative module section states expose no serious WCAG A/AA axe viola
   }
  }
 });
+
+
+test("module summary metrics remain compact and within small mobile widths",async({page})=>{
+ for(const width of [390,360,320]){
+  await page.setViewportSize({width,height:844});
+  await page.goto("/edu-001");
+  const metrics=page.locator(".module-stat-grid");
+  await expect(metrics.locator(".panel")).toHaveCount(3);
+  const columns=await metrics.evaluate(element=>getComputedStyle(element).gridTemplateColumns.split(" ").length);
+  expect(columns,width+"px summary metric columns").toBe(3);
+  const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+  expect(dimensions.scroll,width+"px summary metrics horizontal overflow").toBeLessThanOrEqual(dimensions.client+1);
+ }
+});

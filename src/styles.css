@@ -13,7 +13,7 @@
 .table-pagination button{width:26px;height:26px;border:1px solid #e8ebf3;border-radius:7px;background:#fff;color:#77839a;display:grid;place-items:center}
 .table-pagination button:disabled{opacity:.35;cursor:not-allowed}
 .table-pagination button:not(:disabled):hover{border-color:#b9afea;color:#786bd0}
-@media(max-width:720px){.module-stat-grid{grid-template-columns:1fr}.data-toolbar{flex-wrap:wrap}.data-toolbar>.button{margin-left:0}.table-footer{gap:8px;flex-wrap:wrap}}
+@media(max-width:720px){.module-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.module-stat-grid .panel{min-width:0;padding:10px 9px}.module-stat-grid small{font-size:7.5px;letter-spacing:.45px;line-height:1.35}.module-stat-grid strong{font-size:18px}.module-stat-grid span{font-size:8px;line-height:1.4}.data-toolbar{flex-wrap:wrap}.data-toolbar>.button{margin-left:0}.table-footer{gap:8px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 .platform-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
