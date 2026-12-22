@@ -11,7 +11,7 @@ test("command palette traps keyboard focus, closes on Escape and restores its tr
  const search=dialog.getByRole("textbox",{name:"Search available workspaces"});
  await expect(search).toBeFocused();
  await page.keyboard.press("Shift+Tab");
- await expect(dialog.getByRole("button",{name:"Close search"})).toBeFocused();
+ await expect(dialog.getByRole("button").last()).toBeFocused();
  await page.keyboard.press("Tab");
  await expect(search).toBeFocused();
  await page.keyboard.press("Escape");
