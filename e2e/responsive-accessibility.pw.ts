@@ -160,7 +160,6 @@ test("representative module section states expose no serious WCAG A/AA axe viola
  const tags=["wcag2a","wcag2aa","wcag21a","wcag21aa"];
  for(const route of routes){
   await page.goto(route);
-  const moduleName=await page.locator(".module-page h1").first().textContent()??"";
   const tabs=page.getByRole("tablist").first();
   for(const [label,id] of sections){
    await tabs.getByRole("tab",{name:label,exact:true}).click();
