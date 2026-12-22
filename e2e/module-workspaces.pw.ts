@@ -26,7 +26,7 @@ test("all 44 modules support a complete local create-record journey",async({page
  for(const module of modules){
   await page.goto(`/${module.id}`);
   await page.getByRole("button",{name:/Create record/i}).first().click();
-  const dialog=page.getByRole("dialog");
+  const dialog=page.locator(".record-form[role=\"dialog\"]");
   await expect(dialog).toBeVisible();
   for(const field of module.fields){
    const control=dialog.getByLabel(field.label,{exact:false});
@@ -59,7 +59,7 @@ test("record create, edit, detail, search, filter and delete journeys work local
  const module=modules.find(item=>item.fields.some(field=>field.name==="stage"&&field.type==="select"))??modules[0];
  await page.goto(`/${module.id}`);
  await page.getByRole("button",{name:/Create record/i}).first().click();
- let dialog=page.getByRole("dialog");
+ let dialog=page.locator(".record-form[role=\"dialog\"]");
  for(const field of module.fields){
   const control=dialog.getByLabel(field.label,{exact:false});
   if(field.type==="select"&&field.options?.length)await control.selectOption({index:1});
@@ -74,7 +74,7 @@ test("record create, edit, detail, search, filter and delete journeys work local
  const row=page.locator("tbody tr").filter({hasText:"Demo"});
  await expect(row).toBeVisible();
  await row.getByRole("button",{name:/View record/}).click();
- await expect(page.getByRole("dialog")).toBeVisible();
+ await expect(page.locator(".record-detail[role=\"dialog\"],.record-detail-panel[role=\"dialog\"]")).toBeVisible();
  await page.getByRole("button",{name:"Close record details"}).click();
  await row.getByRole("button",{name:/Edit record/}).click();
  dialog=page.getByRole("dialog");
