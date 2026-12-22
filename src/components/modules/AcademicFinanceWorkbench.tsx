@@ -1,6 +1,7 @@
 import {useMemo,useState} from "react";
 import {AlertTriangle,CheckCircle2,ClipboardCheck,Plus,RefreshCw,ShieldAlert,Trash2} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
+import {validateMark} from "../../domain/acceptanceRules";
 
 type Props={module:EducationModule};
 type Slot={id:string;className:string;teacher:string;room:string;day:string;start:number;end:number};
