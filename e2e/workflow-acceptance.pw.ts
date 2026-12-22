@@ -252,8 +252,8 @@ test("timetable entry displays minute-accurate time and flags teacher and room c
  await openWorkflows(page);
  await page.getByRole("textbox",{name:"Teacher",exact:true}).fill("Ms. Nair");
  await page.getByRole("textbox",{name:"Room",exact:true}).fill("Room 101");
- await page.getByRole("textbox",{name:"Start time",exact:true}).fill("09:30");
- await page.getByRole("textbox",{name:"End time",exact:true}).fill("10:30");
+ await page.getByLabel("Start time",{exact:true}).fill("09:30");
+ await page.getByLabel("End time",{exact:true}).fill("10:30");
  await page.getByRole("button",{name:"Add timetable slot"}).click();
  await expect(page.locator(".domain-domain-table")).toContainText("09:30–10:30");
  await expect(page.locator(".domain-risk-list")).toContainText("detected draft conflicts");
