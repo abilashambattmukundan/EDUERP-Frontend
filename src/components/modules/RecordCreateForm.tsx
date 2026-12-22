@@ -8,7 +8,7 @@ type Props={module:EducationModule;onClose:()=>void;onCreate:(values:Record<stri
 export function RecordCreateForm({module,onClose,onCreate,initialValues,mode="create"}:Props){
  const schema=useMemo(()=>z.object(Object.fromEntries(module.fields.map(field=>{
   let value=z.string();
-  if(field.type==="email")value=value.refine(input=>input===""||/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(input),field.label+" must be a valid email address");
+  if(field.type==="email")value=value.refine(input=>input===""||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input),field.label+" must be a valid email address");
   if(field.type==="number")value=value.refine(input=>input===""||Number.isFinite(Number(input)),field.label+" must be a valid number");
   if(field.type==="date")value=value.refine(input=>input===""||!Number.isNaN(Date.parse(input)),field.label+" must be a valid date");
   if(field.required)value=value.trim().min(1,field.label+" is required");
