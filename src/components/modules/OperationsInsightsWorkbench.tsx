@@ -3,7 +3,9 @@ import {Bus,Boxes,BriefcaseBusiness,Database,ChartNoAxesCombined} from "lucide-r
 import type {EducationModule} from "../../data/modules";
 import {canDispatchTransport,canAssignAsset,canPublishPlacement,canValidateBackup,canPrepareReport} from "../../domain/acceptanceRules";
 type Props={module:EducationModule};
-const today="2026-12-22";
+function dateInput(offset=0){const date=new Date();date.setDate(date.getDate()+offset);return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");}
+const today=dateInput();
+const monthStart=today.slice(0,7)+"-01";
 export function OperationsInsightsWorkbench({module}:Props){
  const [notice,setNotice]=useState("");
  const [route,setRoute]=useState("R-08 · North Campus");
@@ -19,15 +21,15 @@ export function OperationsInsightsWorkbench({module}:Props){
  const [assetState,setAssetState]=useState<"Available"|"Assigned"|"Maintenance">("Available");
  const [role,setRole]=useState("Software Developer");
  const [employer,setEmployer]=useState("Northstar Systems");
- const [deadline,setDeadline]=useState("2027-01-15");
+ const [deadline,setDeadline]=useState(dateInput(21));
  const [placement,setPlacement]=useState<"Draft"|"Published"|"Closed">("Draft");
- const [backupDate,setBackupDate]=useState("2026-12-22");
+ const [backupDate,setBackupDate]=useState(today);
  const [backupScope,setBackupScope]=useState("Tenant database + documents");
  const [backupVerified,setBackupVerified]=useState(false);
  const [backupState,setBackupState]=useState<"Not tested"|"Verified"|"Restore tested">("Not tested");
  const [report,setReport]=useState("Attendance summary");
- const [from,setFrom]=useState("2026-12-01");
- const [to,setTo]=useState("2026-12-22");
+ const [from,setFrom]=useState(monthStart);
+ const [to,setTo]=useState(today);
  const [reportState,setReportState]=useState<"Draft"|"Prepared">("Draft");
  if(module.code==="EDU-031")return <section className="panel domain-transaction-panel"><h3><Bus size={16}/> Transport dispatch & route readiness</h3><p>Validate vehicle, assigned driver, inspection and passenger capacity before dispatch.</p><div className="domain-form-grid"><label>Route<input value={route} onChange={e=>setRoute(e.target.value)}/></label><label>Driver ID<input value={driver} onChange={e=>setDriver(e.target.value)}/></label><label>Vehicle<input value={vehicle} onChange={e=>setVehicle(e.target.value)}/></label><label>Seat capacity<input type="number" min="1" value={capacity} onChange={e=>setCapacity(e.target.value)}/></label><label>Passengers<input type="number" min="0" value={passengers} onChange={e=>setPassengers(e.target.value)}/></label><label>Vehicle inspection<select value={inspection} onChange={e=>setInspection(e.target.value as typeof inspection)}>{["Pending","Passed","Failed"].map(x=><option key={x}>{x}</option>)}</select></label><label>Trip state<input readOnly value={trip}/></label></div><div className="domain-workbench-actions"><button className="domain-primary-action" disabled={trip!=="Draft"} onClick={()=>{if(!canDispatchTransport(route,driver,vehicle,Number(capacity),Number(passengers),inspection)){setNotice("Route, driver, vehicle, passed inspection and valid capacity are required.");return;}setTrip("Ready");setNotice("Trip marked ready in local preview.");}}>Validate dispatch</button><button className="domain-secondary-action" disabled={trip!=="Ready"} onClick={()=>{setTrip("Dispatched");setNotice("Trip dispatched in local preview only.");}}>Dispatch trip</button></div><p className="domain-local-note">Live GPS, driver licence verification, vehicle documents, attendance, emergency alerts and route optimization are not connected.</p>{notice&&<p role="status">{notice}</p>}</section>;
  if(module.code==="EDU-032")return <section className="panel domain-transaction-panel"><h3><Boxes size={16}/> Asset custody & maintenance</h3><p>Assign an available asset to a named custodian or route it to maintenance based on condition.</p><div className="domain-form-grid"><label>Asset<input value={asset} onChange={e=>setAsset(e.target.value)}/></label><label>Custodian ID<input value={custodian} onChange={e=>setCustodian(e.target.value)}/></label><label>Condition<select value={assetCondition} onChange={e=>setAssetCondition(e.target.value as typeof assetCondition)}>{["Good","Needs maintenance","Retired"].map(x=><option key={x}>{x}</option>)}</select></label><label>Custody state<input readOnly value={assetState}/></label></div><div className="domain-workbench-actions"><button className="domain-primary-action" disabled={assetState!=="Available"} onClick={()=>{if(!canAssignAsset(asset,custodian,assetCondition)){setNotice("Only a named, serviceable asset can be assigned.");return;}setAssetState("Assigned");setNotice("Asset assigned in local preview.");}}>Assign asset</button><button className="domain-secondary-action" disabled={assetState==="Maintenance"||assetCondition!=="Needs maintenance"} onClick={()=>{setAssetState("Maintenance");setNotice("Asset moved to maintenance locally.");}}>Send to maintenance</button></div><p className="domain-local-note">Barcode tagging, depreciation, procurement, warranty, physical verification, repair work orders and disposal approvals need backend workflows.</p>{notice&&<p role="status">{notice}</p>}</section>;

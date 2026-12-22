@@ -3,12 +3,14 @@ import {CalendarDays,ArrowLeftRight,GraduationCap,MessageSquareWarning,Library} 
 import type {EducationModule} from "../../data/modules";
 import {canPublishCalendarEvent,canApproveTransfer,canRecordAlumniContact,canResolveGrievance,canIssueLibraryBook} from "../../domain/acceptanceRules";
 type Props={module:EducationModule};
-const today="2026-12-22";
+function dateInput(offset=0){const date=new Date();date.setDate(date.getDate()+offset);return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");}
+const today=dateInput();
+const nextWeek=dateInput(7);
 export function AcademicCommunityWorkbench({module}:Props){
  const [notice,setNotice]=useState("");
  const [title,setTitle]=useState("Term 2 parent conference");
- const [start,setStart]=useState("2026-12-28");
- const [end,setEnd]=useState("2026-12-28");
+ const [start,setStart]=useState(nextWeek);
+ const [end,setEnd]=useState(nextWeek);
  const [audience,setAudience]=useState("Grade 8");
  const [calendar,setCalendar]=useState<"Draft"|"Published"|"Cancelled">("Draft");
  const [student,setStudent]=useState("STU-2026-014");

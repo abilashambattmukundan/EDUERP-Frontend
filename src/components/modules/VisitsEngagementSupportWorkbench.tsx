@@ -3,19 +3,23 @@ import {Trophy,MapPinned,Factory,HandHeart} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
 import {canPublishCompetition,canApproveEducationalVisit,canConfirmIndustryVisit,canActivateStudentSupport} from "../../domain/acceptanceRules";
 type Props={module:EducationModule};
-const today="2026-12-22";
+function dateInput(offset=0){const date=new Date();date.setDate(date.getDate()+offset);return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");}
+const today=dateInput();
+const nextWeek=dateInput(7);
+const twoWeeks=dateInput(14);
+const fourWeeks=dateInput(28);
 export function VisitsEngagementSupportWorkbench({module}:Props){
  const [notice,setNotice]=useState("");
  const [competition,setCompetition]=useState("Annual Sports Meet");
  const [sport,setSport]=useState("Athletics");
  const [coach,setCoach]=useState("COACH-08");
- const [registration,setRegistration]=useState("2027-01-05");
- const [eventDate,setEventDate]=useState("2027-01-20");
+ const [registration,setRegistration]=useState(nextWeek);
+ const [eventDate,setEventDate]=useState(fourWeeks);
  const [competitionState,setCompetitionState]=useState<"Draft"|"Published">("Draft");
  const [visitTitle,setVisitTitle]=useState("Science museum learning visit");
  const [organizer,setOrganizer]=useState("TCH-014");
- const [visitStart,setVisitStart]=useState("2027-01-10");
- const [visitEnd,setVisitEnd]=useState("2027-01-10");
+ const [visitStart,setVisitStart]=useState(twoWeeks);
+ const [visitEnd,setVisitEnd]=useState(twoWeeks);
  const [consentRequired,setConsentRequired]=useState(true);
  const [consentComplete,setConsentComplete]=useState(false);
  const [visitState,setVisitState]=useState<"Draft"|"Approved">("Draft");
@@ -29,7 +33,7 @@ export function VisitsEngagementSupportWorkbench({module}:Props){
  const [concern,setConcern]=useState("Attendance and assignment completion");
  const [owner,setOwner]=useState("SUPPORT-03");
  const [plan,setPlan]=useState("Weekly mentoring and fortnightly progress review");
- const [review,setReview]=useState("2027-01-15");
+ const [review,setReview]=useState(twoWeeks);
  const [consent,setConsent]=useState(false);
  const [supportState,setSupportState]=useState<"Draft"|"Active">("Draft");
  if(module.code==="EDU-041")return <section className="panel domain-transaction-panel"><h3><Trophy size={16}/> Sports & competition management</h3><p>Prepare a competition with a named coach and valid registration and event dates.</p><div className="domain-form-grid"><label>Competition<input value={competition} onChange={e=>setCompetition(e.target.value)}/></label><label>Sport<input value={sport} onChange={e=>setSport(e.target.value)}/></label><label>Coach ID<input value={coach} onChange={e=>setCoach(e.target.value)}/></label><label>Registration deadline<input type="date" value={registration} onChange={e=>setRegistration(e.target.value)}/></label><label>Event date<input type="date" value={eventDate} onChange={e=>setEventDate(e.target.value)}/></label><label>State<input readOnly value={competitionState}/></label></div><div className="domain-workbench-actions"><button className="domain-primary-action" disabled={competitionState==="Published"} onClick={()=>{if(!canPublishCompetition(competition,sport,coach,registration,eventDate,today)){setNotice("Enter competition, sport, coach and valid registration/event dates.");return;}setCompetitionState("Published");setNotice("Competition published in local preview.");}}>Publish competition</button></div><p className="domain-local-note">Team rosters, eligibility, fixtures, scoring, safeguarding, awards and live results are not connected.</p>{notice&&<p role="status">{notice}</p>}</section>;

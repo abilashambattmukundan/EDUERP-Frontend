@@ -3,7 +3,9 @@ import {ClipboardCheck,ChartNoAxesCombined,TrendingUp,GraduationCap,HeartPulse} 
 import type {EducationModule} from "../../data/modules";
 import {canCloseAuditFinding,canPrepareEducationAnalytics,canUpdateStudentDevelopment,canSubmitTeacherEvaluation,canStartPhysicalEducationSession} from "../../domain/acceptanceRules";
 type Props={module:EducationModule};
-const today="2026-12-22";
+function dateInput(offset=0){const date=new Date();date.setDate(date.getDate()+offset);return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");}
+const today=dateInput();
+const monthStart=today.slice(0,7)+"-01";
 export function PerformanceComplianceWorkbench({module}:Props){
  const [notice,setNotice]=useState("");
  const [control,setControl]=useState("AC-2026-014 · Access review");
@@ -13,18 +15,18 @@ export function PerformanceComplianceWorkbench({module}:Props){
  const [finding,setFinding]=useState<"Open"|"Closed">("Open");
  const [metric,setMetric]=useState("Attendance rate");
  const [cohort,setCohort]=useState("Grade 8 · North Campus");
- const [from,setFrom]=useState("2026-12-01");
+ const [from,setFrom]=useState(monthStart);
  const [to,setTo]=useState(today);
  const [analytics,setAnalytics]=useState<"Draft"|"Prepared">("Draft");
  const [student,setStudent]=useState("STU-2026-041");
  const [baseline,setBaseline]=useState("55");
  const [current,setCurrent]=useState("68");
  const [target,setTarget]=useState("80");
- const [review,setReview]=useState("2027-01-15");
+ const [review,setReview]=useState(dateInput(14));
  const [development,setDevelopment]=useState<"Draft"|"Review scheduled">("Draft");
  const [teacher,setTeacher]=useState("TCH-014");
  const [evaluator,setEvaluator]=useState("HOD-003");
- const [periodFrom,setPeriodFrom]=useState("2026-12-01");
+ const [periodFrom,setPeriodFrom]=useState(monthStart);
  const [periodTo,setPeriodTo]=useState(today);
  const [rating,setRating]=useState("4");
  const [teacherEvidence,setTeacherEvidence]=useState("Class observation and lesson plan review");
