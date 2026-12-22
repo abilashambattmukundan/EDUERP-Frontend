@@ -47,7 +47,8 @@ export function canMoveStudent(current:StudentLifecycle,next:StudentLifecycle,re
 }
 export function validateEmployeeOnboarding(input:{employeeCode:string;joiningDate:string;requiredDocuments:string[];verifiedDocuments:string[]}){
  const validDate=validateDateRange(input.joiningDate,input.joiningDate);
- return input.employeeCode.trim().length>0&&validDate&&input.requiredDocuments.length>0&&input.requiredDocuments.every(document=>input.verifiedDocuments.includes(document));
+ const verified=new Set(input.verifiedDocuments.map(document=>document.trim().toLowerCase()).filter(Boolean));
+ return input.employeeCode.trim().length>0&&validDate&&input.requiredDocuments.length>0&&input.requiredDocuments.every(document=>!!document.trim()&&verified.has(document.trim().toLowerCase()));
 }
 
 export type GuardianVerification="Pending"|"Verified"|"Rejected"|"Revoked";
@@ -114,7 +115,7 @@ export function canApproveTransfer(studentId:string,destination:string,reason:st
  return !!studentId.trim()&&!!destination.trim()&&!!reason.trim();
 }
 export function canRecordAlumniContact(name:string,email:string,consent:boolean){
- return !!name.trim()&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&consent;
+ return !!name.trim()&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())&&consent;
 }
 export function canResolveGrievance(caseId:string,summary:string,owner:string,note:string,resolving:boolean){
  return !!caseId.trim()&&!!summary.trim()&&!!owner.trim()&&(!resolving||!!note.trim());
