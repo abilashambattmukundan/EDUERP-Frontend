@@ -608,3 +608,6 @@ button[role="tab"],.module-operations-tabs>button,.module-screen-list>button,.wo
 .module-demo-tag,.requirement-status,.requirement-common>div>span,.module-screen-detail-meta>span{color:#51439a!important}
 .module-operations-tabs>.active{color:#51439a!important}
 .selected>span,.module-screen-list>button>span{color:#536078!important}
+
+/* Explicit 4.5:1 contrast for compact module actions and badges */
+.domain-transaction-panel .domain-primary-action{background:#51439a!important;color:#fff!important}
