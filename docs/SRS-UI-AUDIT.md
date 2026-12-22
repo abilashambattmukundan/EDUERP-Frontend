@@ -86,7 +86,7 @@ The SRS module catalogue provides high-level scope, not complete field-level acc
 - Added an expandable SRS traceability panel to every module workspace.
 - Added all ten cross-cutting requirement IDs to the module audit panel.
 - Added automated coverage assertions for all 44 module maps and the ten common requirements.\n- Added a shared interactive operations console to every module with screen-area navigation, action checklist, validation catalogue, workflow-stage preview and report catalogue.\n- Added local CSV report metadata exports and stage navigation; clearly labelled as demo-only, not live report execution.\n- Strengthened dynamic forms with email, numeric, date and cross-field date-range validation and accessible validation feedback.
-- Added responsive styling for the audit panel.
+- Added responsive styling for the audit panel.\n- Added a domain-specific action preparation form for every module action, using fields configured for that module, with a local work queue and draft/in-progress/completed preview states.\n- Added a shared accessible async-state component for loading, error, empty, denied and success presentations; the local work queue currently uses its empty state.\n- Added skip-to-content navigation, a keyboard-focusable mobile navigation backdrop, explicit control labels, table captions/column sort semantics, live result counts and global focus-visible styles.\n- Added reduced-motion handling to the shared additions and responsive layouts for module action forms and queues.\n- Expanded automated catalogue checks to assert unique screen, action and validation definitions across all 44 modules.
 
 ## Remaining work to reach frontend UI completion
 
