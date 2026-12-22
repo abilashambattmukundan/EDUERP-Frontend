@@ -85,4 +85,16 @@ describe("Education ERP requirements catalogue",()=>{
       expect(workspace.tasks.length).toBeGreaterThanOrEqual(3);
     }
   });
+  it("provides a distinct actionable workspace definition for every module",()=>{
+    expect(typeof ModuleOperationsConsole).toBe("function");
+    expect(typeof AsyncState).toBe("function");
+    for(const item of modules){
+      const coverage=moduleRequirementCoverage[item.code];
+      expect(new Set(coverage.screens).size).toBe(coverage.screens.length);
+      expect(new Set(coverage.actions).size).toBe(coverage.actions.length);
+      expect(new Set(coverage.validations).size).toBe(coverage.validations.length);
+      expect(item.fields.length).toBeGreaterThanOrEqual(5);
+      expect(coverage.actions.every(action=>action.trim().length>8)).toBe(true);
+    }
+  });
 });
