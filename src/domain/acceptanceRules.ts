@@ -19,12 +19,11 @@ export function calculateProratedPayroll(input:{basic:number;allowances:number;d
  return {valid:deductions<=gross,gross,deductions,net:Math.max(0,gross-deductions)};
 }
 export function validateRefund(amount:number,capturedPayment:number){
- if(!Number.isFinite(amount)||!Number.isFinite(capturedPayment)||amount<=0)return false;
- return amount<=capturedPayment;
+ return Number.isFinite(amount)&&Number.isFinite(capturedPayment)&&amount>0&&amount<=capturedPayment;
 }
 export function validateMark(score:number,maximum:number){
  return Number.isFinite(score)&&Number.isFinite(maximum)&&maximum>0&&score>=0&&score<=maximum;
 }
 export function validateDateRange(from:string,to:string){
- return /^\\d{4}-\\d{2}-\\d{2}$/.test(from)&&/^\\d{4}-\\d{2}-\\d{2}$/.test(to)&&from<=to;
+ return /^\d{4}-\d{2}-\d{2}$/.test(from)&&/^\d{4}-\d{2}-\d{2}$/.test(to)&&from<=to;
 }
