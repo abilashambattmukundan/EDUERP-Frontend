@@ -187,3 +187,60 @@ test("module sections provide progressive disclosure and module report CSV expor
  await sectionTabs.getByRole("tab",{name:"Requirements"}).click();
  await expect(page.getByRole("heading",{name:"Functional requirement audit"})).toBeVisible();
 });
+
+
+test("institution setup, department directory and letterhead preview are usable",async({page})=>{
+ await page.goto("/edu-001");
+ await openWorkflows(page);
+ await page.getByLabel("Department name").fill("Computer Science");
+ await page.getByLabel("Department head").fill("Dr Test");
+ await page.getByRole("button",{name:"Add department"}).click();
+ const department=page.locator(".identity-session-list article").filter({hasText:"Computer Science"});
+ await expect(department).toContainText("Dr Test");
+ await page.getByLabel("Institution address").fill("North Campus · Test Avenue");
+ await page.getByLabel("Letterhead footer").fill("Approved institution template · Preview");
+ await expect(page.locator(".domain-evidence").filter({hasText:"North Campus · Test Avenue"})).toContainText("Approved institution template");
+});
+
+test("CMS content editor requires content metadata and an accessibility review before scheduling",async({page})=>{
+ await page.goto("/edu-002");
+ await openWorkflows(page);
+ await page.getByLabel("Page content").fill("The admissions office supports applicants and families with programme information.");
+ await page.getByLabel("SEO description").fill("Northstar Academy admissions and programme information.");
+ await page.getByLabel("Hero image alternative text").fill("Applicants speaking with an admissions adviser");
+ await page.getByRole("button",{name:"Submit editorial review"}).click();
+ await expect(page.getByRole("status")).toContainText("Content submitted to editorial review locally");
+ await page.getByRole("button",{name:"Pass editorial review"}).click();
+ await page.getByRole("button",{name:"Approve & schedule"}).click();
+ await expect(page.getByRole("status")).toContainText("Complete the accessibility review");
+ await page.getByLabel(/Accessibility review completed/).check();
+ await page.getByRole("button",{name:"Approve & schedule"}).click();
+ await expect(page.getByRole("status")).toContainText("page scheduled locally");
+ await page.getByRole("button",{name:"Publish"}).click();
+ await expect(page.getByRole("status")).toContainText("Page marked published in local preview");
+});
+
+test("identity recovery preparation and periodic access recertification stay local-only",async({page})=>{
+ await page.goto("/edu-003");
+ await openWorkflows(page);
+ await page.getByLabel("Recovery email").fill("student@example.edu");
+ await page.getByRole("button",{name:"Prepare recovery request"}).click();
+ await expect(page.getByRole("status")).toContainText("no message or reset token was sent");
+
+ await page.goto("/edu-004");
+ await openWorkflows(page);
+ const review=page.locator(".identity-session-list article").filter({hasText:"AR-001"});
+ await review.getByRole("button",{name:"Mark reviewed"}).click();
+ await expect(review).toContainText("Reviewed");
+ await expect(page.getByRole("status")).toContainText("no access grant was changed");
+});
+
+test("curriculum setup captures instructor, room and prerequisite fields",async({page})=>{
+ await page.goto("/edu-010");
+ await openWorkflows(page);
+ await expect(page.getByLabel("Instructor / faculty")).toHaveValue("TCH-014 · Dr Meera Rao");
+ await expect(page.getByLabel("Room / lab")).toHaveValue("SCI-LAB-02");
+ await expect(page.getByLabel("Prerequisite course")).toHaveValue("BIO-100 · Foundation Biology");
+ await page.getByRole("button",{name:"Validate curriculum"}).click();
+ await expect(page.getByRole("status")).toContainText("Curriculum unit validated and marked reviewed locally");
+});
