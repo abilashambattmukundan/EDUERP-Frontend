@@ -32,6 +32,16 @@ The module workspace now mounts additional domain-specific UI for the highest-ri
 
 These controls intentionally operate on local sample state only. They do not submit attendance, publish timetable or marks, approve refunds, contact a payment gateway, reconcile bank settlements or pay employees. They are frontend workflow prototypes pending confirmed server contracts.
 
+
+Additional dedicated interfaces now cover:
+
+- **Documents (EDU-024):** classification, version metadata and signature request state preview.
+- **Approvals (EDU-025):** decision inbox with reason-required local approve/reject preview.
+- **Investigations (EDU-029):** case search, severity/status, owner assignment and restricted-case boundary notes.
+- **Reports (EDU-035):** report type, date range and cohort filter definition with parameter preview.
+
+These are UI prototypes. They do not perform cryptographic signing, enforce confidential case authorization, execute approvals, or query/export authoritative report datasets.
+
 ## Run locally
 
 ```bash
