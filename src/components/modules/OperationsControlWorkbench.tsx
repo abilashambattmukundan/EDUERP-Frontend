@@ -12,7 +12,7 @@ export function OperationsControlWorkbench({module}: {module:EducationModule}){
  const [cases,setCases]=useState(initialCases),[selectedCase,setSelectedCase]=useState(initialCases[0].id),[evidenceName,setEvidenceName]=useState(""),[evidenceKind,setEvidenceKind]=useState("Document"),[evidenceNote,setEvidenceNote]=useState(""),[caseNote,setCaseNote]=useState("");
  const [approvals,setApprovals]=useState(initialApprovals),[selectedApproval,setSelectedApproval]=useState(initialApprovals[0].id),[delegate,setDelegate]=useState(""),[decisionReason,setDecisionReason]=useState("");
  const [report,setReport]=useState("Attendance and participation"),[periodStart,setPeriodStart]=useState(getLocalMonthStartInputValue()),[periodEnd,setPeriodEnd]=useState(getLocalDateInputValue()),[schedule,setSchedule]=useState("One-time"),[format,setFormat]=useState("CSV"),[reportReady,setReportReady]=useState(false);
- const [policy,setPolicy]=useState("Daily · tenant records and documents"),[backupOwner,setBackupOwner]=useState("Platform operator"),[backupEvidence,setBackupEvidence]=useState(""),[backupState,setBackupState]=useState("Draft"),[restoreResult,setRestoreResult]=useState("Not tested");
+ const [policy,setPolicy]=useState(""),[backupOwner,setBackupOwner]=useState(""),[backupEvidence,setBackupEvidence]=useState(""),[backupState,setBackupState]=useState("Draft"),[restoreResult,setRestoreResult]=useState("Not tested");
  const [incidentTitle,setIncidentTitle]=useState(""),[incidentSeverity,setIncidentSeverity]=useState("Medium"),[incidents,setIncidents]=useState<{id:string;title:string;severity:string;state:string}[]>([]);
  const [notice,setNotice]=useState("");
  const currentCase=cases.find(item=>item.id===selectedCase)??cases[0];

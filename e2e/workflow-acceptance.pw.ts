@@ -250,10 +250,10 @@ test("curriculum setup captures instructor, room and prerequisite fields",async(
 test("timetable entry displays minute-accurate time and flags teacher and room conflicts",async({page})=>{
  await page.goto("/edu-011");
  await openWorkflows(page);
- await page.getByLabel("Teacher").fill("Ms. Nair");
- await page.getByLabel("Room").fill("Room 101");
- await page.getByLabel("Start time").fill("09:30");
- await page.getByLabel("End time").fill("10:30");
+ await page.getByRole("textbox",{name:"Teacher",exact:true}).fill("Ms. Nair");
+ await page.getByRole("textbox",{name:"Room",exact:true}).fill("Room 101");
+ await page.getByRole("textbox",{name:"Start time",exact:true}).fill("09:30");
+ await page.getByRole("textbox",{name:"End time",exact:true}).fill("10:30");
  await page.getByRole("button",{name:"Add timetable slot"}).click();
  await expect(page.locator(".domain-domain-table")).toContainText("09:30–10:30");
  await expect(page.locator(".domain-risk-list")).toContainText("detected draft conflicts");
@@ -265,7 +265,7 @@ test("question bank supports type and marks configuration with validated input",
  await openWorkflows(page);
  await page.getByRole("textbox",{name:"New question"}).fill("Convert three quarters into a decimal.");
  await page.getByLabel("Question type").selectOption("MCQ");
- await page.getByLabel("Marks").fill("8");
+ await page.getByRole("spinbutton",{name:"Marks",exact:true}).fill("8");
  await page.getByRole("button",{name:"Add question"}).click();
  const row=page.locator(".domain-domain-table tbody tr").filter({hasText:"Convert three quarters"});
  await expect(row).toContainText("MCQ");
@@ -302,7 +302,7 @@ test("document signing and notification retry controls preserve explicit local s
  await page.getByRole("button",{name:"Request signature"}).click();
  await expect(page.getByRole("status")).toContainText("Signature request prepared locally");
  await page.getByRole("button",{name:"Mark signed"}).click();
- await expect(page.locator(".domain-domain-table")).toContainText("Signed");
+ await expect(page.locator(".domain-transaction-panel").filter({hasText:"Document version & signing governance"}).locator(".domain-domain-table")).toContainText("Signed");
 
  await page.goto("/edu-022");
  await openWorkflows(page);
@@ -328,7 +328,7 @@ test("incident register creates and advances a local incident",async({page})=>{
  await page.goto("/edu-036");
  await openWorkflows(page);
  await page.getByLabel("Incident title").fill("Classroom network outage");
- await page.getByLabel("Severity").selectOption("High");
+ await page.locator(".ops-control").getByRole("combobox",{name:"Severity",exact:true}).selectOption("High");
  await page.getByRole("button",{name:"Create incident"}).click();
  const incident=page.locator(".ops-evidence-list article").filter({hasText:"Classroom network outage"});
  await expect(incident).toContainText("High");
@@ -419,7 +419,7 @@ test("document file staging validates type and records metadata without uploadin
   mimeType:"application/pdf",
   buffer:Buffer.from("%PDF-1.4 local preview fixture")
  });
- await expect(page.getByRole("status")).toContainText("student-policy.pdf selected");
+ await expect(page.getByText("student-policy.pdf selected for local metadata review")).toBeVisible();
  await page.getByRole("button",{name:"Attach file metadata"}).click();
  await expect(page.getByRole("status")).toContainText("file was not uploaded");
  const row=page.locator(".domain-domain-table tbody tr").filter({hasText:"Student conduct policy"});
