@@ -41,3 +41,33 @@ test("authentication and all 44 module workspaces expose no serious WCAG A/AA ax
   expect(results.violations.map(item=>({id:item.id,impact:item.impact,nodes:item.nodes.length,target:item.nodes.map(node=>node.target)})), module.code+" WCAG A/AA violations").toEqual([]);
  }
 });
+
+test("all 44 module record-entry dialogs pass WCAG 2.1 A/AA automated checks",async({page})=>{
+ test.setTimeout(180000);
+ const tags=["wcag2a","wcag2aa","wcag21a","wcag21aa"];
+ for(const module of modules){
+  await page.goto(`/${module.id}`);
+  await page.getByRole("button",{name:/Create record/i}).first().click();
+  const dialog=page.locator(".record-form[role=\"dialog\"]");
+  await expect(dialog).toBeVisible();
+  const results=await new AxeBuilder({page}).include(".record-form").withTags(tags).analyze();
+  expect(results.violations.map(item=>({id:item.id,impact:item.impact,nodes:item.nodes.map(node=>node.target)})),module.code+" record form WCAG A/AA violations").toEqual([]);
+  await dialog.getByRole("button",{name:"Cancel"}).click();
+ }
+});
+test("all 44 module record forms expose labelled controls and keyboard dismissal",async({page})=>{
+ test.setTimeout(180000);
+ for(const module of modules){
+  await page.goto(`/${module.id}`);
+  await page.getByRole("button",{name:/Create record/i}).first().click();
+  const dialog=page.locator(".record-form[role=\"dialog\"]");
+  await expect(dialog.getByRole("heading",{level:2})).toBeVisible();
+  await expect(dialog.getByRole("button",{name:"Create record",exact:true})).toBeVisible();
+  for(const field of module.fields){
+   await expect(dialog.locator("#field-"+field.name),module.code+" "+field.name).toHaveAttribute("aria-invalid","false");
+   await expect(dialog.locator("label[for='field-"+field.name+"']")).toBeVisible();
+  }
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+ }
+});
