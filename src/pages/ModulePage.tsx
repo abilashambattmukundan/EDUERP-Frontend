@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {ArrowDown,ArrowUp,ArrowUpRight,Download,Plus,Search,ShieldAlert,SlidersHorizontal,Pencil,Trash2,ChevronLeft,ChevronRight,Settings2,X} from "lucide-react";
+import {ArrowDown,ArrowUp,ArrowUpRight,Download,Plus,Search,ShieldAlert,SlidersHorizontal,Pencil,Trash2,ChevronLeft,ChevronRight,X} from "lucide-react";
 import {useLocation,useOutletContext} from "react-router-dom";
 import {modules} from "../data/modules";
 import {roleLabels} from "../domain/access";
