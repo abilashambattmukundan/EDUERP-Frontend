@@ -4,7 +4,7 @@ export function findTimetableConflicts(slots:TimetableSlotRule[]):TimetableConfl
  const conflicts:TimetableConflict[]=[];
  for(let i=0;i<slots.length;i++)for(let j=i+1;j<slots.length;j++){
   const a=slots[i],b=slots[j];
-  if(a.day!==b.day||!(a.start<b.end&&b.start<a.end))continue;
+  if(!a.day.trim()||a.day.trim().toLowerCase()!==b.day.trim().toLowerCase()||![a.start,a.end,b.start,b.end].every(Number.isFinite)||a.start>=a.end||b.start>=b.end||!(a.start<b.end&&b.start<a.end))continue;
   if(a.teacher.trim()&&a.teacher.trim().toLowerCase()===b.teacher.trim().toLowerCase())conflicts.push({firstId:a.id,secondId:b.id,resource:"teacher"});
   if(a.room.trim()&&a.room.trim().toLowerCase()===b.room.trim().toLowerCase())conflicts.push({firstId:a.id,secondId:b.id,resource:"room"});
  }
@@ -148,7 +148,7 @@ export function canUpdateStudentDevelopment(studentId:string,baseline:number,cur
  return !!studentId.trim()&&[baseline,current,target].every(Number.isFinite)&&baseline>=0&&current>=0&&target>=0&&target<=100&&validateDateRange(now,reviewDate)&&reviewDate>=now;
 }
 export function canSubmitTeacherEvaluation(teacherId:string,evaluatorId:string,from:string,to:string,rating:number,evidence:string){
- return !!teacherId.trim()&&!!evaluatorId.trim()&&teacherId.trim()!==evaluatorId.trim()&&validateDateRange(from,to)&&Number.isInteger(rating)&&rating>=1&&rating<=5&&!!evidence.trim();
+ return !!teacherId.trim()&&!!evaluatorId.trim()&&teacherId.trim().toLowerCase()!==evaluatorId.trim().toLowerCase()&&validateDateRange(from,to)&&Number.isInteger(rating)&&rating>=1&&rating<=5&&!!evidence.trim();
 }
 export function canStartPhysicalEducationSession(activity:string,coach:string,safetyPassed:boolean,capacity:number,participants:number){
  return !!activity.trim()&&!!coach.trim()&&safetyPassed&&Number.isInteger(capacity)&&capacity>0&&Number.isInteger(participants)&&participants>0&&participants<=capacity;
