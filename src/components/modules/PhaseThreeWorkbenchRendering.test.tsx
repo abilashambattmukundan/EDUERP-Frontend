@@ -4,6 +4,7 @@ import {PhaseDeliveryCenter} from "../dashboard/PhaseDeliveryCenter";
 import {RecordDetailPanel} from "./RecordDetailPanel";
 import {InstitutionIdentityWorkbench} from "./InstitutionIdentityWorkbench";
 import {OperationsControlWorkbench} from "./OperationsControlWorkbench";
+import {OperationsControlWorkbench} from "./OperationsControlWorkbench";
 import {renderToStaticMarkup} from "react-dom/server";
 import {describe,expect,it} from "vitest";
 import {modules} from "../../data/modules";
@@ -48,7 +49,7 @@ describe("Phase 3 specialist workbench rendering",()=>{
   for(const [code,...labels] of cases){
    const module=modules.find(item=>item.code===code);
    expect(module).toBeTruthy();
-   const markup=renderToStaticMarkup(createElement(OperationsControlWorkbench,{module:module!}));
+   const markup=renderToStaticMarkup(createElement(OperationsControlWorkbench,{module:module!})).replace(/&amp;/g,"&");
    for(const label of labels)expect(markup,code+" "+label).toContain(label);
   }
  });
@@ -66,7 +67,7 @@ describe("Phase 3 specialist workbench rendering",()=>{
  it("renders structured detail panels for every module field and supports close and edit actions",()=>{
   for(const module of modules){
    const record={id:"DEMO-"+module.code,values:Object.fromEntries(module.fields.map(field=>[field.name,"Sample "+field.label]))};
-   const markup=renderToStaticMarkup(createElement(RecordDetailPanel,{module,record,onClose:()=>{},onEdit:()=>{}}));
+   const markup=renderToStaticMarkup(createElement(RecordDetailPanel,{module,record,onClose:()=>{},onEdit:()=>{}})).replace(/&amp;/g,"&");
    expect(markup,module.code+" detail heading").toContain(module.name);
    expect(markup,module.code+" record reference").toContain(record.id);
    for(const field of module.fields)expect(markup,module.code+" "+field.label).toContain(field.label);
