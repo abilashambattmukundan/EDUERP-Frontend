@@ -54,6 +54,12 @@ describe("Phase 3 specialist workbench rendering",()=>{
 
  it("renders dedicated workflows for every module assigned to a specialist workbench",()=>{
   const expected:Record<string,string[]>={
+   "EDU-011":["AcademicFinanceWorkbench"],
+   "EDU-012":["AcademicFinanceWorkbench"],
+   "EDU-014":["AcademicFinanceWorkbench"],
+   "EDU-015":["AcademicFinanceWorkbench"],
+   "EDU-019":["AcademicFinanceWorkbench"],
+   "EDU-020":["AcademicFinanceWorkbench"],
    "EDU-001":["InstitutionIdentityWorkbench"],
    "EDU-002":["InstitutionIdentityWorkbench"],
    "EDU-003":["InstitutionIdentityWorkbench"],
@@ -104,6 +110,6 @@ describe("Phase 3 specialist workbench rendering",()=>{
     if(component)expect(renderToStaticMarkup(createElement(component,{module})),code+" "+name).not.toBe("");
    }
   }
-  expect(Object.keys(expected).length).toBeGreaterThanOrEqual(38);
+  expect(Object.keys(expected)).toHaveLength(44);
  });
 });
