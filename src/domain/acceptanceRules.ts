@@ -121,3 +121,19 @@ export function canResolveGrievance(caseId:string,summary:string,owner:string,no
 export function canIssueLibraryBook(title:string,borrowerId:string,availableCopies:number){
  return !!title.trim()&&!!borrowerId.trim()&&Number.isInteger(availableCopies)&&availableCopies>0;
 }
+
+export function canDispatchTransport(route:string,driverId:string,vehicleId:string,capacity:number,passengers:number,inspection:"Pending"|"Passed"|"Failed"){
+ return !!route.trim()&&!!driverId.trim()&&!!vehicleId.trim()&&Number.isInteger(capacity)&&capacity>0&&Number.isInteger(passengers)&&passengers>=0&&passengers<=capacity&&inspection==="Passed";
+}
+export function canAssignAsset(asset:string,custodianId:string,condition:"Good"|"Needs maintenance"|"Retired"){
+ return !!asset.trim()&&!!custodianId.trim()&&condition==="Good";
+}
+export function canPublishPlacement(employer:string,role:string,deadline:string,now:string){
+ return !!employer.trim()&&!!role.trim()&&validateDateRange(now,deadline)&&deadline>=now;
+}
+export function canValidateBackup(scope:string,backupDate:string,evidenceVerified:boolean,now:string){
+ return !!scope.trim()&&validateDateRange(backupDate,backupDate)&&validateDateRange(now,backupDate)&&backupDate<=now&&evidenceVerified;
+}
+export function canPrepareReport(reportType:string,from:string,to:string){
+ return !!reportType.trim()&&validateDateRange(from,to);
+}
