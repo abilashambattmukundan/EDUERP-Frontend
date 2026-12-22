@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Activity,ArrowRight,ArrowUpRight,CheckCircle2,Clock3,Layers3,Plus,ShieldCheck,Sparkles,Workflow} from "lucide-react";
+import {Activity,ArrowRight,CheckCircle2,Clock3,Layers3,Plus,ShieldCheck,Sparkles,Workflow} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
 type Props={module:EducationModule;onCreate:()=>void};
 type Config={focus:string;steps:string[];tasks:string[];insight:string};
