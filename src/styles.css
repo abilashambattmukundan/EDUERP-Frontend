@@ -293,3 +293,28 @@
 @media(max-width:850px){.domain-area-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.domain-workspace-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.domain-workbench{padding:14px}.domain-workbench-header{flex-direction:column}.domain-area-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.domain-area-nav button{min-height:42px}.domain-action-heading{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.domain-workbench *{scroll-behavior:auto;transition:none!important;animation:none!important}}
+
+
+/* Dedicated academic and finance transaction workspaces */
+.domain-transaction-panel{margin:14px 0;padding:20px}
+.domain-transaction-panel h3{font:700 15px Manrope;color:#43516d;margin:0 0 6px}
+.domain-transaction-panel>p{font-size:9px;line-height:1.65;color:#929db2;margin:0 0 14px}
+.domain-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.domain-form-grid label,.domain-wide-label{display:flex;flex-direction:column;gap:5px;color:#6c7891;font-size:8px;font-weight:700}
+.domain-form-grid input,.domain-form-grid select,.domain-form-grid textarea,.domain-wide-label textarea{width:100%;min-width:0;padding:9px;border:1px solid #e6eaf2;border-radius:8px;background:#fbfcff;color:#4e5b76;font:9px 'DM Sans',sans-serif}
+.domain-domain-table{overflow-x:auto;margin:13px 0;border:1px solid #edf0f6;border-radius:9px}
+.domain-domain-table table{width:100%;border-collapse:collapse;min-width:560px}
+.domain-domain-table th{padding:10px;text-align:left;background:#f8f9fd;color:#8a96ac;font-size:8px;font-weight:700}
+.domain-domain-table td{padding:10px;border-top:1px solid #f0f2f7;color:#66738d;font-size:8px}
+.domain-domain-table td input,.domain-domain-table td select{max-width:120px;padding:6px;border:1px solid #e8ebf2;border-radius:6px;background:white;color:#596681;font-size:8px}
+.domain-domain-table td button{border:0;background:transparent;color:#8b96aa;cursor:pointer}
+.domain-risk-list{padding:12px;border:1px solid #f1e8d9;border-radius:9px;background:#fffaf3}
+.domain-risk-list>strong{font-size:9px;color:#7b684c}
+.domain-risk-list p{display:flex;align-items:center;gap:7px;font-size:8px;color:#967b50;margin:8px 0 0}
+.domain-risk-list p svg{flex-shrink:0}
+.domain-local-note{padding:10px;border-left:2px solid #c9c0f0;background:#f8f7ff;color:#8882a8!important;font-size:8px!important;line-height:1.65}
+.domain-pay-summary{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px;border:1px solid #eceef5;border-radius:10px;background:#fafbff}
+.domain-pay-summary span{font-size:9px;color:#8490a7}
+.domain-pay-summary strong{font:700 10px Manrope;color:#4e5c79;text-align:right}
+@media(max-width:700px){.domain-transaction-panel{padding:14px}.domain-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.domain-form-grid{grid-template-columns:1fr}}
