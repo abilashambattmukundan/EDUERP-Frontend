@@ -1,0 +1,67 @@
+import {test,expect} from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test("identity workbench supports MFA setup and local session revocation",async({page})=>{
+ await page.goto("/edu-003");
+ await expect(page.getByRole("heading",{name:/Identity invitation & account lifecycle/i})).toBeVisible();
+ await page.getByLabel("MFA method").selectOption("Security key");
+ await page.getByRole("button",{name:"Prepare enrolment"}).click();
+ await expect(page.getByRole("status")).toContainText("Security key enrolment prepared");
+ await page.getByRole("button",{name:"Mark verified"}).click();
+ await expect(page.getByRole("status")).toContainText("MFA marked verified");
+ const firstSession=page.locator(".identity-session-list article").first();
+ await firstSession.getByRole("button",{name:"Revoke"}).click();
+ await expect(firstSession).toContainText("Revoked");
+ await expect(page.getByRole("status")).toContainText("no real session was terminated");
+});
+
+test("investigation screen supports evidence metadata, review and case activity",async({page})=>{
+ await page.goto("/edu-029");
+ await expect(page.getByRole("heading",{name:/Investigation evidence & case history/i})).toBeVisible();
+ await page.getByLabel("Evidence title").fill("Interview summary");
+ await page.getByLabel("Reference / handling note").fill("REF-INTERVIEW-001 · stored in test fixture");
+ await page.getByRole("button",{name:"Add evidence metadata"}).click();
+ await expect(page.getByRole("status")).toContainText("no file uploaded");
+ const evidence=page.locator(".ops-evidence-list article").filter({hasText:"Interview summary"});
+ await expect(evidence).toBeVisible();
+ await evidence.getByRole("button",{name:"Mark reviewed"}).click();
+ await expect(evidence).toContainText("Reviewed");
+ await page.getByLabel("Activity note").fill("Reviewed interview reference with case owner.");
+ await page.getByRole("button",{name:"Add activity note"}).click();
+ await expect(page.locator(".ops-history")).toContainText("Reviewed interview reference with case owner.");
+});
+
+test("approval screen supports delegation and reasoned decisions",async({page})=>{
+ await page.goto("/edu-025");
+ await expect(page.getByRole("heading",{name:/Approval routing & delegation/i})).toBeVisible();
+ await page.getByLabel("Delegate").fill("Vice Principal");
+ await page.getByRole("button",{name:"Record delegation"}).click();
+ await expect(page.getByRole("status")).toContainText("no permission was granted");
+ await page.getByLabel("Decision reason").fill("Reviewed eligibility and supporting policy reference POL-2026-01.");
+ await page.getByRole("button",{name:"Approve",exact:true}).click();
+ await expect(page.getByRole("status")).toContainText("Approval marked approved locally");
+ await expect(page.locator(".ops-history")).toContainText("Approved: Reviewed eligibility");
+});
+
+test("report screen validates period, previews configuration and exports CSV settings",async({page})=>{
+ await page.goto("/edu-035");
+ await expect(page.getByRole("heading",{name:/Report preview & schedule/i})).toBeVisible();
+ await page.getByLabel("From").fill("2026-12-01");
+ await page.getByLabel("To").fill("2026-12-22");
+ await page.getByLabel("Output format").selectOption("CSV");
+ await page.getByLabel("Schedule").selectOption("Monthly");
+ await page.getByRole("button",{name:"Build report preview"}).click();
+ await expect(page.getByText(/configuration validated locally/i)).toBeVisible();
+ await expect(page.locator(".ops-report-preview")).toContainText("Monthly");
+ const download=page.waitForEvent("download");
+ await page.getByRole("button",{name:"Export configuration CSV"}).click();
+ expect((await download).suggestedFilename()).toBe("report-configuration.csv");
+});
+
+test("identity, investigation, approval and report workbenches have no serious WCAG A/AA violations",async({page})=>{
+ for(const route of ["/edu-003","/edu-029","/edu-025","/edu-035"]){
+  await page.goto(route);
+  const results=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+  expect(results.violations.map(item=>({id:item.id,impact:item.impact,targets:item.nodes.map(node=>node.target)})),route+" WCAG A/AA violations").toEqual([]);
+ }
+});
