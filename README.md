@@ -1,34 +1,45 @@
 # Forma — Education ERP Frontend
 
-A modular, responsive Education ERP UI foundation built against the Education ERP Requirements Pack v1.0.
+A modular, responsive glassmorphism Education ERP frontend mapped to the Education ERP Requirements Pack v1.0.
 
 ## Included in this branch
-- Aurora glassmorphism application shell, desktop/tablet/mobile navigation and responsive 3D-inspired dashboard.
-- Role-aware navigation and demo portal switching for platform, institution, branch, academic, student, guardian, finance, HR and specialist roles.
-- Full 44-module catalogue (EDU-001–EDU-044) mapped from the supplied SRS.
-- Module-specific form field definitions, client-side Zod validation, searchable record tables and local-only demo record creation.
-- Central Axios client with a versioned API base path, correlation IDs, normalized API errors, pagination contracts and idempotency-key support.
-- Module API adapter resource map. Resource paths are proposed from the requirements pack's illustrative API families and must be verified against the backend OpenAPI document before enabling live calls.
+
+- Aurora glassmorphism app shell with desktop sidebar, mobile navigation, collapsible navigation, role switcher, command palette and notification drawer.
+- Role-oriented portal experiences for Institution Admin, Platform Owner, Teacher, Student and Parent/Guardian, plus specialist role workspaces.
+- Full 44-module catalogue (EDU-001–EDU-044), with module-specific data fields, descriptions and role visibility.
+- Dedicated operational workspace for every module: overview, next-action checklist, quick actions, lifecycle workflow stages and implementation insights.
+- Configurable record tables with search, status filtering, sortable columns, column visibility preferences, pagination and CSV export.
+- Dynamic create/edit forms with Zod validation, accessible dialog focus management and local demo CRUD.
+- Approval inbox and session audit timeline demonstrations.
+- Personal dashboards for Teacher, Student and Parent with schedule previews, task checklists and contextual shortcuts.
+- Responsive dashboard, platform control-plane preview, mobile/tablet layouts and reduced-motion support.
+- Central Axios client with versioned API base path, correlation IDs, normalized API errors, pagination contracts and idempotency-key support.
+- Module API resource adapter for all 44 module codes. Resource paths are proposed from illustrative API families and must be verified against backend OpenAPI before enabling live calls.
 - PWA manifest, app icon, service worker and offline fallback. API requests are never cached by the service worker.
-- GitHub Actions typecheck and production build workflow.
+- GitHub Actions dependency audit, Vitest tests, TypeScript typecheck and production build.
 
 ## Run locally
-```
+
+```bash
 npm ci
 cp .env.example .env
 npm run dev
 ```
 
 ## Validate
-```
+
+```bash
+npm test
 npm run typecheck
 npm run build
 ```
 
 ## Important implementation boundaries
-- The portal role switcher and route visibility are demo presentation controls, not an authorization boundary. Production access must be enforced by authenticated backend policies and institution/branch/relationship scope.
-- Module record creation is local page state until a real API contract is configured and connected.
-- The API resource map is a proposed adapter based on the requirements document. Confirm every endpoint and DTO against the backend OpenAPI specification before enabling live queries or mutations.
-- The PWA caches only the application shell/static same-origin GET assets. It does not cache private API responses or support offline transactional writes.
-- No production authentication, tenant isolation, live data, payment, legal compliance or deployment is claimed.
+
+- The portal role switcher and route visibility are demo presentation controls, not an authorization boundary. Production access must be enforced by authenticated backend policies and institution, branch and relationship scope.
+- Module record creation, editing, deletion, approval decisions, checklists and audit timeline are local demo interactions. They are not persisted to a server.
+- Dashboard counts, schedules, activity, platform tenant entries and module work queues are illustrative sample data. They must not be used for institutional decisions.
+- The API resource map is a proposed adapter based on the requirements document. Confirm every endpoint, DTO, pagination contract and authorization requirement against the backend OpenAPI specification before enabling live queries or mutations.
+- The PWA caches only application-shell/static same-origin assets. It does not cache private API responses or support encrypted offline transactional writes and synchronization.
+- Backend authentication, server-side RBAC, tenant isolation, durable workflows, append-only audit persistence, live data, payment integration, production deployment and formal compliance acceptance are not claimed.
 - Every React component should remain below 750 lines. Keep modules split by domain and responsibility.
