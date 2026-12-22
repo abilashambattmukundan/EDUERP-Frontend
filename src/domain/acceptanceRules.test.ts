@@ -1,4 +1,5 @@
 import {describe,expect,it} from "vitest";
+import {validateInstitutionSetup,validateCmsDraft,validateIdentityInvitation,canActivateIdentity,validateAccessPolicy,validateCurriculum} from "./acceptanceRules";
 import {calculateProratedPayroll,canAdvanceAdmission,canMoveStudent,canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,canPublishAssignment,canStartLabSession,validateFeePayment,validateStockMovement,canSendCommunication,canTransitionNotification,canIssueCertificate,canSignDocument,canDecideApproval,findTimetableConflicts,validateDateRange,validateEmployeeOnboarding,validateMark,validateRefund,canPublishCalendarEvent,canApproveTransfer,canRecordAlumniContact,canResolveGrievance,canIssueLibraryBook,canDispatchTransport,canAssignAsset,canPublishPlacement,canValidateBackup,canPrepareReport,canCloseAuditFinding,canPrepareEducationAnalytics,canUpdateStudentDevelopment,canSubmitTeacherEvaluation,canStartPhysicalEducationSession,canApproveEducationalVisit,canConfirmIndustryVisit,canPublishCompetition,canActivateStudentSupport} from "./acceptanceRules";
 describe("Education ERP acceptance rules",()=>{
  it("detects overlapping teacher and room assignments but ignores adjacent slots",()=>{
@@ -229,3 +230,37 @@ describe("Education ERP acceptance rules",()=>{
   expect(canActivateStudentSupport("STU-1","Attendance concern","Counsellor-1","Weekly mentoring","2027-01-15","2026-12-22",false)).toBe(false);
   expect(canActivateStudentSupport("STU-1","Attendance concern","","Weekly mentoring","2027-01-15","2026-12-22",true)).toBe(false);
  });
+
+describe("Institution, CMS, identity, access and academic setup acceptance rules",()=>{
+ it("validates institution identity and a real ordered academic-year range",()=>{
+  expect(validateInstitutionSetup("Northstar Academy","NSA-001","North Campus","2026-27","2026-06-01","2027-03-31")).toBe(true);
+  expect(validateInstitutionSetup("","NSA-001","North Campus","2026-27","2026-06-01","2027-03-31")).toBe(false);
+  expect(validateInstitutionSetup("Northstar","bad code","North Campus","2026-27","2026-06-01","2027-03-31")).toBe(false);
+  expect(validateInstitutionSetup("Northstar","NSA-001","North Campus","2026-27","2027-03-31","2026-06-01")).toBe(false);
+  expect(validateInstitutionSetup("Northstar","NSA-001","North Campus","2026-27","2026-02-30","2026-03-01")).toBe(false);
+ });
+ it("validates CMS slugs and prevents past or malformed publication dates",()=>{
+  expect(validateCmsDraft("Admissions","admissions-2027","2027-01-05","2026-12-22")).toBe(true);
+  expect(validateCmsDraft("Admissions","/admissions","2027-01-05","2026-12-22")).toBe(false);
+  expect(validateCmsDraft("Admissions","admissions","2026-12-21","2026-12-22")).toBe(false);
+ });
+ it("validates invitation identity and gates activation on MFA",()=>{
+  expect(validateIdentityInvitation("Asha Nair","asha@example.edu")).toBe(true);
+  expect(validateIdentityInvitation("Asha","bad-email")).toBe(false);
+  expect(canActivateIdentity("Verified","Enabled")).toBe(true);
+  expect(canActivateIdentity("Verified","Pending")).toBe(false);
+  expect(canActivateIdentity("Invited","Enabled")).toBe(false);
+  expect(canActivateIdentity("Revoked","Enabled")).toBe(false);
+ });
+ it("requires valid scoped access policy and independent approver",()=>{
+  expect(validateAccessPolicy("Student read","student.profile.read","Class","teacher","admin")).toBe(true);
+  expect(validateAccessPolicy("Student read","student profile","Class","teacher","admin")).toBe(false);
+  expect(validateAccessPolicy("Student read","student.profile.read","Class","teacher","teacher")).toBe(false);
+ });
+ it("validates curriculum code and positive integer capacity",()=>{
+  expect(validateCurriculum("BSc","BIO-101","Biology","Semester 1",60)).toBe(true);
+  expect(validateCurriculum("BSc","bad code","Biology","Semester 1",60)).toBe(false);
+  expect(validateCurriculum("BSc","BIO-101","Biology","Semester 1",0)).toBe(false);
+  expect(validateCurriculum("BSc","BIO-101","Biology","Semester 1",1.5)).toBe(false);
+ });
+});
