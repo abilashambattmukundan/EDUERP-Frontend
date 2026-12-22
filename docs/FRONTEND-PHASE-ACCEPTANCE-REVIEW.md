@@ -53,3 +53,33 @@ The new tests assert that the relevant module-specific interfaces render and exp
 ## Latest validation status
 
 The browser suite and CI wiring have been committed, but the latest workflow has not yet completed. Do not treat browser acceptance, responsive validation or the ten-phase review as passed until the latest CI run is green and any failed browser cases are fixed. Manual keyboard/screen-reader review remains outstanding.
+
+## Acceptance gate expansion — 2026-12-22
+
+### Added automated browser coverage
+
+- 44 module-specific workspace smoke tests.
+- A create-record journey for all 44 module schemas, including required fields and control types.
+- Role-switcher access and denial test using the demo portal selector.
+- Record lifecycle test covering create, detail view, edit, search filtering and delete confirmation.
+- Record-dialog keyboard focus and Escape handling test.
+- Responsive overflow checks for all 44 module routes at 390px, 820px and 1440px viewports.
+- axe-core WCAG 2.1 A/AA automated checks for the standalone authentication page and a representative module route.
+
+### CI failure diagnosed and corrected
+
+The previous CI run passed all 66 unit tests but failed TypeScript type checking because two unused Lucide icons were imported in `OperationsControlWorkbench.tsx`. Removed those unused imports. A fresh workflow is required to confirm the correction and run the expanded Playwright suite.
+
+### Acceptance evidence status
+
+| Gate | Evidence now present | Acceptance status |
+|---|---|---|
+| 44-module creation | Playwright create journey iterates all 44 module definitions | Pending CI execution |
+| Role access | Demo role-switcher allow/deny browser test | Pending CI execution; UI-only authorization |
+| Record lifecycle | Create, view, edit, filter and delete browser test | Pending CI execution |
+| Responsive | All 44 routes × 3 viewport sizes overflow checks | Pending CI execution |
+| Keyboard | Record dialog focus/escape and skip-link tests | Pending CI execution |
+| Screen-reader support | axe-core WCAG 2.1 A/AA automated checks on auth and representative module | Pending CI execution and manual assistive-technology review |
+| Ten phases | This document records evidence and gaps | Not fully accepted |
+
+**No phase is promoted to accepted solely because tests were authored.** CI execution, remediation of failures, manual keyboard/screen-reader review and release-owner sign-off remain required. The role switcher is a demo UI and does not establish server-side authorization.
