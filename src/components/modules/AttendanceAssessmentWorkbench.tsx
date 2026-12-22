@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {CheckCircle2,ClipboardCheck,LockKeyhole,QrCode,ShieldCheck,UserRoundCheck} from "lucide-react";
+import {ClipboardCheck,LockKeyhole,QrCode,ShieldCheck} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
 import {canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,validateDateRange} from "../../domain/acceptanceRules";
 
