@@ -320,3 +320,59 @@ Runs #569/#570 and #573–#575 were against earlier commits and retain pre-remed
 ### Manual review status
 
 The human review record is `docs/MANUAL-ACCESSIBILITY-AND-VISUAL-REVIEW.md`. It deliberately remains **Not run** until a human tester uses the running app with keyboard-only input and a screen reader and reviews actual rendered screenshots. The current environment cannot truthfully claim a manual NVDA/VoiceOver session or human visual sign-off.
+
+## Verified expanded frontend CI baseline — 2026-12-22
+
+Runs #593 and #594 completed successfully on commit `0d465191d3508f9c6d128ab84efbf3bed3465cfc`:
+- Unit tests: passed.
+- TypeScript type check: passed.
+- Playwright Chromium browser suite: **67 passed, 0 failed**.
+- Production build: passed.
+
+The successful browser suite included:
+- 44 module workspace smoke journeys.
+- 44 module create-record journeys.
+- Record create/detail/edit/search/filter/delete journey.
+- Demo-role allow/deny presentation check.
+- Responsive width checks across 44 routes at 390px, 820px and 1440px.
+- axe WCAG 2.1 A/AA scans across all 44 module workspaces.
+- axe scans across all 44 record-entry dialogs.
+- Label and Escape-dismissal checks across all 44 record forms.
+- Authentication, identity, investigation, approval and reporting interactions.
+- Keyboard skip-link and record-dialog focus handling.
+- Visual review screenshot-capture journey ran as part of the suite.
+
+### Remediations that produced the green baseline
+
+- EDU-002 table filter contrast.
+- EDU-003 MFA/session status contrast.
+- EDU-006 and EDU-029 domain table header/action contrast.
+- EDU-029 investigation case status selector accessible names.
+- EDU-012 attendance row selector accessible names.
+- EDU-024 document signature selector accessible name (uses the correct `DocumentRow.name` field).
+- EDU-020 payroll summary and shared helper/risk-note contrast.
+- Approval test locators scoped to the correct operations console.
+- Approval rejection reason-required journey added.
+
+### Additional work after the green baseline
+
+The next commits add:
+- `87080d56` — broaden role allow/deny browser coverage across supported module permission scopes.
+- `8970af97` — explicitly persist visual review screenshots to Playwright output.
+- `500686cc` — set the Playwright output directory explicitly to `test-results`.
+
+Runs #595/#596 validate the expanded role-matrix test. Runs #597–#599 validate the screenshot persistence and artifact path changes. These runs were queued/in progress at the time of this documentation update. Do not count the additional changes as passed until their own CI completes successfully.
+
+### Evidence artifact
+
+Successful runs #593/#594 had no files under the artifact upload path despite the visual-review test passing. The screenshot test and Playwright output directory were therefore adjusted to write each image explicitly into `test-results`; the next runs must confirm that the artifact contains the screenshot files, not merely that the upload step is green.
+
+### Acceptance decision
+
+**Automated frontend gate: passed on commit `0d465191` (runs #593 and #594).**
+
+**Expanded role-matrix and durable screenshot evidence changes: awaiting their own CI.**
+
+**Manual screen-reader, keyboard-only and subjective visual sign-off: not performed.** Use `docs/MANUAL-ACCESSIBILITY-AND-VISUAL-REVIEW.md` to record a human review session. It must remain Not run until the tester records actual OS/browser/assistive-technology results and screenshot findings.
+
+Backend persistence, real server-side authorization, real authentication/session revocation, durable approval/investigation audit, report scheduling, backup/restore execution and provider delivery remain deferred.
