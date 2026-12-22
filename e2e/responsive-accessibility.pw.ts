@@ -93,11 +93,11 @@ test("application shell renders styled desktop navigation and functional mobile 
  await page.goto("/edu-001");
  await expect(page.locator(".app-shell")).toHaveCSS("display","block");
  const sidebar=page.locator("aside.sidebar");
- await expect(sidebar).toBeHidden();
+ await expect(sidebar).not.toHaveCSS("transform","none");
  await page.getByRole("button",{name:"Open navigation"}).click();
  await expect(sidebar).toHaveClass(/sidebar-mobile-open/);
- await expect(sidebar).toBeVisible();
+ await expect(sidebar).toHaveCSS("transform","none");
  await expect(page.locator(".sidebar-backdrop")).toHaveClass(/visible/);
  await page.getByRole("button",{name:"Close navigation"}).click();
- await expect(sidebar).toBeHidden();
+ await expect(sidebar).not.toHaveCSS("transform","none");
 });
