@@ -741,3 +741,7 @@ body{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Seg
  .page-content{padding:15px 12px 28px}
 }
 @media(prefers-reduced-motion:reduce){.sidebar,.nav-link,.collapse-button{transition:none!important}}
+
+/* WCAG AA contrast for application-shell navigation metadata */
+.brand-copy small,.workspace-text small,.nav-label,.profile-copy small,.sidebar-shortcut,.breadcrumb>span,.search-trigger>span,.upgrade-card p{color:#536078!important}
+.collapse-button,.workspace-switcher>svg,.topbar-branch,.topbar-user{color:#536078}
