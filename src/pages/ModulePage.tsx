@@ -15,6 +15,7 @@ import {GovernanceReportingWorkbench} from "../components/modules/GovernanceRepo
 import {AdmissionsLifecycleWorkbench} from "../components/modules/AdmissionsLifecycleWorkbench";
 import {AttendanceAssessmentWorkbench} from "../components/modules/AttendanceAssessmentWorkbench";
 import {LearningOperationsWorkbench} from "../components/modules/LearningOperationsWorkbench";
+import {EngagementGovernanceWorkbench} from "../components/modules/EngagementGovernanceWorkbench";
 import {SectionHeading} from "../components/ui/SectionHeading";
 import {Button} from "../components/ui/Button";
 import {StatusBadge} from "../components/ui/StatusBadge";
@@ -86,6 +87,7 @@ export default function ModulePage(){
   <AdmissionsLifecycleWorkbench module={module}/>
   <AttendanceAssessmentWorkbench module={module}/>
   <LearningOperationsWorkbench module={module}/>
+  <EngagementGovernanceWorkbench module={module}/>
   <ModuleRequirementAuditPanel module={module}/>
   {settingsOpen&&<section className="panel table-settings"><div><div><span className="eyebrow">TABLE PREFERENCES</span><h3>Visible columns</h3><p>Choose which fields appear in this table. Export includes all fields.</p></div><button className="icon-button" onClick={()=>setSettingsOpen(false)} aria-label="Close table settings"><X size={17}/></button></div><div className="column-options">{module.fields.map(field=><label key={field.name}><input type="checkbox" checked={!hiddenFields.includes(field.name)} onChange={event=>setHiddenFields(current=>event.target.checked?current.filter(name=>name!==field.name):[...current,field.name])}/>{field.label}</label>)}</div><button className="text-link" onClick={()=>setHiddenFields([])}>Restore all columns</button></section>}
   <div className="panel data-panel">
