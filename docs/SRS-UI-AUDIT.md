@@ -100,3 +100,64 @@ The SRS module catalogue provides high-level scope, not complete field-level acc
 ## Acceptance boundary
 
 A module is not marked **UI complete** merely because it has a route or an audit inventory. It should only be marked complete after its required screens, actions, form validation, workflow transitions, reports, empty/error/loading/denied states and automated acceptance tests are present. Backend-dependent behaviour must be separately marked as integrated and verified.
+
+## Re-audit update — 2026-12-22
+
+This update supersedes the earlier module-specific UI snapshot above where the two conflict. It reflects the feature branch after the EDU-031–044 specialist workspaces were added and CI run #335 completed.
+
+### Verified frontend foundation
+
+- The repository contains the 44 ordered module catalogue entries and tests assert stable IDs, unique routes, role assignments, API resource-family mappings, requirement coverage, domain-workflow definitions and shared workspace configuration.
+- The SRS decomposition in `src/data/requirementCoverage.ts` maps each module to screen areas, actions, validations, workflow stages and reports. This is traceability/design inventory, not proof those functions execute.
+- Generic module CRUD, filtering, sorting, pagination and CSV export remain local browser-session demonstrations.
+- Dedicated domain-specific workbench components are mounted for these areas:
+  - EDU-005–009 admissions and lifecycle
+  - EDU-011, EDU-012, EDU-014, EDU-015, EDU-019 and EDU-020 academic/finance
+  - EDU-016–019 learning operations
+  - EDU-021–025 engagement and governance
+  - EDU-026–030 academic community
+  - EDU-031–035 transport, assets, placement, backup and reports
+  - EDU-036–040 audit, analytics, student/teacher development and physical education
+  - EDU-041–044 sports, visits, industry engagement and student support
+- Workbenches are selective and overlapping; the list does not imply that every SRS action within those modules is implemented.
+
+### Remaining functional gaps by module
+
+| Module IDs | Material gaps still visible against the SRS baseline |
+|---|---|
+| EDU-001–004 | Institution/branch configuration, public CMS publishing, real identity/MFA/session lifecycle, and server-enforced RBAC/ABAC and entitlement policy |
+| EDU-005–010 | Complete admission document handling and eligibility, student/guardian lifecycle and consent, employee qualifications/recruitment, HRMS leave/shift/exit, and academic curriculum/teaching assignment workflows |
+| EDU-011–016 | Full timetable versions/approvals/publication; attendance late/absence and correction approval; QR one-time/device-bound verification; online/offline exams and invigilation; revaluation/transcripts; submissions, rubric grading and feedback |
+| EDU-017–020 | Equipment circulation and safety incidents; supplier/requisition/receipt/transfer/stock audit; concession/invoice/allocation/receipt/reconciliation; payroll approval, payslips and disbursement export |
+| EDU-021–025 | Actual message groups/meetings/read receipts/moderation; notification preferences and delivery logs; certificate generation/signatures/verification/correction; secure document upload, legal hold and disposal; configurable parallel/conditional workflow, delegation, SLA and escalation |
+| EDU-026–030 | Calendar recurrence/subscription; transfer clearance/readmission; alumni mentoring/events/statistics; confidential investigation/evidence/appeal; library reservations, renewals, fines and acquisition |
+| EDU-031–035 | Driver/vehicle documents and student allocations; asset barcode/transfer/disposal; placement eligibility/applications/interviews/offers; real backup, integrity and isolated restore; live report queries, XLSX/PDF, scheduling and authorized sharing |
+| EDU-036–040 | Durable append-only audit/security event ingestion and investigations; validated metric definitions, privacy thresholds and cohort drill-down; student engagement evidence/intervention links; teacher workload, feedback and appeals; age-appropriate assessments, accommodations and restricted data access |
+| EDU-041–044 | Team rosters, fixtures, results, awards and equipment; visit risk assessments, travel, per-student consent, attendance and closure; partner validation, visit reports, feedback and certificates; early-alert detection, referral assessment, follow-up, escalation and outcome tracking |
+
+### Cross-cutting implementation gate
+
+All ten SRS cross-cutting requirements remain backend-dependent or only partially represented in the frontend. The current UI cannot establish production compliance for:
+
+- FR-COM-001: server-side identity, authorization, tenant, branch and record scope
+- FR-COM-002: durable correlated audit events with actor, action, resource, outcome, reason and UTC time
+- FR-COM-003: command-level idempotency and duplicate-safe retries
+- FR-COM-004: optimistic concurrency/locking and conflict resolution
+- FR-COM-005: central approval policy enforced before protected actions
+- FR-COM-006: reliable versioned events and outbox/inbox processing
+- FR-COM-007: purpose/scope/approval/audit controls for sensitive exports
+- FR-COM-008: retention, archival, legal hold and deletion enforcement
+- FR-COM-009: operational health/error visibility backed by real services
+- FR-COM-010: server-side module entitlement enforcement
+
+### Next implementation order
+
+1. Complete the highest-risk shared foundation: real authentication/authorization and tenant/branch scope, durable audit, central approval enforcement, idempotency and concurrency.
+2. Replace local workbench state with verified API contracts and persistent domain commands/queries.
+3. Close the highest-risk workflows: admissions/guardian consent, attendance/QR, examination/results, fees/payroll, confidential grievance/support, backup/recovery and sensitive exports.
+4. Complete remaining module-specific workflows and reports, including the gaps in EDU-041–044 above.
+5. Add component/integration/E2E tests, accessibility and viewport evidence, backend contract tests, security/privacy review and operational recovery evidence.
+
+### Status rule
+
+A module may be called **catalogued** when it has a route and metadata; **UI previewed** when a local workflow is present; **integrated** only when its verified backend contract is connected; **tested** only with evidence for the relevant release candidate; and **accepted** only after business-owner acceptance. No module is certified production-ready by this frontend audit.
