@@ -96,7 +96,7 @@ test("application shell renders styled desktop navigation and functional mobile 
  await expect(sidebar).not.toHaveCSS("transform","none");
  await page.getByRole("button",{name:"Open navigation"}).click();
  await expect(sidebar).toHaveClass(/sidebar-mobile-open/);
- await expect(sidebar).toHaveCSS("transform","none");
+ await expect(sidebar).toHaveCSS("transform","matrix(1, 0, 0, 1, 0, 0)");
  await expect(page.locator(".sidebar-backdrop")).toHaveClass(/visible/);
  await page.getByRole("button",{name:"Close navigation"}).click();
  await expect(sidebar).not.toHaveCSS("transform","none");
