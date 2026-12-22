@@ -103,7 +103,8 @@ export function canSignDocument(classification:"Public"|"Internal"|"Confidential
  return !!version.trim()&&!!signer.trim()&&signatureRequested&&classification!=="Public";
 }
 export function canDecideApproval(current:"Pending"|"Approved"|"Rejected",decision:"Approved"|"Rejected",reason:string,approverRole:string,requesterRole:string){
- return current==="Pending"&&(decision==="Approved"||decision==="Rejected")&&!!reason.trim()&&!!approverRole.trim()&&approverRole.trim().toLowerCase()!==requesterRole.trim().toLowerCase();
+ const approver=approverRole.trim().toLowerCase(),requester=requesterRole.trim().toLowerCase();
+ return current==="Pending"&&(decision==="Approved"||decision==="Rejected")&&!!reason.trim()&&!!approver&&!!requester&&approver!==requester;
 }
 
 export function canPublishCalendarEvent(title:string,audience:string,start:string,end:string,now:string){
@@ -168,7 +169,8 @@ export function canActivateStudentSupport(studentId:string,concern:string,owner:
 }
 
 export function validateInstitutionSetup(name:string,code:string,branch:string,academicYear:string,start:string,end:string){
- return !!name.trim()&&/^[A-Z0-9-]{3,20}$/.test(code)&&!!branch.trim()&&!!academicYear.trim()&&validateDateRange(start,end);
+ const normalizedCode=code.trim().toUpperCase();
+ return !!name.trim()&&/^[A-Z0-9-]{3,20}$/.test(normalizedCode)&&!!branch.trim()&&!!academicYear.trim()&&validateDateRange(start,end);
 }
 export function validateCmsDraft(title:string,slug:string,publishDate:string,now:string){
  return !!title.trim()&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)&&validateDateRange(now,publishDate)&&publishDate>=now;
@@ -180,8 +182,11 @@ export function canActivateIdentity(current:"Invited"|"Verified"|"Active"|"Suspe
  return current==="Verified"&&mfa==="Enabled";
 }
 export function validateAccessPolicy(name:string,permission:string,scope:string,requester:string,approver:string){
- return !!name.trim()&&/^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/.test(permission)&&!!scope.trim()&&!!requester.trim()&&!!approver.trim()&&requester.trim().toLowerCase()!==approver.trim().toLowerCase();
+ const normalizedPermission=permission.trim();
+ const normalizedRequester=requester.trim().toLowerCase(),normalizedApprover=approver.trim().toLowerCase();
+ return !!name.trim()&&/^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/.test(normalizedPermission)&&!!scope.trim()&&!!normalizedRequester&&!!normalizedApprover&&normalizedRequester!==normalizedApprover;
 }
 export function validateCurriculum(programme:string,course:string,subject:string,term:string,capacity:number){
- return !!programme.trim()&&/^[A-Z0-9-]{2,20}$/.test(course)&&!!subject.trim()&&!!term.trim()&&Number.isInteger(capacity)&&capacity>0;
+ const normalizedCourse=course.trim().toUpperCase();
+ return !!programme.trim()&&/^[A-Z0-9-]{2,20}$/.test(normalizedCourse)&&!!subject.trim()&&!!term.trim()&&Number.isInteger(capacity)&&capacity>0;
 }
