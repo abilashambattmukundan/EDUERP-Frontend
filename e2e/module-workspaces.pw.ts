@@ -28,9 +28,9 @@ test("all 44 modules support a complete local create-record journey",async({page
   await page.getByRole("button",{name:/Create record/i}).first().click();
   const dialog=page.getByRole("dialog");
   await expect(dialog).toBeVisible();
-  for(const field of module.fields.filter(item=>item.required)){
+  for(const field of module.fields){
    const control=dialog.getByLabel(field.label,{exact:false});
-   if(field.type==="select")await control.selectOption({index:1});
+   if(field.type==="select"&&field.options?.length)await control.selectOption({index:1});
    else if(field.type==="email")await control.fill("demo@institution.edu");
    else if(field.type==="date")await control.fill("2026-12-22");
    else if(field.type==="number")await control.fill("10");
