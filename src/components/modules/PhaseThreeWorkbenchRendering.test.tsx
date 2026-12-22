@@ -13,7 +13,6 @@ import {AttendanceAssessmentWorkbench} from "./AttendanceAssessmentWorkbench";
 import {EngagementGovernanceWorkbench} from "./EngagementGovernanceWorkbench";
 import {DomainWorkflowWorkbench,domainWorkflowSpecs} from "./DomainWorkflowWorkbench";
 import {GovernanceReportingWorkbench} from "./GovernanceReportingWorkbench";
-import {InstitutionIdentityWorkbench} from "./InstitutionIdentityWorkbench";
 import {LearningOperationsWorkbench} from "./LearningOperationsWorkbench";
 import {ModuleOperationsConsole} from "./ModuleOperationsConsole";
 import {ModuleRequirementAuditPanel} from "./ModuleRequirementAuditPanel";
