@@ -126,10 +126,10 @@ export default function ModulePage(){
   <nav className="module-section-tabs" role="tablist" aria-label={module.name+" sections"} onKeyDown={handleSectionKeyDown}>
    {moduleSections.map(item=><button key={item.id} id={"module-section-tab-"+item.id} type="button" role="tab" aria-selected={activeSection===item.id} aria-controls={"module-section-panel-"+item.id} tabIndex={activeSection===item.id?0:-1} className={activeSection===item.id?"active":""} onClick={()=>setActiveSection(item.id)}>{item.label}</button>)}
   </nav>
-  {activeSection==="overview"&&<section id="module-section-panel-overview" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-overview" tabIndex={0}>
+  <section hidden={activeSection!=="overview"} id="module-section-panel-overview" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-overview" tabIndex={0}>
    <ModuleWorkspacePanel module={module} onCreate={()=>setCreating(true)}/>
   </section>}
-  {activeSection==="workflows"&&<section id="module-section-panel-workflows" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-workflows" tabIndex={0}>
+  <section hidden={activeSection!=="workflows"} id="module-section-panel-workflows" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-workflows" tabIndex={0}>
   <DomainWorkflowWorkbench module={module} onCreate={()=>setCreating(true)}/>
   <AcademicFinanceWorkbench module={module}/>
   <GovernanceReportingWorkbench module={module}/>
@@ -146,10 +146,10 @@ export default function ModulePage(){
   {module.code==="EDU-025"&&<ApprovalQueueDemo onDecision={(request,decision,reason)=>recordAudit({actor:roleLabels[role],action:decision+" demo approval: "+reason,module:"Approval & Workflow Engine",reference:request.id})}/>}
   {module.code==="EDU-036"&&<AuditTimeline events={auditEvents}/>}
   </section>}
-  {activeSection==="actions"&&<section id="module-section-panel-actions" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-actions" tabIndex={0}>
+  <section hidden={activeSection!=="actions"} id="module-section-panel-actions" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-actions" tabIndex={0}>
   <ModuleOperationsConsole module={module} recordCount={records.length} records={visible.map(record=>record.values)} onCreate={()=>setCreating(true)}/>
   </section>}
-  {activeSection==="records"&&<section id="module-section-panel-records" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-records" tabIndex={0}>
+  <section hidden={activeSection!=="records"} id="module-section-panel-records" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-records" tabIndex={0}>
    <div className="module-records-heading"><div><span className="eyebrow">RECORD REGISTER · {module.code}</span><h3>{module.name} records</h3><p>Search, filter, sort, review and maintain local demo records for this module.</p></div><span className="module-record-count">{visible.length} visible</span></div>
   {settingsOpen&&<section className="panel table-settings"><div><div><span className="eyebrow">TABLE PREFERENCES</span><h3>Visible columns</h3><p>Choose which fields appear in this table. Export includes all fields.</p></div><button className="icon-button" onClick={()=>setSettingsOpen(false)} aria-label="Close table settings"><X size={17}/></button></div><div className="column-options">{module.fields.map(field=><label key={field.name}><input type="checkbox" checked={!hiddenFields.includes(field.name)} onChange={event=>setHiddenFields(current=>event.target.checked?current.filter(name=>name!==field.name):[...current,field.name])}/>{field.label}</label>)}</div><button className="text-link" onClick={()=>setHiddenFields([])}>Restore all columns</button></section>}
   <div className="panel data-panel">
@@ -159,9 +159,9 @@ export default function ModulePage(){
   </div>
   <div className="module-guidance panel"><span className="eyebrow">IMPLEMENTATION CONTRACT</span><p>Records, edits, deletes and exports on this screen are browser-session demonstrations. Production acceptance requires the verified domain API, server-side authorization, tenant and branch scoping, concurrency handling, audit evidence, and integration and accessibility tests.</p></div>
   </section>}
-  {activeSection==="requirements"&&<section id="module-section-panel-requirements" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-requirements" tabIndex={0}>
+  <section hidden={activeSection!=="requirements"} id="module-section-panel-requirements" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-requirements" tabIndex={0}>
    <ModuleRequirementAuditPanel module={module}/>
-  </section>}
+  </section>
   {viewing&&<RecordDetailPanel module={module} record={viewing} onClose={()=>setViewing(null)} onEdit={()=>{setEditing(viewing);setViewing(null)}}/>}
   {(creating||editing)&&<RecordCreateForm module={module} initialValues={editing?.values} mode={editing?"edit":"create"} onClose={()=>{setCreating(false);setEditing(null)}} onCreate={saveRecord}/>}
  </div>;
