@@ -616,3 +616,7 @@ button[role="tab"],.module-operations-tabs>button,.module-screen-list>button,.wo
 .table-filter{color:#43516e!important}
 .table-filter option{color:#263249;background:#fff}
 .table-filter:focus-visible{outline:3px solid #7668d8!important;outline-offset:2px!important;border-color:#51439a}
+
+/* Identity status metadata contrast */
+.identity-security-actions>span,.identity-session-list article>span{color:#43516e!important}
+.identity-session-list article small{color:#536078!important}
