@@ -83,3 +83,25 @@ The previous CI run passed all 66 unit tests but failed TypeScript type checking
 | Ten phases | This document records evidence and gaps | Not fully accepted |
 
 **No phase is promoted to accepted solely because tests were authored.** CI execution, remediation of failures, manual keyboard/screen-reader review and release-owner sign-off remain required. The role switcher is a demo UI and does not establish server-side authorization.
+
+## Final acceptance remediation pass — 2026-12-22
+
+### Corrections from the latest completed browser run
+
+- The 44-module create journey now targets the explicit local success panel and its completion action rather than a generic status role.
+- The record lifecycle test uses the same success-panel selector for create and edit completion.
+- The role-switcher test asserts the exact active Student portal control, avoiding ambiguous matches with student module tiles.
+- Global document box sizing and zero body margin address the measured 8px horizontal overflow across authentication and module routes.
+- Authentication grid tracks and child containers now use shrink-safe sizing at mobile and tablet widths.
+- Module workspace muted text, labels, helper text and field descriptions now use a darker accessible foreground.
+- The portal-switcher button accessible name now contains its visible DEMO PORTAL and active role text.
+
+### CI evidence
+
+Run #501 (commit `018a4cd5`) completed with unit tests and type checking passing; its browser suite reported 50 passed and 8 failed. The failures identified the exact selectors, default body margin overflow, role-switcher ambiguity, and axe contrast/name issues addressed above.
+
+Runs #508 and #509 were started against the subsequent CSS/accessibility remediation commit `f2a1305f`. Their browser and production-build results must be checked before declaring acceptance.
+
+### Phase sign-off
+
+The phase matrix above remains evidence-based. Browser tests being added or queued do not constitute a pass. Manual screen-reader review, full module-family interaction checks and release-owner sign-off remain open until evidenced.
