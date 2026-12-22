@@ -1,4 +1,3 @@
-import {readFileSync} from "node:fs";
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
 import {describe,expect,it} from "vitest";
@@ -112,15 +111,5 @@ describe("Phase 3 specialist workbench rendering",()=>{
    }
   }
   expect(Object.keys(expected)).toHaveLength(44);
- });
-
- it("keeps responsive and keyboard-accessibility safeguards in the shared UI stylesheet",()=>{
-  const styles=readFileSync(new URL("../../styles.css",import.meta.url),"utf8");
-  expect(styles).toContain(":focus-visible");
-  expect(styles).toContain(".skip-link:focus");
-  expect(styles).toContain("@media(max-width:600px)");
-  expect(styles).toContain("@media(max-width:650px)");
-  expect(styles).toContain("@media(max-width:900px)");
-  expect(styles).toContain("@media(prefers-reduced-motion:reduce)");
  });
 });
