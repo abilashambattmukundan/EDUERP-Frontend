@@ -22,24 +22,26 @@ export function Sidebar({collapsed,onToggle,mobileOpen,onNavigate,role}:Props){
  const containMobileTabFocus=(event:ReactKeyboardEvent<HTMLElement>)=>{
   if(!mobileOpen||event.key!=="Tab")return;
   const dialog=dialogRef.current;
-  if(!dialog)return;
-  const focusable=Array.from(dialog.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(element=>
+  const first=closeNavigationRef.current;
+  if(!dialog||!first)return;
+  const candidates=Array.from(dialog.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(element=>
+   element!==first&&
    element.getClientRects().length>0&&
    getComputedStyle(element).visibility!=="hidden"&&
    element.getAttribute("aria-hidden")!=="true"&&
    !element.closest('[aria-hidden="true"]')
   );
-  const first=focusable[0];
-  const last=focusable[focusable.length-1];
-  if(!first||!last)return;
+  const last=candidates[candidates.length-1];
   const active=document.activeElement;
-  if(event.shiftKey&&(active===first||!dialog.contains(active))){
+  if(event.shiftKey&&active===first&&last){
    event.preventDefault();
    event.stopPropagation();
+   event.nativeEvent.stopImmediatePropagation();
    last.focus({preventScroll:true});
-  }else if(!event.shiftKey&&(active===last||!dialog.contains(active))){
+  }else if(!event.shiftKey&&last&&active===last){
    event.preventDefault();
    event.stopPropagation();
+   event.nativeEvent.stopImmediatePropagation();
    first.focus({preventScroll:true});
   }
  };
