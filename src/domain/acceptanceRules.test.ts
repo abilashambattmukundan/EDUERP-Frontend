@@ -115,7 +115,7 @@ describe("Education ERP acceptance rules",()=>{
  });
  it("requires approved eligibility and valid reference before certificate issuance",()=>{
   expect(canIssueCertificate("STU-1","Bonafide",true,"EDU-26-001A")).toBe(true);
-  expect(canIssueCertificate(" STU-1 "," Bonafide ","EDU-26-001A ")).toBe(true);
+  expect(canIssueCertificate(" STU-1 "," Bonafide ",true," EDU-26-001A ")).toBe(true);
   expect(canIssueCertificate("STU-1","Bonafide",false,"EDU-26-001A")).toBe(false);
   expect(canIssueCertificate("","Bonafide",true,"EDU-26-001A")).toBe(false);
   expect(canIssueCertificate("STU-1","Bonafide",true,"bad")).toBe(false);
