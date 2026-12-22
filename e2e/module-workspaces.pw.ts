@@ -37,6 +37,7 @@ test("all 44 modules support a complete local create-record journey",async({page
    else await control.fill("Demo "+field.label);
   }
   await dialog.getByRole("button",{name:"Create record",exact:true}).click();
+  if(!(await dialog.locator(".form-success").count())){const errors=await dialog.locator(".field-error").allTextContents();throw new Error(module.code+" create validation failed: "+errors.join(" | "));}
   await expect(dialog.locator(".form-success")).toContainText("Added in this demo session");
   await dialog.locator(".form-success").getByRole("button",{name:"Done"}).click();
   await expect(page.getByText("1 local records")).toBeVisible();
