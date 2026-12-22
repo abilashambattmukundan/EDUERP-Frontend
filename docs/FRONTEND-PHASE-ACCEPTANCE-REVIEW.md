@@ -136,3 +136,47 @@ The latest CI now establishes a green automated frontend pipeline for the tested
 - Phase 4 integration and backend-dependent portions of Phases 5–8 remain explicitly deferred by project scope.
 
 Do not merge this branch or mark backend-dependent production readiness based on this frontend CI result.
+
+## New repository handover and extended accessibility sweep — 2026-12-22
+
+This work continues in `abilashkannan155/EDUERP-Frontend`, branch `feat/glassmorphism-education-erp-ui`. The connected GitHub identity has Admin/Maintain/Push access. The feature branch is 368 commits ahead of `main` and 0 behind at the time of repository handover. No changes have been made to `main`.
+
+### Verified inherited green baseline
+
+Runs #545 and #546 on commit `4e5029c11429369f414a58fdc98134f8c84539d4` completed successfully. Each run confirms:
+- Unit tests pass.
+- TypeScript typecheck passes.
+- Playwright browser acceptance passes (58 tests).
+- Production Vite build passes.
+
+The inherited browser suite covers all 44 module route smoke checks, an all-44 create journey, a representative record lifecycle, demo role allow/deny presentation, viewport overflow across 44 routes at mobile/tablet/desktop, and axe WCAG 2.1 A/AA on authentication and one representative module.
+
+### Extended tests now added
+
+- Expanded axe-core WCAG 2.1 A/AA scans from authentication + one representative module to authentication + all 44 module workspace routes.
+- Added axe-core scans of the record-entry dialog on all 44 module routes.
+- Added all-module checks that every record form field has its configured label, exposes an explicit validity state and supports Escape dismissal.
+- These journeys initialise the Institution Admin demo role before visiting restricted modules.
+
+Latest test commits:
+- `b712f77b` — Expand accessibility scans across all module workspaces.
+- `8406f639` — Add all-module record-dialog accessibility checks.
+- `0d998e0c` — Run module accessibility journeys under Institution Admin demo context.
+
+### CI status for extended suite
+
+- Run #547 / #548: earlier all-module workspace scan changes, running at last check.
+- Run #549 / #550: record-dialog accessibility additions, running at last check.
+- Run #551: admin-context adjustment, queued at last check.
+
+The previous green baseline is valid for its tested commit. The new expanded scans are not yet accepted until their own CI runs complete successfully and any reported issues are fixed.
+
+### Updated frontend acceptance boundary
+
+- All 44 workspace pages have browser smoke and responsive overflow coverage.
+- All 44 create forms have a browser create journey on the inherited green baseline.
+- All 44 workspace and record dialog accessibility scans are now authored but pending CI.
+- Axe scans are automated checks, not manual screen-reader certification.
+- Human review of visual density, narrow-screen usability, keyboard focus order in complex workbenches and real assistive-technology reading order remains necessary.
+- Demo role access and browser-local CRUD are presentation prototypes. Backend authorization and persistence remain deferred.
+- Phase 4 and backend-dependent portions of Phases 5–8 remain deferred. The ten-phase frontend review is not a production release sign-off.
