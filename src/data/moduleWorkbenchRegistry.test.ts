@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { modules } from "./modules";
-import { moduleHasWorkbench, moduleWorkbenchRegistry } from "./moduleWorkbenchRegistry";
+import { moduleHasWorkbench, moduleWorkbenchRegistry, type SpecialistWorkbenchKey } from "./moduleWorkbenchRegistry";
 
 describe("module specialist workbench registry", () => {
   it("contains only known module codes", () => {
@@ -9,7 +9,7 @@ describe("module specialist workbench registry", () => {
   });
 
   it("keeps the specialist component ownership aligned with module routes", () => {
-    const expected: Record<string, string[]> = {
+    const expected: Record<string, SpecialistWorkbenchKey[]> = {
       "EDU-001": ["institution-identity"],
       "EDU-005": ["admissions"],
       "EDU-007": ["attendance-assessment"],
@@ -26,13 +26,13 @@ describe("module specialist workbench registry", () => {
 
     for (const [moduleCode, workbenches] of Object.entries(expected)) {
       for (const workbench of workbenches) {
-        expect(moduleHasWorkbench(moduleCode, workbench as Parameters<typeof moduleHasWorkbench>[1]), moduleCode + " " + workbench).toBe(true);
+        expect(moduleHasWorkbench(moduleCode, workbench), moduleCode + " " + workbench).toBe(true);
       }
     }
   });
 
   it("returns no specialist workbench for module codes without specialist controls", () => {
-    for (const workbench of [
+    const workbenches: SpecialistWorkbenchKey[] = [
       "institution-identity",
       "admissions",
       "attendance-assessment",
@@ -45,7 +45,8 @@ describe("module specialist workbench registry", () => {
       "visits-engagement-support",
       "governance-reporting",
       "operations-control",
-    ] as const) {
+    ];
+    for (const workbench of workbenches) {
       expect(moduleHasWorkbench("EDU-009", workbench)).toBe(false);
     }
   });
