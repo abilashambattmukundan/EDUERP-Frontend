@@ -95,7 +95,7 @@ describe("Phase 3 specialist workbench rendering",()=>{
   expect(admissionMarkup).toContain("Assess eligibility");
   expect(admissionMarkup).toContain("Application history");
   expect(admissionMarkup).toContain("No real application is submitted");
-  const studentMarkup=renderToStaticMarkup(createElement(AdmissionsStudentLifecycleWorkbench,{module:students!}));
+  const studentMarkup=renderToStaticMarkup(createElement(AdmissionsStudentLifecycleWorkbench,{module:students!})).replace(/&amp;/g,"&");
   expect(studentMarkup).toContain("Student profile & lifecycle requests");
   expect(studentMarkup).toContain("Required clearance checklist");
   expect(studentMarkup).toContain("Independent reviewer");
