@@ -1,8 +1,8 @@
 import {useMemo,useState} from "react";
 import {getLocalDateInputValue} from "../../lib/date";
-import {ClipboardCheck,LockKeyhole,QrCode,ShieldCheck,History,AlertTriangle,FileCheck2} from "lucide-react";
+import {ClipboardCheck,LockKeyhole,QrCode,ShieldCheck,History,FileCheck2} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
-import {canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,validateDateRange,validateMark} from "../../domain/acceptanceRules";
+import {canIssueQrCredential,canSetGuardianVerification,canTransitionAttendance,canTransitionResult,validateDateRange} from "../../domain/acceptanceRules";
 
 type Props={module:EducationModule};
 type Guardian={id:string;name:string;student:string;relationship:string;email:string;consent:"Not requested"|"Pending"|"Granted"|"Withdrawn";state:"Pending"|"Verified"|"Rejected"|"Revoked"};
