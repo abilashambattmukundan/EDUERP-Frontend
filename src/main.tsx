@@ -4,6 +4,7 @@ import {QueryClient,QueryClientProvider} from "@tanstack/react-query";
 import {BrowserRouter} from "react-router-dom";
 import App from "./App";
 import "./styles.css";
+import "./styles/premium-experience.css";
 import {registerServiceWorker} from "./lib/registerServiceWorker";
 import {applyAppearance,readContrastPreference,readThemePreference} from "./lib/theme";
 const applyInitialAppearance=()=>{
