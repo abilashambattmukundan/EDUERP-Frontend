@@ -93,50 +93,67 @@ test("identity workbench supports MFA setup and local session revocation",async(
  await expect(page.getByRole("status")).toContainText("no real session was terminated");
 });
 
-test("investigation screen supports evidence metadata, review and case activity",async({page})=>{
+test("grievance casework supports evidence capture, investigation, resolution and appeal",async({page})=>{
  await page.goto("/edu-029");
  await openWorkflows(page);
- await expect(page.getByRole("heading",{name:/Investigation evidence & case history/i})).toBeVisible();
- await page.getByLabel("Evidence title").fill("Interview summary");
- await page.getByLabel("Reference / handling note").fill("REF-INTERVIEW-001 · stored in test fixture");
- await page.getByRole("button",{name:"Add evidence metadata"}).click();
- await expect(page.getByRole("status")).toContainText("no file uploaded");
- const evidence=page.locator(".ops-evidence-list article").filter({hasText:"Interview summary"});
- await expect(evidence).toBeVisible();
- await evidence.getByRole("button",{name:"Mark reviewed"}).click();
- await expect(evidence).toContainText("Reviewed");
- await page.getByLabel("Activity note").fill("Reviewed interview reference with case owner.");
- await page.getByRole("button",{name:"Add activity note"}).click();
- await expect(page.locator(".ops-history")).toContainText("Reviewed interview reference with case owner.");
+ const workbench=page.locator(".community-operations");
+ await expect(workbench.getByRole("heading",{name:/Complaints, evidence & appeal/i})).toBeVisible();
+ await workbench.getByLabel("Concern summary").fill("Student reports an assessment-related concern requiring a confidential review.");
+ await workbench.getByLabel("Assigned investigator").fill("Safeguarding Officer");
+ await workbench.getByLabel("Investigation / outcome note").fill("Initial triage confirms the matter needs a restricted investigation.");
+ await workbench.getByLabel("Evidence title").fill("Interview summary");
+ await workbench.getByLabel("Evidence reference").fill("REF-INTERVIEW-001");
+ await workbench.getByRole("button",{name:"Add evidence metadata"}).click();
+ await expect(workbench.getByRole("status")).toContainText("Evidence metadata added to the local case register");
+ await expect(workbench.locator(".community-evidence")).toContainText("Interview summary");
+ await workbench.getByRole("button",{name:"Start investigation"}).click();
+ await expect(workbench.getByRole("status")).toContainText("restricted investigation");
+ await workbench.getByLabel("Independent reviewer").fill("Compliance Reviewer");
+ await workbench.getByLabel("Investigation / outcome note").fill("Evidence and witness information have been reviewed. No further action is required under the local policy.");
+ await workbench.getByRole("button",{name:"Resolve case"}).click();
+ await expect(workbench.getByRole("status")).toContainText("Case resolved in local preview");
+ await workbench.getByLabel("Appeal reason").fill("Request a second review of the documented case outcome and supporting evidence.");
+ await workbench.getByRole("button",{name:"Lodge appeal"}).click();
+ await expect(workbench.getByRole("status")).toContainText("Appeal lodged in local preview");
 });
 
 test("approval screen supports delegation and reasoned decisions",async({page})=>{
  await page.goto("/edu-025");
  await openWorkflows(page);
- await expect(page.getByRole("heading",{name:/Approval routing & delegation/i})).toBeVisible();
- await page.getByLabel("Delegate").fill("Vice Principal");
- await page.getByRole("button",{name:"Record delegation"}).click();
- await expect(page.getByRole("status")).toContainText("no permission was granted");
- await page.locator(".ops-control").getByPlaceholder("Reason and policy reference required").fill("Reviewed eligibility and supporting policy reference POL-2026-01.");
- await page.locator(".ops-control").getByRole("button",{name:"Approve",exact:true}).click();
- await expect(page.getByRole("status")).toContainText("Approval marked approved locally");
- await expect(page.locator(".ops-history")).toContainText("Approved: Reviewed eligibility");
+ const workbench=page.locator(".governance-approval");
+ await expect(workbench.getByRole("heading",{name:/Approval routing & delegation/i})).toBeVisible();
+ await workbench.getByLabel("Delegate").fill("Vice Principal");
+ await workbench.getByLabel("Delegation reason").fill("Primary approver unavailable during the review window.");
+ await workbench.getByRole("button",{name:"Record delegation"}).click();
+ await expect(workbench.getByRole("status")).toContainText("no permission was granted");
+ await workbench.getByPlaceholder("Reason and policy reference required").fill("Reviewed eligibility and the supporting policy reference POL-2026-01.");
+ await workbench.getByRole("button",{name:"Approve"}).click();
+ await expect(workbench.getByRole("status")).toContainText("Approval marked approved locally");
+ await expect(workbench.locator(".ops-history")).toContainText("Approved: Reviewed eligibility");
 });
 
-test("report screen validates period, previews configuration and exports CSV settings",async({page})=>{
+test("report screen validates cohort, purpose, classification and export approval",async({page})=>{
  await page.goto("/edu-035");
  await openWorkflows(page);
- await expect(page.getByRole("heading",{name:/Report preview & schedule/i})).toBeVisible();
- await page.locator(".ops-control").getByLabel("From").fill("2026-12-01");
- await page.locator(".ops-control").getByLabel("To").fill("2026-12-22");
- await page.locator(".ops-control").getByLabel("Output format").selectOption("CSV");
- await page.locator(".ops-control").getByLabel("Schedule").selectOption("Monthly");
- await page.getByRole("button",{name:"Build report preview"}).click();
- await expect(page.getByText(/configuration validated locally/i)).toBeVisible();
- await expect(page.locator(".ops-report-preview")).toContainText("Monthly");
+ const workbench=page.locator(".operations-lifecycle");
+ await expect(workbench.getByRole("heading",{name:/Report definition, authorization & export register/i})).toBeVisible();
+ await workbench.getByLabel("From date").fill("2026-12-01");
+ await workbench.getByLabel("To date").fill("2026-12-22");
+ await workbench.getByLabel("Branch / cohort").selectOption("South Campus");
+ await workbench.getByLabel("Format").selectOption("CSV");
+ await workbench.getByLabel("Purpose").selectOption("Operational review");
+ await workbench.getByLabel("Classification").selectOption("Internal");
+ await workbench.getByLabel("Schedule").selectOption("Monthly");
+ await workbench.getByLabel("Request owner").fill("Reporting Officer");
+ await workbench.getByLabel(/I confirm the requested scope/).check();
+ await workbench.getByRole("button",{name:"Prepare report"}).click();
+ await expect(workbench.getByRole("status")).toContainText("no production dataset was queried");
+ await expect(workbench.locator(".operations-state")).toContainText("Prepared");
+ await workbench.getByRole("button",{name:"Approve export request"}).click();
+ await expect(workbench.getByRole("status")).toContainText("approved in local preview only");
  const download=page.waitForEvent("download");
- await page.getByRole("button",{name:"Export configuration CSV"}).click();
- expect((await download).suggestedFilename()).toBe("report-configuration.csv");
+ await workbench.getByRole("button",{name:"Export request metadata"}).click();
+ expect((await download).suggestedFilename()).toBe("report-export-configuration.csv");
 });
 
 test("identity, investigation, approval and report workbenches have no serious WCAG A/AA violations",async({page})=>{
@@ -151,16 +168,15 @@ test("identity, investigation, approval and report workbenches have no serious W
 test("approval requires a reason and supports a reasoned rejection",async({page})=>{
  await page.goto("/edu-025");
  await openWorkflows(page);
- const control=page.locator(".ops-control");
+ const control=page.locator(".governance-approval");
  await expect(control.getByRole("heading",{name:/Approval routing & delegation/i})).toBeVisible();
  await control.getByRole("button",{name:"Reject",exact:true}).click();
- await expect(control.getByRole("status")).toContainText("Decision reason is required");
- await control.getByPlaceholder("Reason and policy reference required").fill("Rejected after reviewing the eligibility policy and missing evidence.");
+ await expect(control.getByRole("status")).toContainText("independent approver and reason are required");
+ await control.getByPlaceholder("Reason and policy reference required").fill("Rejected after reviewing the eligibility policy and missing supporting evidence.");
  await control.getByRole("button",{name:"Reject",exact:true}).click();
  await expect(control.getByRole("status")).toContainText("Approval marked rejected locally");
  await expect(control.locator(".ops-history")).toContainText("Rejected: Rejected after reviewing");
 });
-
 
 test("module sections provide progressive disclosure and module report CSV exports",async({page})=>{
  await page.goto("/edu-001");
@@ -400,7 +416,9 @@ test("admissions completes applicant intake, evidence, eligibility, review, offe
  await workspace.getByLabel("Requested campus").selectOption("South Campus");
  await workspace.getByRole("button",{name:"Create application"}).click();
  await expect(workspace.getByRole("status")).toContainText("created in the local admissions register");
- await workspace.getByLabel("Applicant").selectOption({label:/Nila Varghese/});
+ const applicantValue=await workspace.getByLabel("Applicant").locator("option").filter({hasText:"Nila Varghese"}).getAttribute("value");
+ expect(applicantValue).toBeTruthy();
+ await workspace.getByLabel("Applicant").selectOption(applicantValue!);
  await workspace.getByRole("button",{name:"Move to Application"}).click();
  await workspace.getByRole("button",{name:"Move to Documents"}).click();
 
@@ -455,57 +473,63 @@ test("student transfer requires clearances, independent review and approved appl
  await expect(workspace.locator("tbody")).toContainText("South Campus · Grade 9");
 });
 
-test("employee onboarding cannot pass until every mandatory evidence item is checked",async({page})=>{
+test("employee onboarding cannot advance until all five evidence references are verified",async({page})=>{
  await page.goto("/edu-008");
  await openWorkflows(page);
- await page.getByRole("button",{name:"Validate onboarding readiness"}).click();
- await expect(page.getByRole("alert")).toContainText("Complete the employee code, valid joining date and all mandatory evidence");
- await page.getByLabel("Transfer certificate").check();
- await page.getByLabel("Guardian consent").check();
- await page.getByRole("button",{name:"Validate onboarding readiness"}).click();
- await expect(page.getByRole("status")).toContainText("Employee onboarding checklist ready for HR review");
+ const workbench=page.locator(".employee-operations");
+ await workbench.getByRole("button",{name:"Submit onboarding"}).click();
+ await expect(workbench.getByRole("status")).toContainText("all five verified evidence references");
+ for(const label of ["Identity proof","Qualification records","Background verification","Signed offer","Emergency contact"]){
+  await workbench.getByLabel(label).fill("HR-ACCEPTANCE-"+label.toUpperCase().replace(/[^A-Z]/g,"-"));
+  const row=workbench.locator(".employee-evidence-row").filter({hasText:label});
+  await row.getByRole("checkbox",{name:"Verified"}).check();
+ }
+ await workbench.getByLabel("Signed employment offer accepted").check();
+ await workbench.getByRole("button",{name:"Submit onboarding"}).click();
+ await expect(workbench.getByRole("status")).toContainText("submitted to HR review");
+ await workbench.getByLabel("HR reviewer").fill("HR Acceptance Reviewer");
+ await workbench.getByLabel("Decision reason").fill("All five evidence references and accepted offer were independently reviewed.");
+ await workbench.getByRole("button",{name:"Approve onboarding"}).click();
+ await expect(workbench.getByRole("status")).toContainText("approved locally");
 });
 
-
-test("document file staging validates type and records metadata without uploading",async({page})=>{
+test("document governance stages supported file metadata without uploading file bytes",async({page})=>{
  await page.goto("/edu-024");
  await openWorkflows(page);
- const fileInput=page.getByLabel("Document file (PDF, DOCX, XLSX, JPG or PNG)");
- await fileInput.setInputFiles({
-  name:"student-policy.pdf",
-  mimeType:"application/pdf",
-  buffer:Buffer.from("%PDF-1.4 local preview fixture")
- });
- await expect(page.getByText("student-policy.pdf selected for local metadata review")).toBeVisible();
- await page.getByRole("button",{name:"Attach file metadata"}).click();
- await expect(page.getByRole("status")).toContainText("file was not uploaded");
- const row=page.locator(".domain-domain-table tbody tr").filter({hasText:"student-policy.pdf"});
- await expect(row).toContainText("student-policy.pdf");
- await fileInput.setInputFiles({
-  name:"unsafe-script.exe",
-  mimeType:"application/octet-stream",
-  buffer:Buffer.from("not an executable")
- });
- await expect(page.getByRole("status")).toContainText("Choose a non-empty PDF, DOCX, XLSX or image file up to 15 MB");
- await expect(page.getByRole("button",{name:"Attach file metadata"})).toBeDisabled();
+ const workbench=page.locator(".document-governance");
+ const fileInput=workbench.getByLabel("Document file (PDF, DOCX, XLSX, JPG or PNG)");
+ await fileInput.setInputFiles({name:"student-policy.pdf",mimeType:"application/pdf",buffer:Buffer.from("%PDF-1.4 local preview fixture")});
+ await expect(workbench.getByText("student-policy.pdf selected for local metadata review")).toBeVisible();
+ await workbench.getByRole("button",{name:"Attach file metadata"}).click();
+ await expect(workbench.getByRole("status")).toContainText("file was not uploaded");
+ await expect(workbench.locator(".document-files tbody")).toContainText("student-policy.pdf");
+ await fileInput.setInputFiles({name:"unsafe-script.exe",mimeType:"application/octet-stream",buffer:Buffer.from("not an executable")});
+ await expect(workbench.getByRole("status")).toContainText("Choose a non-empty PDF, DOCX, XLSX or image file up to 15 MB");
+ await expect(workbench.getByRole("button",{name:"Attach file metadata"})).toBeDisabled();
 });
 
-test("backup policy requires ownership and restore evidence before local review",async({page})=>{
+test("backup policy requires encryption, offsite copy, manifest and independent restore approval",async({page})=>{
  await page.goto("/edu-034");
  await openWorkflows(page);
- await page.getByRole("button",{name:"Prepare policy"}).click();
- await expect(page.getByRole("status")).toContainText("Backup policy and responsible operator are required");
- await page.getByRole("textbox",{name:"Backup policy",exact:true}).fill("Daily encrypted tenant backup");
- await page.getByRole("textbox",{name:"Responsible operator",exact:true}).fill("Platform Operations");
- await page.getByRole("button",{name:"Prepare policy"}).click();
- await expect(page.getByRole("status")).toContainText("Backup policy draft prepared locally");
- await page.getByLabel("Restore-test evidence reference").fill("RESTORE-DRILL-2026-014");
- await page.getByRole("button",{name:"Record restore-test evidence"}).click();
- await expect(page.getByRole("status")).toContainText("no restore was run");
- await expect(page.getByLabel("Policy state")).toHaveValue("Reviewed");
- await expect(page.getByRole("textbox",{name:"Restore test",exact:true})).toHaveValue("Evidence recorded");
+ const workbench=page.locator(".operations-lifecycle");
+ await workbench.getByLabel("Responsible owner").fill("");
+ await workbench.getByRole("button",{name:"Prepare backup job"}).click();
+ await expect(workbench.getByRole("status")).toContainText("named owner, destination, encryption, offsite copy");
+ await workbench.getByLabel("Responsible owner").fill("Platform Operations");
+ await workbench.getByRole("button",{name:"Prepare backup job"}).click();
+ await expect(workbench.getByRole("status")).toContainText("Backup job specification prepared locally");
+ await workbench.getByLabel("Backup evidence reviewed").selectOption("Yes");
+ await workbench.getByLabel("Backup checksum / manifest reference").fill("SHA256-MANIFEST-2026-014");
+ await workbench.getByRole("button",{name:"Verify backup evidence"}).click();
+ await expect(workbench.getByRole("status")).toContainText("Backup manifest verified");
+ await workbench.getByLabel("Independent restore approver").fill("Disaster Recovery Officer");
+ await workbench.getByLabel("Restore evidence reference").fill("RESTORE-DRILL-2026-014");
+ await workbench.getByRole("button",{name:"Approve restore rehearsal"}).click();
+ await expect(workbench.getByRole("status")).toContainText("Restore rehearsal approved");
+ await workbench.getByRole("button",{name:"Record restore test"}).click();
+ await expect(workbench.getByRole("status")).toContainText("no data was restored");
+ await expect(workbench.locator(".operations-state")).toContainText("Restore tested");
 });
-
 
 test("dashboard uses the current date and a time-appropriate greeting without inventing live metrics",async({page})=>{
  await page.clock.install({time:new Date(2026,11,23,9,0,0)});

@@ -36,7 +36,7 @@ test("educational visit requires per-student consent, risk review and attendance
  await workbench.getByLabel("Visit reviewer").fill("Safeguarding Officer");
  await workbench.getByLabel("Approval rationale").fill("Risk assessment, transport and participant consent were checked.");
  await workbench.getByRole("button",{name:"Approve visit"}).click();
- await expect(workbench.getByRole("status")).toContainText("Visit approved");
+ await expect(workbench.getByRole("status")).toContainText("Educational visit approved in local preview");
  await workbench.getByLabel("Attendance for Asha Nair").selectOption("Present");
  await workbench.getByLabel("Attendance for Rohan Das").selectOption("Present");
  await workbench.getByLabel("Visit outcome").fill("Students completed the guided science activities and submitted their reflection notes.");

@@ -13,6 +13,8 @@ test("attendance session requires explicit correction evidence and independent a
  await workbench.getByLabel("Attendance status for Asha Nair").selectOption("Absent");
  await workbench.getByRole("button",{name:"Submit register"}).click();
  await expect(workbench.getByRole("status")).toContainText("Attendance submitted");
+ await workbench.getByLabel("Correction student").selectOption("STU-2026-001");
+ await workbench.getByLabel("Requested attendance status").selectOption("Present");
  await workbench.getByRole("button",{name:"Request correction"}).click();
  await expect(workbench.getByRole("status")).toContainText("reason, evidence reference and named reviewer");
  await workbench.getByLabel("Correction reason").fill("Class teacher confirmed learner attended the first session.");

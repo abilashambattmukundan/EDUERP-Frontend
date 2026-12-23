@@ -11,7 +11,7 @@ test("employee onboarding requires all verified evidence, offer acceptance and H
  const workbench=page.locator(".employee-operations");
  await workbench.getByLabel("Candidate name").fill("Nandita Rao");
  await workbench.getByLabel("Work email").fill("nandita.rao@example.test");
- await workbench.getByLabel("Department").fill("Computer Science");
+ await workbench.locator(".employee-card").first().getByLabel("Department").fill("Computer Science");
  await workbench.getByLabel("Designation").fill("Lecturer");
  await workbench.locator(".employee-card").first().getByLabel("Joining date").fill("2027-01-05");
  await workbench.getByRole("button",{name:"Add candidate"}).click();
@@ -49,7 +49,7 @@ test("HR leave request follows manager and HR approval before closure",async({pa
  const workbench=page.locator(".employee-operations");
  await workbench.getByLabel("Employee").selectOption("EMP-2026-012");
  await workbench.getByLabel("Request type").selectOption("Leave");
- await workbench.getByLabel("Reason").fill("Annual leave for a family event and travel.");
+ await workbench.getByLabel("Reason",{exact:true}).fill("Annual leave for a family event and travel.");
  await workbench.getByRole("button",{name:"Submit employee request"}).click();
  await expect(workbench.getByRole("status")).toContainText("submitted for manager review");
  await workbench.getByLabel("Manager reviewer").fill("Department Manager");
@@ -69,7 +69,7 @@ test("attendance correction request requires an evidence reference before manage
  await openWorkflows(page,"EDU-009");
  const workbench=page.locator(".employee-operations");
  await workbench.getByLabel("Request type").selectOption("Attendance correction");
- await workbench.getByLabel("Reason").fill("Correct approved attendance exception for the previous workday.");
+ await workbench.getByLabel("Reason",{exact:true}).fill("Correct approved attendance exception for the previous workday.");
  await workbench.getByRole("button",{name:"Submit employee request"}).click();
  await expect(workbench.getByRole("status")).toContainText("evidence reference");
  await workbench.getByLabel("Evidence reference").fill("ATT-CORR-2026-018");

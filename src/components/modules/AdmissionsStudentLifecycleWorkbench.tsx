@@ -158,7 +158,7 @@ export function AdmissionsStudentLifecycleWorkbench({module}:{module:EducationMo
  };
  const applyMovement=()=>{
   if(!movement||movement.state!=="Approved"){setStudentNotice("Only an approved lifecycle request can be applied.");return;}
-  setStudents(current=>current.map(student=>student.id===movement.studentId?{...student,status:movement.target,history:addHistory(student.history,movement.target+" effective "+movement.effectiveDate+" · "+movement.id)}:student));
+  setStudents(current=>current.map(student=>student.id===movement.studentId?{...student,status:movement.target,className:movement.target==="Transferred"?movement.destination:student.className,history:addHistory(student.history,movement.target+(movement.target==="Transferred"?" to "+movement.destination:"")+" effective "+movement.effectiveDate+" · "+movement.id)}:student));
   setMovement(current=>current?{...current,state:"Applied",history:addHistory(current.history,"Applied to student record · "+today)}:current);
   setStudentNotice(movement.id+" applied to the local student register.");
  };

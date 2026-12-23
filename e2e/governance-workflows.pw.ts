@@ -36,7 +36,7 @@ test("document governance controls versioning, scoped access, legal hold and sig
  await expect(workbench.locator("tbody")).toContainText("Signed");
 });
 
-test("approval delegation records an assignment but keeps independent reasoned decision checks",async({page})=>{
+test("approval delegation rejects requester self-delegation while preserving independent approval",async({page})=>{
  await openWorkflows(page,"EDU-025");
  const workbench=page.locator(".governance-approval");
  await workbench.getByLabel("Delegate").fill("Vice Principal");
@@ -47,12 +47,12 @@ test("approval delegation records an assignment but keeps independent reasoned d
  await workbench.getByRole("button",{name:"Approve"}).click();
  await expect(workbench.getByRole("status")).toContainText("Approval marked approved locally");
  await expect(workbench.locator(".ops-history")).toContainText("Approved: Evidence and policy");
-
  await workbench.getByLabel("Approval request").selectOption("APR-3002");
  await workbench.getByLabel("Delegate").fill("hod");
  await workbench.getByLabel("Delegation reason").fill("Temporary cover while the requester is unavailable.");
  await workbench.getByRole("button",{name:"Record delegation"}).click();
+ await expect(workbench.getByRole("status")).toContainText("different named delegate");
  await workbench.getByPlaceholder("Reason and policy reference required").fill("Review confirms this request is ready for an independent decision.");
  await workbench.getByRole("button",{name:"Approve"}).click();
- await expect(workbench.getByRole("status")).toContainText("independent approver and reason");
+ await expect(workbench.getByRole("status")).toContainText("Approval marked approved locally");
 });
