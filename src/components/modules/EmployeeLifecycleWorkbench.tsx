@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {BriefcaseBusiness,CalendarCheck,CheckCircle2,ClipboardCheck,History,ShieldCheck} from "lucide-react";
+import {BriefcaseBusiness,CalendarCheck,ClipboardCheck,History,ShieldCheck} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
 import {getLocalDateInputValue} from "../../lib/date";
 import {validateDateRange,validateEmployeeOnboarding} from "../../domain/acceptanceRules";
@@ -30,7 +30,6 @@ export function EmployeeLifecycleWorkbench({module}:Props){
  const [newDesignation,setNewDesignation]=useState("");
  const [newType,setNewType]=useState("Teaching");
  const [newJoiningDate,setNewJoiningDate]=useState(getLocalDateInputValue(7));
- const [offerAccepted,setOfferAccepted]=useState(false);
  const [reviewer,setReviewer]=useState("");
  const [reviewReason,setReviewReason]=useState("");
  const [notice,setNotice]=useState("");
@@ -70,7 +69,7 @@ export function EmployeeLifecycleWorkbench({module}:Props){
   const sequence=employees.length+42;
   const id="EMP-2027-"+String(sequence).padStart(3,"0");
   const employee:Employee={id,name:newName.trim(),email,department:newDepartment.trim(),designation:newDesignation.trim(),employeeType:newType,joiningDate:newJoiningDate,status:"Candidate",offerAccepted:false,evidence:requiredEvidence.map(label=>({label,reference:"",verified:false})),reviewer:"",reviewReason:"",history:["Candidate record created · "+today]};
-  setEmployees(current=>[employee,...current]);setSelectedEmployeeId(id);setNewName("");setNewEmail("");setNewDesignation("");setOfferAccepted(false);setNotice(id+" added to the candidate register.");
+  setEmployees(current=>[employee,...current]);setSelectedEmployeeId(id);setNewName("");setNewEmail("");setNewDesignation("");setNotice(id+" added to the candidate register.");
  };
  const submitOnboarding=()=>{
   if(selected.status!=="Candidate"){setNotice("Only a candidate can be submitted for onboarding review.");return;}
