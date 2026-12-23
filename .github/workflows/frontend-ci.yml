@@ -6,7 +6,7 @@ on:
     branches: [main, "feat/**"]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -16,28 +16,11 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then npm ci || npm install; else npm install; fi
-      - name: Commit npm lockfile if missing
-        if: github.event_name == 'push'
-        run: |
-          git add package-lock.json
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'build: add reproducible npm lockfile'
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
-      - name: Upload generated lockfile
-        uses: actions/upload-artifact@v4
-        with:
-          name: npm-lockfile
-          path: package-lock.json
-          if-no-files-found: error
-      - name: Dependency audit summary
-        run: |
-          npm audit --json > npm-audit.json || true
-          node -e 'const report=require("./npm-audit.json"); for (const [name,item] of Object.entries(report.vulnerabilities || {})) console.log(name+": severity="+item.severity+", direct="+item.isDirect+", fixAvailable="+JSON.stringify(item.fixAvailable))'
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Dependency audit
+        run: npm audit --audit-level=high
       - name: Unit tests
         run: npm test
       - name: Type check
