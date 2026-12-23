@@ -11,6 +11,7 @@ import {AcademicCommunityWorkbench} from "./AcademicCommunityWorkbench";
 import {AcademicFinanceWorkbench} from "./AcademicFinanceWorkbench";
 import {FinanceOperationsWorkbench} from "./FinanceOperationsWorkbench";
 import {AdmissionsLifecycleWorkbench} from "./AdmissionsLifecycleWorkbench";
+import {AdmissionsStudentLifecycleWorkbench} from "./AdmissionsStudentLifecycleWorkbench";
 import {AttendanceAssessmentWorkbench} from "./AttendanceAssessmentWorkbench";
 import {EngagementGovernanceWorkbench} from "./EngagementGovernanceWorkbench";
 import {DomainWorkflowWorkbench,domainWorkflowSpecs} from "./DomainWorkflowWorkbench";
@@ -25,6 +26,7 @@ import {VisitsEngagementSupportWorkbench} from "./VisitsEngagementSupportWorkben
 
 const specialistWorkbenches=[
  AcademicFinanceWorkbench,
+ AdmissionsStudentLifecycleWorkbench,
  FinanceOperationsWorkbench,
  AdmissionsLifecycleWorkbench,
  AttendanceAssessmentWorkbench,
@@ -80,6 +82,25 @@ describe("Phase 3 specialist workbench rendering",()=>{
   expect(payrollMarkup).toContain("Payroll review register");
   expect(payrollMarkup).toContain("Export review CSV");
   expect(payrollMarkup).toContain("statutory PF");
+ });
+
+ it("renders the full applicant intake and student lifecycle clearance/review workspaces",()=>{
+  const admissions=modules.find(module=>module.code==="EDU-005");
+  const students=modules.find(module=>module.code==="EDU-006");
+  expect(admissions).toBeTruthy();
+  expect(students).toBeTruthy();
+  const admissionMarkup=renderToStaticMarkup(createElement(AdmissionsStudentLifecycleWorkbench,{module:admissions!}));
+  expect(admissionMarkup).toContain("New applicant intake");
+  expect(admissionMarkup).toContain("Required document verification");
+  expect(admissionMarkup).toContain("Assess eligibility");
+  expect(admissionMarkup).toContain("Application history");
+  expect(admissionMarkup).toContain("No real application is submitted");
+  const studentMarkup=renderToStaticMarkup(createElement(AdmissionsStudentLifecycleWorkbench,{module:students!}));
+  expect(studentMarkup).toContain("Student profile & lifecycle requests");
+  expect(studentMarkup).toContain("Required clearance checklist");
+  expect(studentMarkup).toContain("Independent reviewer");
+  expect(studentMarkup).toContain("Apply approved change");
+  expect(studentMarkup).toContain("durable audit");
  });
 
  it("renders structured detail panels for every module field and supports close and edit actions",()=>{
@@ -144,8 +165,8 @@ describe("Phase 3 specialist workbench rendering",()=>{
    "EDU-002":["InstitutionIdentityWorkbench"],
    "EDU-003":["InstitutionIdentityWorkbench"],
    "EDU-004":["InstitutionIdentityWorkbench"],
-   "EDU-005":["AdmissionsLifecycleWorkbench"],
-   "EDU-006":["AdmissionsLifecycleWorkbench"],
+   "EDU-005":["AdmissionsStudentLifecycleWorkbench"],
+   "EDU-006":["AdmissionsStudentLifecycleWorkbench"],
    "EDU-007":["AttendanceAssessmentWorkbench"],
    "EDU-008":["AdmissionsLifecycleWorkbench"],
    "EDU-009":["AdmissionsLifecycleWorkbench"],
