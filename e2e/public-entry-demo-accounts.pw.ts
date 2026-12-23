@@ -30,6 +30,9 @@ test("every demo identity opens its matching role home and can sign out",async({
   await page.getByRole("button",{name:"Enter demo as "+roleLabels[account.role]}).click();
   await expect(page).toHaveURL(new RegExp(roleHome[account.role].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"$"));
   await expect(page.locator(".profile-copy strong")).toHaveText(account.displayName);
+  const roleEvidence=test.info().outputPath("role-"+account.id+"-landing.jpg");
+  await page.screenshot({path:roleEvidence,type:"jpeg",quality:70,fullPage:true});
+  await test.info().attach("role-"+account.id+"-landing",{path:roleEvidence,contentType:"image/jpeg"});
   await page.getByRole("button",{name:"Sign out of demo account"}).first().click();
   await expect(page).toHaveURL(/\/login$/);
  }
