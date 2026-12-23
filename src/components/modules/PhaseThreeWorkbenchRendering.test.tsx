@@ -119,6 +119,30 @@ describe("Phase 3 specialist workbench rendering",()=>{
   expect(requests).toContain("Close approved request");
  });
 
+ it("renders attendance correction, QR redemption, exam readiness and result governance states",()=>{
+  const attendance=modules.find(module=>module.code==="EDU-012");
+  const qr=modules.find(module=>module.code==="EDU-013");
+  const exams=modules.find(module=>module.code==="EDU-014");
+  const results=modules.find(module=>module.code==="EDU-015");
+  expect(attendance).toBeTruthy();
+  expect(qr).toBeTruthy();
+  expect(exams).toBeTruthy();
+  expect(results).toBeTruthy();
+  const attendanceMarkup=renderToStaticMarkup(createElement(AttendanceAssessmentWorkbench,{module:attendance!}));
+  expect(attendanceMarkup).toContain("Attendance session, correction approval & locking");
+  expect(attendanceMarkup).toContain("Evidence reference");
+  expect(attendanceMarkup).toContain("Approve correction");
+  const qrMarkup=renderToStaticMarkup(createElement(AttendanceAssessmentWorkbench,{module:qr!}));
+  expect(qrMarkup).toContain("Device-bound credential issuance &amp; one-time redemption");
+  expect(qrMarkup).toContain("Redeem once");
+  const examMarkup=renderToStaticMarkup(createElement(AttendanceAssessmentWorkbench,{module:exams!}));
+  expect(examMarkup).toContain("Examination setup, question bank &amp; invigilation readiness");
+  expect(examMarkup).toContain("Candidate accommodations and accessible room ready");
+  const resultMarkup=renderToStaticMarkup(createElement(AttendanceAssessmentWorkbench,{module:results!}));
+  expect(resultMarkup).toContain("Result submission, independent moderation &amp; publication");
+  expect(resultMarkup).toContain("Request revaluation");
+ });
+
  it("renders structured detail panels for every module field and supports close and edit actions",()=>{
   for(const module of modules){
    const record={id:"DEMO-"+module.code,values:Object.fromEntries(module.fields.map(field=>[field.name,"Sample "+field.label]))};
