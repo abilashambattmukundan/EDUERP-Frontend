@@ -168,3 +168,26 @@ test("record details trap keyboard focus, close with Escape and restore focus",a
  await expect(detail).toHaveCount(0);
  await expect(viewButton).toBeFocused();
 });
+
+test("specialist workbenches load on first visit and retain draft state across tabs",async({page})=>{
+ const module=modules.find(item=>item.code==="EDU-001");
+ if(!module)throw new Error("Institution module fixture is missing");
+ const scriptRequests:string[]=[];
+ page.on("request",request=>{
+  if(request.resourceType()==="script")scriptRequests.push(request.url());
+ });
+ await page.goto(`/${module.id}`);
+ await expect(page.getByRole("heading",{name:module.name,exact:true}).first()).toBeVisible();
+ expect(scriptRequests.some(url=>url.includes("DomainWorkflowWorkbench"))).toBe(false);
+ const tabs=page.getByRole("tablist",{name:module.name+" sections"});
+ await tabs.getByRole("tab",{name:"Workflows",exact:true}).click();
+ await expect(page.getByRole("heading",{name:/Institution, branch & academic-year setup/i})).toBeVisible();
+ await expect.poll(()=>scriptRequests.some(url=>url.includes("DomainWorkflowWorkbench"))).toBe(true);
+ await expect.poll(()=>scriptRequests.some(url=>url.includes("InstitutionIdentityWorkbench"))).toBe(true);
+ expect(scriptRequests.some(url=>url.includes("AdmissionsLifecycleWorkbench"))).toBe(false);
+ const institutionName=page.getByLabel("Institution name");
+ await institutionName.fill("North Campus Draft");
+ await tabs.getByRole("tab",{name:"Overview",exact:true}).click();
+ await tabs.getByRole("tab",{name:"Workflows",exact:true}).click();
+ await expect(institutionName).toHaveValue("North Campus Draft");
+});
