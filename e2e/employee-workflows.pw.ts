@@ -13,7 +13,7 @@ test("employee onboarding requires all verified evidence, offer acceptance and H
  await workbench.getByLabel("Work email").fill("nandita.rao@example.test");
  await workbench.getByLabel("Department").fill("Computer Science");
  await workbench.getByLabel("Designation").fill("Lecturer");
- await workbench.getByLabel("Joining date").fill("2027-01-05");
+ await workbench.locator(".employee-card").first().getByLabel("Joining date").fill("2027-01-05");
  await workbench.getByRole("button",{name:"Add candidate"}).click();
  await expect(workbench.getByRole("status")).toContainText("added to the candidate register");
 
