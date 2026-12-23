@@ -13,7 +13,7 @@
 - Record-entry dialog label and Escape-dismissal checks across all 44 modules.
 - axe-core WCAG 2.1 A/AA scans across authentication, 44 module workspaces and 44 record-entry dialogs.
 - Specialist interaction tests for identity/MFA/session UI, investigation evidence/activity, approval delegation/decisions and report preview/CSV configuration export.
-- Visual screenshot artifact capture for all 44 desktop module workspaces and representative authentication/identity/approval/investigation/reporting/backup/operations mobile/tablet screens.
+- Visual screenshot capture is configured for all 44 module overviews at 390px mobile, 820px tablet and 1440px desktop widths; representative specialist states are also captured at desktop and mobile/tablet widths. Confirm the artifact from the current successful CI run before using it for review.
 
 Automated tests are not a substitute for assistive-technology or human visual review.
 
@@ -28,9 +28,10 @@ Run these checks on an actual supported workstation. Record the exact OS, browse
 3. Trigger empty sign-in validation. Confirm the feedback is announced without requiring the user to search the page. Complete the demo sign-in path and verify MFA instructions/feedback are announced.
 4. Open a representative module (EDU-001) and one specialist module each: EDU-003, EDU-025, EDU-029 and EDU-035. Navigate headings, landmarks, buttons, form controls and status messages.
 5. Open a record form. Confirm the dialog role/name/description, initial focus, required labels, invalid field/error association, status announcement after the local save, Escape dismissal and focus restoration.
-6. Inspect data tables. Confirm column headers and data cells are associated, sortable buttons have understandable names, search/filter controls are labelled and empty-state feedback is announced.
-7. Check dynamic approval, investigation, identity and reporting feedback: validation errors, delegated/approved/rejected state, evidence review, MFA status, session revocation status and CSV download.
-8. Repeat on another role portal, noting that the role switcher is a demo UI and not a security boundary.
+6. Open a record-detail drawer. Confirm its accessible name, close-button initial focus, Tab/Shift+Tab containment, Escape dismissal and focus restoration to the View record trigger.
+7. Inspect data tables. Confirm column headers and data cells are associated, sortable buttons have understandable names, search/filter controls are labelled and empty-state feedback is announced.
+8. Check dynamic approval, investigation, identity and reporting feedback: validation errors, delegated/approved/rejected state, evidence review, MFA status, session revocation status and CSV download.
+9. Repeat on another role portal, noting that the role switcher is a demo UI and not a security boundary.
 
 ### Apple: VoiceOver with Safari
 
@@ -40,6 +41,7 @@ Repeat the sequence above using VoiceOver rotor navigation for headings, landmar
 
 - Tab and Shift+Tab through the app shell, portal switcher, search/command palette, notification drawer, module actions, tables, specialist controls and dialogs.
 - Confirm a visible focus indicator on every actionable control.
+- On module section tabs, verify Arrow Left/Right changes the selected tab, Home selects the first tab and End selects the last tab.
 - Confirm Escape closes transient surfaces and focus returns to the invoking control.
 - Confirm the skip link is first in the shell tab order and moves focus to the main content.
 - Confirm no keyboard trap except the intentional focus containment while a modal dialog is open.
@@ -82,4 +84,4 @@ For every module family inspect:
 | Retest evidence | Run/build/artifact references |
 | Final reviewer sign-off | Name and date |
 
-**Current status:** manual screen-reader acceptance has not been executed in this environment. Human visual inspection has been performed on a subset of captured screenshots; complete 44-module and all-state visual sign-off remains pending. Do not mark these manual gates as passed until a reviewer completes the procedure and fills in this record.
+**Current status:** manual screen-reader acceptance has not been executed in this environment. Human visual inspection has been performed on a subset of captured screenshots; complete 44-module, multi-breakpoint and all-state visual sign-off remains pending. The expanded screenshot job must pass on the current head and a human reviewer must inspect its artifact. Do not mark these manual gates as passed until a reviewer completes the procedure and fills in this record.
