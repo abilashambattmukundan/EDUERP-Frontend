@@ -234,7 +234,7 @@ test("tablet workspace header keeps every appearance and account control within 
  await expect(theme).toBeVisible();
  await expect(contrast).toBeVisible();
  await expect(page.getByRole("button",{name:/Search anything/i})).toBeVisible();
- await expect(page.getByRole("button",{name:/Student/}).first()).toBeVisible();
+ await expect(page.locator(".topbar-actions .portal-switch-trigger")).toBeVisible();
  const geometry=await page.evaluate(()=>{
   const top=document.querySelector<HTMLElement>(".topbar");
   const actions=document.querySelector<HTMLElement>(".topbar-actions");
