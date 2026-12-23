@@ -6,6 +6,10 @@
 
 > Do not mark a check passed until a reviewer has operated the running application with the stated browser and assistive technology. CI, axe results and screenshots are supporting evidence only.
 
+## Detailed per-module tracking
+
+Use [`docs/ACCEPTANCE-REGISTER-2026-12-23.md`](./ACCEPTANCE-REGISTER-2026-12-23.md) for the 44-row module matrix, application-wide gates, backend dependency list and performance verification record. Do not mark a module accepted from route-smoke or axe results alone.
+
 ## Review session details
 
 | Field | Reviewer entry |
@@ -49,8 +53,10 @@ Use at least one supported desktop pairing (for Windows, NVDA with Chrome or Fir
 | Portal switcher | Open, move through menu items, select and return to the page | Not run | |
 | Command palette | Open with keyboard shortcut, search, navigate, select and close with Escape | Not run | |
 | Dialogs | Focus enters dialog, remains contained, Escape closes and focus returns to trigger | Not run | |
+| Record detail drawer | Close control receives initial focus; Tab/Shift+Tab stays inside; Escape closes; focus returns to the View record trigger | Not run | |
 | Tables | Sort, filter, pagination, visible-column settings and row actions are keyboard reachable | Not run | |
 | Workbenches | All workflow controls have visible focus and logical sequence | Not run | |
+| Module section tabs | Arrow Left/Right, Home and End move focus and selection; visited content is retained | Not run | |
 | Reduced motion | Respect system reduced-motion preference without hiding essential state changes | Not run | |
 
 ## Visual review matrix
