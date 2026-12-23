@@ -14,8 +14,8 @@ const expectedRegistry: Record<string, readonly SpecialistWorkbenchKey[]> = {
   "EDU-005": ["admissions-lifecycle"],
   "EDU-006": ["admissions-lifecycle"],
   "EDU-007": ["attendance-assessment"],
-  "EDU-008": ["admissions"],
-  "EDU-009": ["admissions"],
+  "EDU-008": ["employee-lifecycle"],
+  "EDU-009": ["employee-lifecycle"],
   "EDU-010": ["institution-identity"],
   "EDU-011": ["academic-finance"],
   "EDU-012": ["academic-finance", "attendance-assessment"],
@@ -73,7 +73,7 @@ describe("module specialist workbench registry", () => {
   it("returns false for unknown module and specialist identifiers", () => {
     const workbenches: SpecialistWorkbenchKey[] = [
       "institution-identity",
-      "admissions",
+      "employee-lifecycle",
       "admissions-lifecycle",
       "attendance-assessment",
       "academic-finance",
