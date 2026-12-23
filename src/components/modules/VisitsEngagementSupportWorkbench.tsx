@@ -1,7 +1,7 @@
 import {useMemo,useState} from "react";
 import {Trophy,MapPinned,Factory,HandHeart,ClipboardCheck,History,ShieldAlert} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
-import {canPublishCompetition,canApproveEducationalVisit,canConfirmIndustryVisit,canActivateStudentSupport,validateDateRange} from "../../domain/acceptanceRules";
+import {canPublishCompetition,canApproveEducationalVisit,canConfirmIndustryVisit,canActivateStudentSupport} from "../../domain/acceptanceRules";
 type Props={module:EducationModule};
 function dateInput(offset=0){const date=new Date();date.setDate(date.getDate()+offset);return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");}
 type RosterMember={id:string;name:string;eligible:boolean;guardianConsent:boolean;attendance:"Not recorded"|"Present"|"Absent"};
@@ -20,7 +20,7 @@ export function VisitsEngagementSupportWorkbench({module}:Props){
  const [eventDate,setEventDate]=useState(fourWeeks);
  const [venue,setVenue]=useState("Main Sports Ground");
  const [safetyCleared,setSafetyCleared]=useState(false);
- const [teamName,setTeamName]=useState("North Campus Falcons");
+ const teamName="North Campus Falcons";
  const [roster,setRoster]=useState<RosterMember[]>([{id:"ATH-001",name:"Asha Nair",eligible:true,guardianConsent:true,attendance:"Not recorded"},{id:"ATH-002",name:"Rohan Das",eligible:true,guardianConsent:false,attendance:"Not recorded"}]);
  const [newAthlete,setNewAthlete]=useState("");
  const [competitionState,setCompetitionState]=useState<"Draft"|"Registration open"|"Fixtures ready"|"Completed">("Draft");
