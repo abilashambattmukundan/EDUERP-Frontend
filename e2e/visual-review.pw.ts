@@ -4,6 +4,11 @@ import {modules} from "../src/data/modules";
 test("capture visual review evidence for all module workspaces and key responsive experiences",async({page})=>{
  test.setTimeout(300000);
  await page.setViewportSize({width:1440,height:1000});
+ await page.goto("/");
+ await expect(page.getByRole("heading",{name:/Every part of your institution/i})).toBeVisible();
+ const homeDesktop=test.info().outputPath("public-home-desktop.jpg");
+ await page.screenshot({path:homeDesktop,type:"jpeg",quality:72,fullPage:true});
+ await test.info().attach("public-home-desktop",{path:homeDesktop,contentType:"image/jpeg"});
  const assertExpandedDesktopSidebar=async()=>{
   const geometry=await page.evaluate(()=>{
    const shell=document.querySelector(".app-shell");
@@ -24,7 +29,7 @@ test("capture visual review evidence for all module workspaces and key responsiv
     navigation:bounds(".nav-scroll"),
     groupLabel:bounds(".nav-label"),
     firstLink:bounds(".nav-link"),
-    firstLinkText:bounds(".nav-link span"),
+    firstLinkText:bounds(".nav-link-label"),
    };
   });
   console.log("[visual-review desktop sidebar]",JSON.stringify(geometry));
@@ -39,7 +44,7 @@ test("capture visual review evidence for all module workspaces and key responsiv
   expect(geometry.firstLinkText.width).toBeGreaterThan(30);
   await expect(page.locator(".sidebar .brand-copy strong")).toHaveText("forma.");
   await expect(page.locator(".sidebar .nav-label").first()).toHaveText("Workspace");
-  await expect(page.locator(".sidebar .nav-link span").first()).toHaveText("Overview");
+  await expect(page.locator(".sidebar .nav-link-label").first()).toHaveText("Overview");
  };
  for(const module of modules){
   await page.goto(`/${module.id}`);
@@ -53,6 +58,12 @@ test("capture visual review evidence for all module workspaces and key responsiv
  // Capture a comparable overview state for every module at mobile and tablet widths.
  for(const viewport of [{name:"mobile",width:390,height:844},{name:"tablet",width:820,height:1180}]){
   await page.setViewportSize({width:viewport.width,height:viewport.height});
+  await page.goto("/");
+  await expect(page.getByRole("heading",{name:/Every part of your institution/i})).toBeVisible();
+  const homeFile="public-home-"+viewport.name+".jpg";
+  const homePath=test.info().outputPath(homeFile);
+  await page.screenshot({path:homePath,type:"jpeg",quality:70,fullPage:true});
+  await test.info().attach("public-home-"+viewport.name,{path:homePath,contentType:"image/jpeg"});
   for(const module of modules){
    await page.goto(`/${module.id}`);
    await expect(page.getByRole("heading",{name:module.name,exact:true}).first()).toBeVisible();
@@ -77,15 +88,16 @@ test("capture visual review evidence for all module workspaces and key responsiv
   }
  }
 
- const responsiveRoutes=["/auth","/edu-003","/edu-025","/edu-029","/edu-035","/edu-034","/edu-036"];
+ const responsiveRoutes=["/login","/edu-003","/edu-025","/edu-029","/edu-035","/edu-034","/edu-036"];
  for(const viewport of [{name:"mobile",width:390,height:844},{name:"tablet",width:820,height:1180}]){
   await page.setViewportSize({width:viewport.width,height:viewport.height});
   for(const route of responsiveRoutes){
    await page.goto(route);
-   if(route!=="/auth")await page.getByRole("tab",{name:"Workflows",exact:true}).click();
-   const heading=route==="/auth"?page.getByRole("heading",{name:"Sign in to your workspace"}):page.locator("h1,h2,h3").first();
+   if(route!=="/login")await page.getByRole("tab",{name:"Workflows",exact:true}).click();
+   const heading=route==="/login"?page.getByRole("heading",{name:"Sign in to Forma"}):page.locator("h1,h2,h3").first();
    await expect(heading).toBeVisible();
-   const fileName=`${route.replaceAll("/","")||"dashboard"}-${viewport.name}.jpg`;
+   const view=route==="/login"?"entry":"workflows";
+   const fileName=`${route.replaceAll("/","")||"dashboard"}-${view}-${viewport.name}.jpg`;
    const evidencePath=test.info().outputPath(fileName);
    await page.screenshot({path:evidencePath,type:"jpeg",quality:72,fullPage:true});
    await test.info().attach(fileName,{path:evidencePath,contentType:"image/jpeg"});

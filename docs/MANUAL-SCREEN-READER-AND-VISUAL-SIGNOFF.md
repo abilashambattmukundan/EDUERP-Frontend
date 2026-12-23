@@ -1,7 +1,7 @@
 # Manual accessibility and visual acceptance record
 
 **Repository:** `abilashkannan155/EDUERP-Frontend`  
-**Branch:** `feat/glassmorphism-education-erp-ui`  
+**Branch:** `feat/international-premium-ui-refresh`  
 **Scope:** frontend-only acceptance. Backend persistence, server authorization and production integrations are deferred.
 
 ## Automated evidence already available
@@ -23,14 +23,14 @@ Run these checks on an actual supported workstation. Record the exact OS, browse
 
 ### Windows: NVDA with Firefox or Chrome
 
-1. Start at `/auth`. Use NVDA heading navigation and landmark navigation. Confirm one meaningful page heading, a main landmark, and a coherent reading order.
+1. Start at `/login`. Use NVDA heading navigation and landmark navigation. Confirm one meaningful page heading, a main landmark, and a coherent reading order.
 2. Navigate the institutional email and password controls. Confirm their accessible names, input types and required state are announced. Toggle password visibility and confirm its accessible name changes between Show and Hide.
-3. Trigger empty sign-in validation. Confirm the feedback is announced without requiring the user to search the page. Complete the demo sign-in path and verify MFA instructions/feedback are announced.
+3. Trigger empty sign-in validation. Confirm the feedback is announced without requiring the user to search the page. Complete the demo sign-in path and verify the validation message, selected demo identity, password-visibility control, recovery-preview wording and demo-only boundary are announced. Do not interpret this local demo sign-in as production authentication.
 4. Open a representative module (EDU-001) and one specialist module each: EDU-003, EDU-025, EDU-029 and EDU-035. Navigate headings, landmarks, buttons, form controls and status messages.
 5. Open a record form. Confirm the dialog role/name/description, initial focus, required labels, invalid field/error association, status announcement after the local save, Escape dismissal and focus restoration.
 6. Open a record-detail drawer. Confirm its accessible name, close-button initial focus, Tab/Shift+Tab containment, Escape dismissal and focus restoration to the View record trigger.
 7. Inspect data tables. Confirm column headers and data cells are associated, sortable buttons have understandable names, search/filter controls are labelled and empty-state feedback is announced.
-8. Check dynamic approval, investigation, identity and reporting feedback: validation errors, delegated/approved/rejected state, evidence review, MFA status, session revocation status and CSV download.
+8. Check dynamic approval, investigation, identity and reporting feedback: validation errors, delegated/approved/rejected state, evidence review, local identity/session preview state where present in EDU-003, and CSV download feedback. Treat each as demo-only.
 9. Repeat on another role portal, noting that the role switcher is a demo UI and not a security boundary.
 
 ### Windows: JAWS with Chrome or Edge
@@ -60,7 +60,7 @@ Repeat the sequence above using VoiceOver rotor navigation for headings, landmar
 
 ## Human visual review procedure
 
-Inspect the CI visual-review artifact. The artifact contains desktop screenshots for all 44 modules and mobile/tablet captures of the major specialist workflows.
+Inspect the `frontend-ui-review-<run_number>` artifact from the latest successful PR workflow. The configured capture includes the public homepage at desktop/mobile/tablet, all 17 demo role landing experiences, all 44 module overview routes at desktop (1440px), mobile (390px) and tablet (820px), representative specialist workflow/action/record/requirement states, and selected responsive login/workbench states. Confirm the artifact belongs to the exact PR head being reviewed.
 
 For every module family inspect:
 - No clipped headings, truncated important values or overlapping actions.
@@ -72,7 +72,20 @@ For every module family inspect:
 - At 1440px, content width and density remain balanced.
 - Long labels, large values and empty/error states remain readable.
 
-### Initial visual observations from reviewed artifact
+### Reviewer observations
+
+Record findings from the exact current-head artifact here. Do not copy observations from an older run or mark this section complete from automated screenshots alone.
+
+| Area | Finding | Reviewer / date |
+|---|---|---|
+| Public homepage | Pending review | — |
+| Login and 17 role landings | Pending review | — |
+| EDU-001–EDU-044 at 390px / 820px / 1440px | Pending review | — |
+| Specialist states and edge cases | Pending review | — |
+
+<!-- Historical observations from an earlier artifact are retained below and are not acceptance evidence for the current branch. -->
+
+### Historical visual observations from an earlier artifact
 
 - Authentication at 390px is a centered single-column card with visible labels, fields, primary action, recovery action and the demo-only security boundary.
 - EDU-029 and EDU-035 stack the module sections at mobile width and do not visibly clip in the reviewed images.
@@ -96,4 +109,4 @@ For every module family inspect:
 | Retest evidence | Run/build/artifact references |
 | Final reviewer sign-off | Name and date |
 
-**Current status:** manual screen-reader acceptance has not been executed in this environment. Human visual inspection has been performed on a subset of captured screenshots; complete 44-module, multi-breakpoint and all-state visual sign-off remains pending. The expanded screenshot job must pass on the current head and a human reviewer must inspect its artifact. Do not mark these manual gates as passed until a reviewer completes the procedure and fills in this record.
+**Current status:** manual screen-reader, keyboard-only and human visual sign-off remain pending. Automated axe scans and screenshot capture are supporting evidence only. Do not mark these manual gates as passed until a human reviewer operates the current build, inspects the current-head artifact, records findings and completes the sign-off table.

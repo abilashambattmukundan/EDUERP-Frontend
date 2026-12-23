@@ -14,10 +14,10 @@ test("system theme follows OS preference and high contrast is independent",async
  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.contrast)).toBe("high");
 });
 test("connectivity indicator switches to offline messaging",async({page,context})=>{
- await page.goto("/");const status=page.locator(".connectivity-indicator");await expect(status).toContainText("Online · demo data");
+ await page.goto("/app");const status=page.locator(".connectivity-indicator");await expect(status).toContainText("Online · demo data");
  await context.setOffline(true);await expect(status).toContainText("Offline · demo only");await context.setOffline(false);
  await expect(status).toContainText("Online · demo data");
 });
 test("application shell identifies demo-only mutations and role selection",async({page})=>{
- await page.goto("/");await expect(page.getByRole("note").filter({hasText:"Records, role selection and workflow actions are previews"})).toBeVisible();
+ await page.goto("/app");await expect(page.getByRole("note").filter({hasText:"Illustrative sample data and local interactions only"})).toBeVisible();
 });

@@ -4,14 +4,14 @@ import {modules} from "../src/data/modules";
 for(const viewport of [{name:"mobile",width:390,height:844},{name:"tablet",width:820,height:1180},{name:"desktop",width:1440,height:1000}]){
  test(`auth experience fits ${viewport.name} viewport without horizontal overflow`,async({page})=>{
   await page.setViewportSize({width:viewport.width,height:viewport.height});
-  await page.goto("/auth");
+  await page.goto("/login");
   const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client+1);
-  await expect(page.getByRole("heading",{name:"Sign in to your workspace"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Sign in to Forma"})).toBeVisible();
  });
 }
 test("skip navigation and keyboard focus are available in application shell",async({page})=>{
- await page.goto("/");
+ await page.goto("/app");
  await page.keyboard.press("Tab");
  await expect(page.getByRole("link",{name:"Skip to main content"})).toBeFocused();
  await page.keyboard.press("Enter");
@@ -37,7 +37,7 @@ test("authentication and all 44 module workspaces expose no serious WCAG A/AA ax
  const tags=["wcag2a","wcag2aa","wcag21a","wcag21aa"];
  await page.goto("/auth");
  const authResults=await new AxeBuilder({page}).withTags(tags).analyze();
- expect(authResults.violations.map(item=>({id:item.id,impact:item.impact,nodes:item.nodes.length})), "authentication screen WCAG violations").toEqual([]);
+ expect(authResults.violations.map(item=>({id:item.id,impact:item.impact,nodes:item.nodes.map(node=>({target:node.target,html:node.html,summary:node.failureSummary}))})), "authentication screen WCAG violations").toEqual([]);
  for(const module of modules){
   await page.goto(`/${module.id}`);
   const results=await new AxeBuilder({page}).withTags(tags).analyze();
@@ -85,11 +85,11 @@ test("application shell renders styled desktop navigation and functional mobile 
  await page.setViewportSize({width:1440,height:1000});
  await page.goto("/edu-001");
  await expect(page.locator(".app-shell")).toHaveCSS("display","grid");
- await expect(page.locator(".app-shell")).toHaveCSS("grid-template-columns",/264px/);
+ await expect(page.locator(".app-shell")).toHaveCSS("grid-template-columns",/288px/);
  await expect(page.locator(".sidebar")).toHaveCSS("position","sticky");
  const desktopSidebar=page.locator("aside.sidebar");
  await expect(desktopSidebar).not.toHaveClass(/sidebar-collapsed/);
- await expect(desktopSidebar).toHaveCSS("width","264px");
+ await expect(desktopSidebar).toHaveCSS("width","288px");
  await expect(desktopSidebar.locator(".brand-copy")).toBeVisible();
  await expect(desktopSidebar.locator(".nav-label").first()).toBeVisible();
  await expect(page.locator(".topbar")).toHaveCSS("display","flex");
@@ -109,9 +109,9 @@ test("application shell renders styled desktop navigation and functional mobile 
  await expect(page.getByRole("navigation",{name:"Main navigation"})).toBeVisible();
  const closeButton=sidebar.getByRole("button",{name:"Close navigation"});
  await expect(closeButton).toBeFocused();
- const lastLink=sidebar.locator("a[href]:visible").last();
+ const lastFocusable=sidebar.locator(".logout-button");
  await page.keyboard.press("Shift+Tab");
- await expect(lastLink).toBeFocused();
+ await expect(lastFocusable).toBeFocused();
  await page.keyboard.press("Tab");
  await expect(closeButton).toBeFocused();
  await page.keyboard.press("Escape");
@@ -206,4 +206,54 @@ test("module section tabs support arrow, Home and End keyboard navigation",async
  await page.keyboard.press("Home");
  await expect(overview).toBeFocused();
  await expect(overview).toHaveAttribute("aria-selected","true");
+});
+
+
+test("mobile workspace appearance controls keep full selected values visible",async({page})=>{
+ for(const width of [390,360,320]){
+  await page.setViewportSize({width,height:844});
+  await page.goto("/app");
+  const theme=page.getByRole("combobox",{name:"Theme"});
+  const contrast=page.getByRole("combobox",{name:"Contrast"});
+  await expect(theme).toBeVisible();
+  await expect(contrast).toBeVisible();
+  const sizes=await Promise.all([theme,contrast].map(control=>control.evaluate(element=>Math.round(element.getBoundingClientRect().width))));
+  expect(sizes[0],width+"px theme selector width").toBeGreaterThanOrEqual(width<=360?60:68);
+  expect(sizes[1],width+"px contrast selector width").toBeGreaterThanOrEqual(width<=360?70:80);
+  const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+  expect(dimensions.scroll,width+"px application shell horizontal overflow").toBeLessThanOrEqual(dimensions.client+1);
+ }
+});
+
+
+test("tablet workspace header keeps every appearance and account control within the visible topbar",async({page})=>{
+ await page.setViewportSize({width:820,height:1180});
+ await page.goto("/student");
+ const theme=page.getByRole("combobox",{name:"Theme"});
+ const contrast=page.getByRole("combobox",{name:"Contrast"});
+ await expect(theme).toBeVisible();
+ await expect(contrast).toBeVisible();
+ await expect(page.getByRole("button",{name:/Search anything/i})).toBeVisible();
+ await expect(page.locator(".topbar-actions .portal-switch-trigger")).toBeVisible();
+ const geometry=await page.evaluate(()=>{
+  const top=document.querySelector<HTMLElement>(".topbar");
+  const actions=document.querySelector<HTMLElement>(".topbar-actions");
+  if(!top||!actions)throw new Error("Workspace topbar is missing.");
+  const bounds=top.getBoundingClientRect();
+  const controls=[...actions.querySelectorAll<HTMLElement>(
+   ".appearance-control,.search-trigger,.portal-switch-trigger,.notification-button,.topbar-user,.sign-out-button"
+  )].map(element=>{
+   const rect=element.getBoundingClientRect();
+   return {name:element.className,left:rect.left,right:rect.right,width:rect.width};
+  });
+  return {left:bounds.left,right:bounds.right,scroll:actions.scrollWidth,client:actions.clientWidth,controls};
+ });
+ expect(geometry.scroll).toBeLessThanOrEqual(geometry.client+1);
+ for(const control of geometry.controls){
+  expect(control.width,control.name+" must be visible").toBeGreaterThan(0);
+  expect(control.left,control.name+" left edge").toBeGreaterThanOrEqual(geometry.left-1);
+  expect(control.right,control.name+" right edge").toBeLessThanOrEqual(geometry.right+1);
+ }
+ const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+ expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client+1);
 });

@@ -1,7 +1,7 @@
 # Frontend phase acceptance review
 
 **Review date:** 2026-12-22  
-**Branch:** `feat/glassmorphism-education-erp-ui`  
+**Branch:** `feat/international-premium-ui-refresh`  
 **Scope:** Frontend-only. Backend persistence, server authorization, external providers and infrastructure execution are explicitly deferred.
 
 ## Phase review
@@ -45,7 +45,7 @@ The new tests assert that the relevant module-specific interfaces render and exp
 
 ## Additional frontend acceptance work added
 
-- Added standalone `/auth` screens for sign-in, password-recovery preview and MFA challenge preview. These are intentionally non-authenticating UI journeys.
+- Added standalone `/login` screens for sign-in, password-recovery preview and MFA challenge preview. These are intentionally non-authenticating UI journeys.
 - Added Playwright Chromium browser tests covering all 44 module routes, record-form opening, module search/table preferences, sign-in/MFA and recovery previews, mobile/tablet/desktop viewport overflow, and skip-link keyboard navigation.
 - Added a CI step to install Chromium and run `npm run test:e2e` after unit tests and type-checking.
 - Added reduced-motion handling to the standalone identity experience.
@@ -139,7 +139,7 @@ Do not merge this branch or mark backend-dependent production readiness based on
 
 ## New repository handover and extended accessibility sweep — 2026-12-22
 
-This work continues in `abilashkannan155/EDUERP-Frontend`, branch `feat/glassmorphism-education-erp-ui`. The connected GitHub identity has Admin/Maintain/Push access. The feature branch is 368 commits ahead of `main` and 0 behind at the time of repository handover. No changes have been made to `main`.
+This work continues in `abilashkannan155/EDUERP-Frontend`, branch `feat/international-premium-ui-refresh`. The connected GitHub identity has Admin/Maintain/Push access. The feature branch is 368 commits ahead of `main` and 0 behind at the time of repository handover. No changes have been made to `main`.
 
 ### Verified inherited green baseline
 
@@ -203,7 +203,7 @@ Runs #545 and #546 completed successfully on commit `4e5029c11429369f414a58fdc98
 
 | Experience | Frontend elements inspected | Current limitation to retain |
 |---|---|---|
-| Authentication (standalone `/auth`) | Sign-in form, password visibility, required-field feedback, recovery request preview, six-digit MFA preview | No real identity provider, email delivery, credential verification, session or token issuance |
+| Authentication (standalone `/login`) | Sign-in form, password visibility, required-field feedback, recovery request preview, six-digit MFA preview | No real identity provider, email delivery, credential verification, session or token issuance |
 | Identity/access (EDU-003/004) | Invitation/account states, MFA method/enrolment preview, local session list/revoke, scoped permission policy and independent-approver UI | No real authentication, OTP validation, identity lifecycle, server-side permissions or session revocation |
 | Approvals (EDU-025) | Request selection, delegate entry, reason-required approve/reject, decision history | Sample requests only; no persisted route graph, conditional/parallel routing, SLA, delegated authority or immutable history |
 | Investigations (EDU-029) | Case selection, owner/state, evidence metadata, review state, activity notes/history | No actual file upload, hashes, custody controls, restricted-case enforcement or durable audit |
@@ -575,3 +575,20 @@ The production build still emits a non-blocking bundle-size warning: the main mi
 
 **Manual screen-reader review: Not run. Human visual review: Not run. Reviewer approval: Pending. No phase is declared fully accepted or production-ready by this automated pass.**
 
+
+
+## Current frontend gate update — 23 December 2026
+
+The current branch is `feat/international-premium-ui-refresh` in `abilashkannan155/EDUERP-Frontend`. It contains:
+
+- A public homepage at `/` and local demo sign-in at `/login`.
+- Seventeen selectable demo identities with role-specific landing routes.
+- All 44 module workspaces, each with five progressive sections and a specialist workbench family.
+- Browser checks for all 17 identities, all 44 module routes, local record creation across all module schemas, role presentation, keyboard interactions, responsive layouts and WCAG axe scans.
+- Visual evidence capture for the homepage, the 17 role landing pages, and all 44 module overview pages at desktop, mobile and tablet sizes, with additional specialist workflow screenshots.
+
+Latest CI attempt at the time of this update: lint, dependency audit, unit tests and TypeScript pass; browser acceptance reports 139 passed and one login-page contrast failure. The login muted-label contrast correction and more detailed axe selector reporting are being applied. Production build and bundle-budget steps are gated behind browser acceptance. Do not mark the automated gate passed until a fresh workflow on the final branch head completes all steps.
+
+Human keyboard-only, screen-reader and visual sign-off remain pending. Automated screenshots and axe results are not substitutes for NVDA/VoiceOver testing or a human reviewer’s inspection.
+
+The local demo account mechanism is intentionally not a production identity provider. Live authentication, server authorization, institution/branch isolation, durable records and backend workflow integrations remain separate release gates.

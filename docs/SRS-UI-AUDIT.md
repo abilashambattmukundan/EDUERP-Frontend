@@ -2,7 +2,7 @@
 
 **Baseline:** Education ERP Software Requirements Specification, EDU-SRS-001, v1.0  
 **Scope:** Functional modules EDU-001 through EDU-044 and cross-cutting requirements FR-COM-001 through FR-COM-010.  
-**Branch:** `feat/glassmorphism-education-erp-ui`
+**Branch:** `feat/international-premium-ui-refresh`
 
 ## Audit conclusion
 
@@ -161,3 +161,16 @@ All ten SRS cross-cutting requirements remain backend-dependent or only partiall
 ### Status rule
 
 A module may be called **catalogued** when it has a route and metadata; **UI previewed** when a local workflow is present; **integrated** only when its verified backend contract is connected; **tested** only with evidence for the relevant release candidate; and **accepted** only after business-owner acceptance. No module is certified production-ready by this frontend audit.
+
+
+## Current UI coverage and acceptance update — 23 December 2026
+
+The current feature branch supersedes the older implementation snapshot above for the following UI foundation facts:
+
+- The current module workbench registry assigns every module from EDU-001 through EDU-044 at least one specialist workbench family.
+- The module page exposes Overview, Workflows, Actions & reports, Records and Requirements sections for all 44 modules.
+- The specialist families cover institution identity and academic structure; admissions/student lifecycle; employee lifecycle; attendance and assessment; academic/finance; learning/store/lab; engagement/governance; academic community; operations and reporting; performance/compliance; and visits/student support.
+- The public homepage and demo login are separate routes. The demo account directory contains all 17 role identities and tests their configured landing routes.
+- These interfaces remain local sample-data previews. A dedicated UI/workbench is not proof that every statutory or institutional workflow is fully implemented or integrated.
+
+The current release gate is tracked by `docs/ACCEPTANCE-REGISTER-2026-12-23.md` and `docs/MANUAL-SCREEN-READER-AND-VISUAL-SIGNOFF.md`. Automated browser evidence must pass on the final PR head; screen-reader, keyboard-only and human visual sign-off remain distinct manual gates.

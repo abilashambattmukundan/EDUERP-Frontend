@@ -1,6 +1,6 @@
 # Institution ERP — Production Gap Closure
 **Repository:** `abilashkannan155/EDUERP-Frontend`  
-**Feature branch:** `feat/glassmorphism-education-erp-ui`  
+**Feature branch:** `feat/international-premium-ui-refresh`  
 **Review date:** 23 December 2026
 
 ## Frontend-owned controls implemented
