@@ -310,7 +310,7 @@ test("document signing and notification retry controls preserve explicit local s
  await page.getByRole("button",{name:"Request signature"}).click();
  await expect(page.getByRole("status")).toContainText("Signature request prepared locally");
  await page.getByRole("button",{name:"Mark signed"}).click();
- await expect(page.locator(".domain-transaction-panel").filter({hasText:"Document version & signing governance"}).locator(".domain-domain-table")).toContainText("Signed");
+ await expect(page.locator(".domain-transaction-panel").filter({hasText:"Document version, access, retention & signing controls"}).locator(".domain-domain-table")).toContainText("Signed");
 
  await page.goto("/edu-022");
  await openWorkflows(page);
