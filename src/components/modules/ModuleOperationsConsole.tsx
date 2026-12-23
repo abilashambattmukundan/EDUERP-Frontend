@@ -4,6 +4,7 @@ import {Activity,ArrowLeft,ArrowRight,CheckCircle2,ClipboardCheck,Download,FileT
 import type {EducationModule,ModuleField} from "../../data/modules";
 import {AsyncState} from "../ui/AsyncState";
 import {moduleRequirementCoverage} from "../../data/requirementCoverage";
+import {downloadCsv} from "../../lib/csv";
 
 type Props={module:EducationModule;onCreate:()=>void;recordCount:number;records?:Array<Record<string,string>>};
 type Tab="screens"|"actions"|"validations"|"workflow"|"reports";
@@ -46,9 +47,7 @@ export function ModuleOperationsConsole({module,onCreate,recordCount,records=[]}
    module.fields.map(field=>field.label),
    ...records.map(record=>module.fields.map(field=>record[field.name]??""))
   ];
-  const csv=rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
-  const url=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
-  const anchor=document.createElement("a");anchor.href=url;anchor.download=module.code.toLowerCase()+"-"+name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".csv";anchor.click();URL.revokeObjectURL(url);
+  downloadCsv(module.code.toLowerCase()+"-"+name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".csv",rows);
   setLastReport(name);setLastReportCount(records.length);
  };
  const nextStage=()=>setStage(value=>Math.min(value+1,spec.workflow.length-1));
