@@ -1010,3 +1010,17 @@ body{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Seg
 .document-governance .domain-local-note,.governance-approval .domain-local-note{margin:0}
 .governance-approval .ops-history{display:flex;flex-direction:column;gap:7px}
 @media(max-width:760px){.document-governance>header,.governance-approval>header{flex-direction:column}}
+
+/* Timetable governance */
+.timetable-governance{display:flex;flex-direction:column;gap:14px}
+.timetable-governance>header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.timetable-governance>header h3{margin:4px 0 6px}
+.timetable-governance>header p{margin:0;max-width:760px;color:#7b879d;font-size:12px;line-height:1.55}
+.timetable-state{flex:0 0 auto;padding:7px 10px;border:1px solid #e4e9f2;border-radius:999px;background:#f7f8fc;color:#53617c;font-size:10px;font-weight:700}
+.timetable-governance .domain-domain-table{max-width:100%;overflow-x:auto}
+.timetable-governance .domain-domain-table table{min-width:700px}
+.timetable-governance .domain-local-note{margin:0}
+.timetable-history{display:flex;flex-direction:column;gap:7px;padding:11px;border:1px solid #e7ebf3;border-radius:10px;background:#fafbfe}
+.timetable-history h4{margin:0;color:#43516d;font-size:11px}
+.timetable-history p{margin:0;color:#68758d;font-size:10px;line-height:1.5}
+@media(max-width:760px){.timetable-governance>header{flex-direction:column}}
