@@ -21,6 +21,7 @@ export const moduleWorkbenchRegistry: Partial<Record<string, readonly Specialist
   "EDU-006": ["admissions"],
   "EDU-007": ["attendance-assessment"],
   "EDU-008": ["admissions"],
+  "EDU-009": ["admissions"],
   "EDU-010": ["institution-identity"],
   "EDU-011": ["academic-finance"],
   "EDU-012": ["academic-finance", "attendance-assessment"],
