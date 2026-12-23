@@ -1,34 +1,60 @@
-import {useEffect,useMemo,useState,type KeyboardEvent} from "react";
+import {lazy,Suspense,useEffect,useMemo,useState,type KeyboardEvent} from "react";
 import {ArrowDown,ArrowUp,ArrowUpRight,Download,Plus,Search,ShieldAlert,SlidersHorizontal,Pencil,Trash2,ChevronLeft,ChevronRight,X} from "lucide-react";
 import {useLocation,useOutletContext} from "react-router-dom";
 import {modules} from "../data/modules";
 import {roleLabels} from "../domain/access";
 import type {ShellContext} from "../components/layout/AppShell";
-import {RecordCreateForm} from "../components/modules/RecordCreateForm";
-import {RecordDetailPanel} from "../components/modules/RecordDetailPanel";
-import {ApprovalQueueDemo} from "../components/modules/ApprovalQueueDemo";
-import {AuditTimeline} from "../components/modules/AuditTimeline";
-import {ModuleWorkspacePanel} from "../components/modules/ModuleWorkspacePanel";
-import {DomainWorkflowWorkbench} from "../components/modules/DomainWorkflowWorkbench";
-import {ModuleRequirementAuditPanel} from "../components/modules/ModuleRequirementAuditPanel";
-import {ModuleOperationsConsole} from "../components/modules/ModuleOperationsConsole";
-import {AcademicFinanceWorkbench} from "../components/modules/AcademicFinanceWorkbench";
-import {GovernanceReportingWorkbench} from "../components/modules/GovernanceReportingWorkbench";
-import {AdmissionsLifecycleWorkbench} from "../components/modules/AdmissionsLifecycleWorkbench";
-import {AttendanceAssessmentWorkbench} from "../components/modules/AttendanceAssessmentWorkbench";
-import {LearningOperationsWorkbench} from "../components/modules/LearningOperationsWorkbench";
-import {EngagementGovernanceWorkbench} from "../components/modules/EngagementGovernanceWorkbench";
-import {AcademicCommunityWorkbench} from "../components/modules/AcademicCommunityWorkbench";
-import {OperationsInsightsWorkbench} from "../components/modules/OperationsInsightsWorkbench";
-import {PerformanceComplianceWorkbench} from "../components/modules/PerformanceComplianceWorkbench";
-import {VisitsEngagementSupportWorkbench} from "../components/modules/VisitsEngagementSupportWorkbench";
-import {InstitutionIdentityWorkbench} from "../components/modules/InstitutionIdentityWorkbench";
-import {OperationsControlWorkbench} from "../components/modules/OperationsControlWorkbench";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import {SectionHeading} from "../components/ui/SectionHeading";
 import {Button} from "../components/ui/Button";
 import {StatusBadge} from "../components/ui/StatusBadge";
 import {downloadCsv} from "../lib/csv";
+import {moduleHasWorkbench} from "../data/moduleWorkbenchRegistry";
 type LocalRecord={id:string;values:Record<string,string>};
+
+const RecordCreateForm=lazy(()=>import("../components/modules/RecordCreateForm").then(module=>({default:module.RecordCreateForm})));
+const RecordDetailPanel=lazy(()=>import("../components/modules/RecordDetailPanel").then(module=>({default:module.RecordDetailPanel})));
+const ApprovalQueueDemo=lazy(()=>import("../components/modules/ApprovalQueueDemo").then(module=>({default:module.ApprovalQueueDemo})));
+const AuditTimeline=lazy(()=>import("../components/modules/AuditTimeline").then(module=>({default:module.AuditTimeline})));
+const ModuleWorkspacePanel=lazy(()=>import("../components/modules/ModuleWorkspacePanel").then(module=>({default:module.ModuleWorkspacePanel})));
+const DomainWorkflowWorkbench=lazy(()=>import("../components/modules/DomainWorkflowWorkbench").then(module=>({default:module.DomainWorkflowWorkbench})));
+const ModuleRequirementAuditPanel=lazy(()=>import("../components/modules/ModuleRequirementAuditPanel").then(module=>({default:module.ModuleRequirementAuditPanel})));
+const ModuleOperationsConsole=lazy(()=>import("../components/modules/ModuleOperationsConsole").then(module=>({default:module.ModuleOperationsConsole})));
+const AcademicFinanceWorkbench=lazy(()=>import("../components/modules/AcademicFinanceWorkbench").then(module=>({default:module.AcademicFinanceWorkbench})));
+const GovernanceReportingWorkbench=lazy(()=>import("../components/modules/GovernanceReportingWorkbench").then(module=>({default:module.GovernanceReportingWorkbench})));
+const AdmissionsLifecycleWorkbench=lazy(()=>import("../components/modules/AdmissionsLifecycleWorkbench").then(module=>({default:module.AdmissionsLifecycleWorkbench})));
+const AttendanceAssessmentWorkbench=lazy(()=>import("../components/modules/AttendanceAssessmentWorkbench").then(module=>({default:module.AttendanceAssessmentWorkbench})));
+const LearningOperationsWorkbench=lazy(()=>import("../components/modules/LearningOperationsWorkbench").then(module=>({default:module.LearningOperationsWorkbench})));
+const EngagementGovernanceWorkbench=lazy(()=>import("../components/modules/EngagementGovernanceWorkbench").then(module=>({default:module.EngagementGovernanceWorkbench})));
+const AcademicCommunityWorkbench=lazy(()=>import("../components/modules/AcademicCommunityWorkbench").then(module=>({default:module.AcademicCommunityWorkbench})));
+const OperationsInsightsWorkbench=lazy(()=>import("../components/modules/OperationsInsightsWorkbench").then(module=>({default:module.OperationsInsightsWorkbench})));
+const PerformanceComplianceWorkbench=lazy(()=>import("../components/modules/PerformanceComplianceWorkbench").then(module=>({default:module.PerformanceComplianceWorkbench})));
+const VisitsEngagementSupportWorkbench=lazy(()=>import("../components/modules/VisitsEngagementSupportWorkbench").then(module=>({default:module.VisitsEngagementSupportWorkbench})));
+const InstitutionIdentityWorkbench=lazy(()=>import("../components/modules/InstitutionIdentityWorkbench").then(module=>({default:module.InstitutionIdentityWorkbench})));
+const OperationsControlWorkbench=lazy(()=>import("../components/modules/OperationsControlWorkbench").then(module=>({default:module.OperationsControlWorkbench})));
+
+function ModuleChunkFallback({label="Loading workspace tools"}:{label?:string}){
+ return <div className="panel" role="status" aria-live="polite" aria-busy="true">{label}…</div>;
+}
 const PAGE_SIZE=10;
 const moduleSections=[
  {id:"overview",label:"Overview"},
@@ -54,8 +80,10 @@ export default function ModulePage(){
  const[settingsOpen,setSettingsOpen]=useState(false);
  const[hiddenFields,setHiddenFields]=useState<string[]>([]);
  const[activeSection,setActiveSection]=useState<ModuleSection>("overview");
+ const[visitedSections,setVisitedSections]=useState<Set<ModuleSection>>(()=>new Set(["overview"]));
  useEffect(()=>{
   setActiveSection("overview");
+  setVisitedSections(new Set(["overview"]));
   setQuery("");
   setStatusFilter("all");
   setSortBy("");
@@ -65,6 +93,10 @@ export default function ModulePage(){
   setHiddenFields([]);
   setRecords([]);
  },[location.pathname]);
+ const openSection=(section:ModuleSection)=>{
+  setActiveSection(section);
+  setVisitedSections(current=>current.has(section)?current:new Set(current).add(section));
+ };
  const displayFields=module?.fields.filter(field=>!hiddenFields.includes(field.name))??[];
  const statusField=module?.fields.find(field=>/status|state|stage/i.test(field.name));
  const filterOptions=statusField?[...new Set(records.map(record=>record.values[statusField.name]).filter(Boolean))]:[];
@@ -118,36 +150,39 @@ export default function ModulePage(){
  };
  const toggleSort=(field:string)=>{if(sortBy===field)setSortDirection(current=>current==="asc"?"desc":"asc");else{setSortBy(field);setSortDirection("asc");}setPage(0);};
  return <div className="module-page">
-  <div className="page-toolbar"><div><span className="eyebrow">{module.code} · {module.group.toUpperCase()}</span><p className="muted">Northstar Academy · North Campus</p></div><Button variant="secondary" onClick={()=>{setActiveSection("records");setSettingsOpen(value=>!value);}}><SlidersHorizontal size={15}/> View settings</Button></div>
+  <div className="page-toolbar"><div><span className="eyebrow">{module.code} · {module.group.toUpperCase()}</span><p className="muted">Northstar Academy · North Campus</p></div><Button variant="secondary" onClick={()=>{openSection("records");setSettingsOpen(value=>!value);}}><SlidersHorizontal size={15}/> View settings</Button></div>
   <SectionHeading title={module.name} subtitle={module.description} action={<Button onClick={()=>setCreating(true)}><Plus size={15}/> Create record</Button>}/>
   <div className="module-stat-grid"><div className="panel"><small>VISIBLE RECORDS</small><strong>{visible.length}</strong><span>in this demo session</span></div><div className="panel"><small>MODULE FIELDS</small><strong>{module.fields.length}</strong><span>configured data fields</span></div><div className="panel"><small>RECORDS CREATED</small><strong>{records.length}</strong><span>local, non-persistent</span></div></div>
   <nav className="module-section-tabs" role="tablist" aria-label={module.name+" sections"} onKeyDown={handleSectionKeyDown}>
-   {moduleSections.map(item=><button key={item.id} id={"module-section-tab-"+item.id} type="button" role="tab" aria-selected={activeSection===item.id} aria-controls={"module-section-panel-"+item.id} tabIndex={activeSection===item.id?0:-1} className={activeSection===item.id?"active":""} onClick={()=>setActiveSection(item.id)}>{item.label}</button>)}
+   {moduleSections.map(item=><button key={item.id} id={"module-section-tab-"+item.id} type="button" role="tab" aria-selected={activeSection===item.id} aria-controls={"module-section-panel-"+item.id} tabIndex={activeSection===item.id?0:-1} className={activeSection===item.id?"active":""} onClick={()=>openSection(item.id)}>{item.label}</button>)}
   </nav>
-  <section hidden={activeSection!=="overview"} id="module-section-panel-overview" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-overview" tabIndex={0}>
-   <ModuleWorkspacePanel module={module} onCreate={()=>setCreating(true)}/>
-  </section>
-  <section hidden={activeSection!=="workflows"} id="module-section-panel-workflows" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-workflows" tabIndex={0}>
-  <DomainWorkflowWorkbench module={module} onCreate={()=>setCreating(true)}/>
-  <AcademicFinanceWorkbench module={module}/>
-  <GovernanceReportingWorkbench module={module}/>
-  <AdmissionsLifecycleWorkbench module={module}/>
-  <AttendanceAssessmentWorkbench module={module}/>
-  <LearningOperationsWorkbench module={module}/>
-  <EngagementGovernanceWorkbench module={module}/>
-  <AcademicCommunityWorkbench module={module}/>
-  <OperationsInsightsWorkbench module={module}/>
-  <PerformanceComplianceWorkbench module={module}/>
-  <VisitsEngagementSupportWorkbench module={module}/>
-  <InstitutionIdentityWorkbench module={module}/>
-  <OperationsControlWorkbench module={module}/>
-  {module.code==="EDU-025"&&<ApprovalQueueDemo onDecision={(request,decision,reason)=>recordAudit({actor:roleLabels[role],action:decision+" demo approval: "+reason,module:"Approval & Workflow Engine",reference:request.id})}/>}
-  {module.code==="EDU-036"&&<AuditTimeline events={auditEvents}/>}
-  </section>
-  <section hidden={activeSection!=="actions"} id="module-section-panel-actions" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-actions" tabIndex={0}>
-  <ModuleOperationsConsole module={module} recordCount={records.length} records={visible.map(record=>record.values)} onCreate={()=>setCreating(true)}/>
-  </section>
-  <section hidden={activeSection!=="records"} id="module-section-panel-records" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-records" tabIndex={0}>
+   <section hidden={activeSection!=="overview"} id="module-section-panel-overview" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-overview" tabIndex={0}>
+    {visitedSections.has("overview")&&<Suspense fallback={<ModuleChunkFallback label="Loading overview"/>}>
+     <ModuleWorkspacePanel module={module} onCreate={()=>setCreating(true)}/>
+    </Suspense>}
+   <section hidden={activeSection!=="workflows"} id="module-section-panel-workflows" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-workflows" tabIndex={0}>
+    {visitedSections.has("workflows")&&<Suspense fallback={<ModuleChunkFallback label="Loading workflow tools"/>}>
+     <DomainWorkflowWorkbench module={module} onCreate={()=>setCreating(true)}/>
+     {moduleHasWorkbench(module.code,"institution-identity")&&<InstitutionIdentityWorkbench module={module}/>}
+     {moduleHasWorkbench(module.code,"academic-finance")&&<AcademicFinanceWorkbench module={module}/>}
+     {moduleHasWorkbench(module.code,"admissions")&&<AdmissionsLifecycleWorkbench module={module}/>}
+     {moduleHasWorkbench(module.code,"attendance-assessment")&&<AttendanceAssessmentWorkbench module={module}/>}
+     {moduleHasWorkbench(module.code,"learning-operations")&&<LearningOperationsWorkbench module={module}/>}
+     {moduleHasWorkbench(module.code,"engagement-governance")&&<EngagementGovernanceWorkbench module={module}/>}
+     {moduleHasWorkbench(module.code,"academic-community")&&<AcademicCommunityWorkbench module={module}/>}
+     {moduleHasWorkbench(module.code,"operations-insights")&&<OperationsInsightsWorkbench module={module}/>}
+     {moduleHasWorkbench(module.code,"performance-compliance")&&<PerformanceComplianceWorkbench module={module}/>}
+     {moduleHasWorkbench(module.code,"visits-engagement-support")&&<VisitsEngagementSupportWorkbench module={module}/>}
+     {moduleHasWorkbench(module.code,"governance-reporting")&&<GovernanceReportingWorkbench module={module}/>}
+     {moduleHasWorkbench(module.code,"operations-control")&&<OperationsControlWorkbench module={module}/>}
+     {module.code==="EDU-025"&&<ApprovalQueueDemo onDecision={(request,decision,reason)=>recordAudit({actor:roleLabels[role],action:decision+" demo approval: "+reason,module:"Approval & Workflow Engine",reference:request.id})}/>}
+     {module.code==="EDU-036"&&<AuditTimeline events={auditEvents}/>}
+    </Suspense>}
+   <section hidden={activeSection!=="actions"} id="module-section-panel-actions" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-actions" tabIndex={0}>
+    {visitedSections.has("actions")&&<Suspense fallback={<ModuleChunkFallback label="Loading module actions"/>}>
+     <ModuleOperationsConsole module={module} recordCount={records.length} records={visible.map(record=>record.values)} onCreate={()=>setCreating(true)}/>
+    </Suspense>}
+   </section>  <section hidden={activeSection!=="records"} id="module-section-panel-records" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-records" tabIndex={0}>
    <div className="module-records-heading"><div><span className="eyebrow">RECORD REGISTER · {module.code}</span><h3>{module.name} records</h3><p>Search, filter, sort, review and maintain local demo records for this module.</p></div><span className="module-record-count">{visible.length} visible</span></div>
   {settingsOpen&&<section className="panel table-settings"><div><div><span className="eyebrow">TABLE PREFERENCES</span><h3>Visible columns</h3><p>Choose which fields appear in this table. Export includes all fields.</p></div><button className="icon-button" onClick={()=>setSettingsOpen(false)} aria-label="Close table settings"><X size={17}/></button></div><div className="column-options">{module.fields.map(field=><label key={field.name}><input type="checkbox" checked={!hiddenFields.includes(field.name)} onChange={event=>setHiddenFields(current=>event.target.checked?current.filter(name=>name!==field.name):[...current,field.name])}/>{field.label}</label>)}</div><button className="text-link" onClick={()=>setHiddenFields([])}>Restore all columns</button></section>}
   <div className="panel data-panel">
@@ -157,10 +192,15 @@ export default function ModulePage(){
   </div>
   <div className="module-guidance panel"><span className="eyebrow">IMPLEMENTATION CONTRACT</span><p>Records, edits, deletes and exports on this screen are browser-session demonstrations. Production acceptance requires the verified domain API, server-side authorization, tenant and branch scoping, concurrency handling, audit evidence, and integration and accessibility tests.</p></div>
   </section>
-  <section hidden={activeSection!=="requirements"} id="module-section-panel-requirements" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-requirements" tabIndex={0}>
-   <ModuleRequirementAuditPanel module={module}/>
-  </section>
-  {viewing&&<RecordDetailPanel module={module} record={viewing} onClose={()=>setViewing(null)} onEdit={()=>{setEditing(viewing);setViewing(null)}}/>}
-  {(creating||editing)&&<RecordCreateForm module={module} initialValues={editing?.values} mode={editing?"edit":"create"} onClose={()=>{setCreating(false);setEditing(null)}} onCreate={saveRecord}/>}
+   <section hidden={activeSection!=="requirements"} id="module-section-panel-requirements" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-requirements" tabIndex={0}>
+    {visitedSections.has("requirements")&&<Suspense fallback={<ModuleChunkFallback label="Loading requirements"/>}>
+     <ModuleRequirementAuditPanel module={module}/>
+    </Suspense>}
+   </section>  {viewing&&<Suspense fallback={<ModuleChunkFallback label="Loading record details"/>}>
+   <RecordDetailPanel module={module} record={viewing} onClose={()=>setViewing(null)} onEdit={()=>{setEditing(viewing);setViewing(null)}}/>
+  </Suspense>}
+  {(creating||editing)&&<Suspense fallback={<ModuleChunkFallback label="Loading record form"/>}>
+   <RecordCreateForm module={module} initialValues={editing?.values} mode={editing?"edit":"create"} onClose={()=>{setCreating(false);setEditing(null)}} onCreate={saveRecord}/>
+  </Suspense>}
  </div>;
 }
