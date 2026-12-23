@@ -8,7 +8,7 @@ describe("CSV export encoding", () => {
 
   it("neutralises spreadsheet formula prefixes", () => {
     for (const value of ["=1+1", "+SUM(A1:A2)", "-1+1", "@SUM(A1)", "  =HYPERLINK(\"https://example.test\")", "\t=1+1", "\uFEFF=1+1"]) {
-      expect(encodeCsvCell(value)).toBe('"\'' + value + '"');
+      expect(encodeCsvCell(value)).toBe('"' + "'" + value.replace(/"/g, '""') + '"');
     }
   });
 
