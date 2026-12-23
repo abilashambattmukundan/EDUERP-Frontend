@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {CalendarDays,ArrowLeftRight,GraduationCap,MessageSquareWarning,Library,History,FilePlus2,ShieldCheck,BookOpenCheck,AlertTriangle,CheckCircle2} from "lucide-react";
+import {CalendarDays,ArrowLeftRight,GraduationCap,MessageSquareWarning,Library,History,FilePlus2,AlertTriangle} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
 import {canPublishCalendarEvent,canApproveTransfer,canRecordAlumniContact,canResolveGrievance,canIssueLibraryBook,validateDateRange} from "../../domain/acceptanceRules";
 
@@ -111,7 +111,7 @@ export function AcademicCommunityWorkbench({module}:Props){
  const [caseHistory,setCaseHistory]=useState<string[]>(["Complaint received · local sample"]);
  const [appealReason,setAppealReason]=useState("");
  const startInvestigation=()=>{
-  if(!caseId.trim()||!caseReason.trim()||!owner.trim()||!resolution.trim()||!confidentiality){setNotice("Case reference, concern, assigned investigator and triage note are required.");return;}
+  if(!canResolveGrievance(caseId,caseReason,owner,resolution,false)||!confidentiality){setNotice("Case reference, concern, assigned investigator and triage note are required.");return;}
   setCaseState("Investigating");setCaseHistory(current=>[...current,"Investigation opened by "+owner+" · "+today]);setNotice("Case moved to restricted investigation locally.");
  };
  const addCaseEvidence=()=>{
@@ -119,7 +119,7 @@ export function AcademicCommunityWorkbench({module}:Props){
   setCaseEvidence(current=>[...current,evidenceTitle.trim()+" · "+evidenceReference.trim()]);setCaseHistory(current=>[...current,"Evidence metadata added: "+evidenceTitle.trim()]);setEvidenceTitle("");setEvidenceReference("");setNotice("Evidence metadata added to the local case register.");
  };
  const resolveCase=()=>{
-  if(caseState!=="Investigating"||!caseReviewer.trim()||resolution.trim().length<12||caseEvidence.length===0){setNotice("Resolution requires a named independent reviewer, a reasoned outcome and at least one evidence reference.");return;}
+  if(caseState!=="Investigating"||!caseReviewer.trim()||!canResolveGrievance(caseId,caseReason,owner,resolution,true)||caseEvidence.length===0){setNotice("Resolution requires a named independent reviewer, a reasoned outcome and at least one evidence reference.");return;}
   setCaseState("Resolved");setCaseHistory(current=>[...current,"Resolved by "+caseReviewer+": "+resolution]);setNotice("Case resolved in local preview with evidence metadata.");
  };
  const submitAppeal=()=>{
