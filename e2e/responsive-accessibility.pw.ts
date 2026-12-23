@@ -224,3 +224,37 @@ test("mobile workspace appearance controls keep full selected values visible",as
   expect(dimensions.scroll,width+"px application shell horizontal overflow").toBeLessThanOrEqual(dimensions.client+1);
  }
 });
+
+
+test("tablet workspace header keeps every appearance and account control within the visible topbar",async({page})=>{
+ await page.setViewportSize({width:820,height:1180});
+ await page.goto("/student");
+ const topbar=page.locator(".topbar");
+ const theme=page.getByRole("combobox",{name:"Theme"});
+ const contrast=page.getByRole("combobox",{name:"Contrast"});
+ await expect(theme).toBeVisible();
+ await expect(contrast).toBeVisible();
+ await expect(page.getByRole("button",{name:/Search anything/i})).toBeVisible();
+ await expect(page.getByRole("button",{name:/Student/}).first()).toBeVisible();
+ const geometry=await page.evaluate(()=>{
+  const top=document.querySelector<HTMLElement>(".topbar");
+  const actions=document.querySelector<HTMLElement>(".topbar-actions");
+  if(!top||!actions)throw new Error("Workspace topbar is missing.");
+  const bounds=top.getBoundingClientRect();
+  const controls=[...actions.querySelectorAll<HTMLElement>(
+   ".appearance-control,.search-trigger,.portal-switch-trigger,.notification-button,.topbar-user,.sign-out-button"
+  )].map(element=>{
+   const rect=element.getBoundingClientRect();
+   return {name:element.className,left:rect.left,right:rect.right,width:rect.width};
+  });
+  return {left:bounds.left,right:bounds.right,scroll:actions.scrollWidth,client:actions.clientWidth,controls};
+ });
+ expect(geometry.scroll).toBeLessThanOrEqual(geometry.client+1);
+ for(const control of geometry.controls){
+  expect(control.width,control.name+" must be visible").toBeGreaterThan(0);
+  expect(control.left,control.name+" left edge").toBeGreaterThanOrEqual(geometry.left-1);
+  expect(control.right,control.name+" right edge").toBeLessThanOrEqual(geometry.right+1);
+ }
+ const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+ expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client+1);
+});
