@@ -915,3 +915,24 @@ body{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Seg
 .visit-support-tasks>label input{margin-top:2px;accent-color:#796bd4}
 .visit-support-tasks .domain-wide-label{display:flex;flex-direction:column;gap:5px}
 @media(max-width:760px){.community-operations>header,.visits-operations>header{flex-direction:column}.community-clearances,.visit-risk{grid-template-columns:minmax(0,1fr)}}
+
+/* Operational logistics, placement and recovery */
+.operations-lifecycle{display:flex;flex-direction:column;gap:14px}
+.operations-lifecycle>header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.operations-lifecycle>header h3{margin:4px 0 6px}
+.operations-lifecycle>header p{margin:0;max-width:760px;color:#7b879d;font-size:12px;line-height:1.55}
+.operations-state{flex:0 0 auto;padding:7px 10px;border:1px solid #e4e9f2;border-radius:999px;background:#f7f8fc;color:#53617c;font-size:10px;font-weight:700}
+.operations-lifecycle .domain-domain-table{max-width:100%;overflow-x:auto}
+.operations-lifecycle .domain-domain-table table{min-width:720px}
+.operations-lifecycle .domain-local-note{margin:0}
+.operations-roster,.operations-history{display:flex;flex-direction:column;gap:8px;padding:11px;border:1px solid #e7ebf3;border-radius:10px;background:#fafbfe}
+.operations-roster h4,.operations-history h4{display:flex;align-items:center;gap:7px;margin:0;color:#43516d;font-size:11px}
+.operations-history p{margin:0;color:#68758d;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.operations-roster input,.operations-permission input{accent-color:#796bd4}
+.operations-counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.operations-counters span{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid #e7ebf3;border-radius:9px;background:#fafbfe;color:#7b879d;font-size:9px}
+.operations-counters strong{color:#33415c;font-size:17px;font-variant-numeric:tabular-nums}
+.operations-permission{padding:10px;border:1px solid #e7ebf3;border-radius:9px;background:#fafbfe}
+.operations-permission label{display:flex;align-items:flex-start;gap:8px;color:#62708a;font-size:10px;line-height:1.5}
+@media(max-width:760px){.operations-lifecycle>header{flex-direction:column}.operations-counters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.operations-counters{grid-template-columns:minmax(0,1fr)}}
