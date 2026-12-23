@@ -96,7 +96,8 @@ test("capture visual review evidence for all module workspaces and key responsiv
    if(route!=="/login")await page.getByRole("tab",{name:"Workflows",exact:true}).click();
    const heading=route==="/login"?page.getByRole("heading",{name:"Sign in to Forma"}):page.locator("h1,h2,h3").first();
    await expect(heading).toBeVisible();
-   const fileName=`${route.replaceAll("/","")||"dashboard"}-${viewport.name}.jpg`;
+   const view=route==="/login"?"entry":"workflows";
+   const fileName=`${route.replaceAll("/","")||"dashboard"}-${view}-${viewport.name}.jpg`;
    const evidencePath=test.info().outputPath(fileName);
    await page.screenshot({path:evidencePath,type:"jpeg",quality:72,fullPage:true});
    await test.info().attach(fileName,{path:evidencePath,contentType:"image/jpeg"});
