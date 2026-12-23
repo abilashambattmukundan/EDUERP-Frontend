@@ -1,6 +1,6 @@
 import {useMemo,useState} from "react";
 import {getLocalDateInputValue} from "../../lib/date";
-import {BookOpenCheck,FlaskConical,PackageCheck,ShieldAlert,History,ClipboardCheck,FileCheck2} from "lucide-react";
+import {BookOpenCheck,FlaskConical,PackageCheck,ShieldAlert,History,ClipboardCheck,FileCheck2,AlertTriangle} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
 import {canPublishAssignment,canStartLabSession,validateDateRange,validateStockMovement} from "../../domain/acceptanceRules";
 type Props={module:EducationModule};
