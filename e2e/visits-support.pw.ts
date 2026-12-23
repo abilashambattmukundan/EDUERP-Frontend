@@ -1,6 +1,7 @@
 import {test,expect} from "@playwright/test";
+import type {Page} from "@playwright/test";
 
-async function openWorkflows(page:any,code:string){
+async function openWorkflows(page:Page,code:string){
  await page.goto("/"+code.toLowerCase());
  await page.getByRole("tab",{name:"Workflows"}).click();
 }
