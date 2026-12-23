@@ -33,18 +33,19 @@ export function FinanceOperationsWorkbench({module}:{module:EducationModule}){
  const [paymentAmount,setPaymentAmount]=useState("5000");
  const [refundReference,setRefundReference]=useState("PAY-8841");
  const [refundAmount,setRefundAmount]=useState("2500");
- const [settlementReference,setSettlementReference]=useState("PAY-8841");
- const [settlementAmount,setSettlementAmount]=useState("20000");
+ const [settlementReference,setSettlementReference]=useState("PAY-8850");
+ const [settlementAmount,setSettlementAmount]=useState("5000");
  const [feeNotice,setFeeNotice]=useState("");
  const [pay,setPay]=useState({employee:"EMP-0103",period:"2026-12",basic:"38000",allowances:"6500",deductions:"2800",paidDays:"30",periodDays:"30"});
  const [payrollRows,setPayrollRows]=useState<PayrollRow[]>(initialPayroll);
  const [payrollNotice,setPayrollNotice]=useState("");
  const numericPay={basic:Number(pay.basic),allowances:Number(pay.allowances),deductions:Number(pay.deductions),paidDays:Number(pay.paidDays),periodDays:Number(pay.periodDays)};
  const calculation=calculateProratedPayroll(numericPay);
- const validPayroll=calculation.valid&&Boolean(pay.employee.trim())&&/^\d{4}-\d{2}$/.test(pay.period)&&Number.isInteger(numericPay.paidDays)&&Number.isInteger(numericPay.periodDays);
+ const validPayroll=calculation.valid&&Boolean(pay.employee.trim())&&/^\d{4}-\d{2}$/.test(pay.period)&&Number.isInteger(numericPay.paidDays)&&Number.isInteger(numericPay.periodDays)&&Number(pay.period.slice(5,7))>=1&&Number(pay.period.slice(5,7))<=12;
 
  const postedEntries=useMemo(()=>entries.filter(entry=>entry.state!=="Draft"),[entries]);
  const balanceFor=(student:string,source:FeeEntry[]=postedEntries)=>source.filter(entry=>entry.student===student).reduce((total,entry)=>total+(entry.kind==="Charge"?entry.amount:entry.kind==="Payment"?-entry.amount:entry.amount),0);
+ const invoiceBalanceFor=(invoiceReference:string,source:FeeEntry[]=postedEntries)=>{const invoice=source.find(entry=>entry.kind==="Charge"&&entry.reference===invoiceReference);if(!invoice)return 0;const payments=source.filter(entry=>entry.kind==="Payment"&&entry.invoiceReference===invoiceReference);const paymentRefs=payments.map(entry=>entry.reference);const refunds=source.filter(entry=>entry.kind==="Refund"&&paymentRefs.includes(entry.invoiceReference)).reduce((sum,entry)=>sum+entry.amount,0);return invoice.amount-payments.reduce((sum,entry)=>sum+entry.amount,0)+refunds;};
  const feeSummary=useMemo(()=>{
   const posted=postedEntries;
   return {
@@ -65,7 +66,7 @@ export function FinanceOperationsWorkbench({module}:{module:EducationModule}){
  const addPayment=()=>{
   const amount=Number(paymentAmount);
   const invoice=entries.find(entry=>entry.kind==="Charge"&&entry.reference===paymentInvoice&&entry.student===paymentStudent&&entry.state!=="Draft");
-  const available=balanceFor(paymentStudent);
+  const available=invoice?invoiceBalanceFor(invoice.reference):0;
   if(!invoice||!Number.isFinite(amount)||amount<=0||amount>available){setFeeNotice("Choose a posted invoice for this student and enter an allocation within the outstanding balance.");return;}
   const sequence=entries.length+1;
   setEntries(current=>[{id:"F-"+String(sequence).padStart(3,"0"),student:paymentStudent,kind:"Payment",description:"Payment allocation draft",amount,reference:"PAY-DRAFT-"+sequence,invoiceReference:paymentInvoice,state:"Draft"},...current]);
@@ -85,7 +86,7 @@ export function FinanceOperationsWorkbench({module}:{module:EducationModule}){
   const entry=entries.find(item=>item.id===id);
   if(!entry)return;
   if(entry.kind==="Payment"){
-   const outstanding=balanceFor(entry.student);
+   const outstanding=invoiceBalanceFor(entry.invoiceReference);
    if(entry.amount>outstanding){setFeeNotice("This allocation exceeds the current outstanding balance. Rework the draft before posting.");return;}
   }
   if(entry.kind==="Refund"){
