@@ -32,6 +32,7 @@ const seedStudents:Student[]=[
  {id:"STU-2026-001",admissionId:"ADM-25001",name:"Asha Nair",programme:"B.Sc. Mathematics",className:"Grade 8 · A",guardian:"asha.guardian@example.test",enrolledAt:"2026-06-01",status:"Active",history:["Enrolled · 2026-06-01","Class assigned · Grade 8 · A"]},
  {id:"STU-2026-002",admissionId:"ADM-25002",name:"Rohan Das",programme:"B.Com Finance",className:"Grade 10 · B",guardian:"rohan.guardian@example.test",enrolledAt:"2026-06-01",status:"Active",history:["Enrolled · 2026-06-01","Class assigned · Grade 10 · B"]}
 ];
+let admittedStudentQueue:Student[]=[];
 const emptyRefs=():Record<DocumentLabel,string>=>({"Identity proof":"","Previous marksheet":"","Transfer certificate":"","Guardian consent":""});
 const addHistory=(items:string[],entry:string)=>[...items,entry];
 const nextApplicationId=(count:number)=>"ADM-27"+String(count+1).padStart(3,"0");
@@ -49,7 +50,7 @@ export function AdmissionsStudentLifecycleWorkbench({module}:{module:EducationMo
  const [programme,setProgramme]=useState("");
  const [campus,setCampus]=useState("North Campus");
  const [admissionNotice,setAdmissionNotice]=useState("");
- const [students,setStudents]=useState(seedStudents);
+ const [students,setStudents]=useState(()=>[...seedStudents,...admittedStudentQueue.filter(item=>!seedStudents.some(seed=>seed.id===item.id))]);
  const [selectedStudentId,setSelectedStudentId]=useState(seedStudents[0].id);
  const [targetStatus,setTargetStatus]=useState<StudentStatus>("Transferred");
  const [effectiveDate,setEffectiveDate]=useState(getLocalDateInputValue(7));
@@ -102,8 +103,10 @@ export function AdmissionsStudentLifecycleWorkbench({module}:{module:EducationMo
   }
   setAdmissions(current=>current.map(item=>item.id===selectedAdmission.id?{...item,stage:next,history:addHistory(item.history,"Moved to "+next+" · "+today)}:item));
   if(next==="Enrolled"&&!students.some(item=>item.admissionId===selectedAdmission.id)){
-   const studentId=nextStudentId(students.length);
-   setStudents(current=>[{id:studentId,admissionId:selectedAdmission.id,name:selectedAdmission.name,programme:selectedAdmission.programme,className:"Unassigned",guardian:selectedAdmission.email,enrolledAt:today,status:"Active",history:["Created from admission "+selectedAdmission.id,"Awaiting class and section allocation"]},...current]);
+   const studentId=nextStudentId(students.length+admittedStudentQueue.length);
+   const enrolledStudent:Student={id:studentId,admissionId:selectedAdmission.id,name:selectedAdmission.name,programme:selectedAdmission.programme,className:"Unassigned",guardian:selectedAdmission.email,enrolledAt:today,status:"Active",history:["Created from admission "+selectedAdmission.id,"Awaiting class and section allocation"]};
+   admittedStudentQueue=[enrolledStudent,...admittedStudentQueue.filter(item=>item.admissionId!==selectedAdmission.id)];
+   setStudents(current=>[enrolledStudent,...current.filter(item=>item.admissionId!==selectedAdmission.id)]);
    setSelectedStudentId(studentId);
   }
   setAdmissionNotice(selectedAdmission.id+" moved to "+next+" in the local preview.");
