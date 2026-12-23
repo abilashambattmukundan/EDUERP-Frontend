@@ -34,7 +34,7 @@ describe("Education ERP requirements catalogue",()=>{
     }
   });
   it("routes every role to a registered portal or an accessible module",()=>{
-    const portalRoutes=["/","/teacher","/student","/parent","/platform"];
+    const portalRoutes=["/app","/teacher","/student","/parent","/platform"];
     for(const role of roles){
       const target=roleHome[role];
       expect(target).toBeTruthy();
