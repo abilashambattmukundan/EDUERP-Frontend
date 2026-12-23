@@ -36,7 +36,7 @@ export function ModuleOperationsConsole({module,onCreate,recordCount,records=[]}
  const [actionValues,setActionValues]=useState<Record<string,string>>({});
  const [workItems,setWorkItems]=useState<WorkItem[]>([]);
  const [formMessage,setFormMessage]=useState("");
- const activeFields=useMemo(()=>activeAction===null?[]:matchingFields(module.fields,spec.actions[activeAction]),[module.fields,activeAction]);
+ const activeFields=useMemo(()=>activeAction===null?[]:matchingFields(module.fields,spec.actions[activeAction]),[module.fields,activeAction,spec.actions]);
  if(!spec)return null;
  const toggle=(item:string)=>setCompleted(current=>current.includes(item)?current.filter(x=>x!==item):[...current,item]);
  const downloadReport=(name:string)=>{
