@@ -1,6 +1,7 @@
 import {useMemo,useState} from "react";
 import {AlertTriangle,CheckCircle2,ClipboardCheck,Plus,RefreshCw,ShieldAlert,Trash2} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
+import {getLocalDateInputValue} from "../../lib/date";
 import {calculateProratedPayroll,findTimetableConflicts,validateMark,validateRefund} from "../../domain/acceptanceRules";
 
 type Props={module:EducationModule};
@@ -19,6 +20,7 @@ const seedSlots:Slot[]=[
 ];
 export function AcademicFinanceWorkbench({module}:Props){
  const code=module.code;
+ const today=getLocalDateInputValue();
  const [slots,setSlots]=useState(seedSlots);
  const [timetableState,setTimetableState]=useState<"Draft"|"Review"|"Published">("Draft");
  const [timetableOwner,setTimetableOwner]=useState("Academic Coordinator");
