@@ -29,7 +29,6 @@ const specialistWorkbenches=[
  EmployeeLifecycleWorkbench,
  AdmissionsStudentLifecycleWorkbench,
  FinanceOperationsWorkbench,
- AdmissionsLifecycleWorkbench,
  AttendanceAssessmentWorkbench,
  LearningOperationsWorkbench,
  EngagementGovernanceWorkbench,
