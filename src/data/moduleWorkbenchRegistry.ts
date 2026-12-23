@@ -1,0 +1,66 @@
+export type SpecialistWorkbenchKey =
+  | "institution-identity"
+  | "employee-lifecycle"
+  | "admissions-lifecycle"
+  | "attendance-assessment"
+  | "academic-finance"
+  | "finance-operations"
+  | "learning-operations"
+  | "engagement-governance"
+  | "academic-community"
+  | "operations-insights"
+  | "performance-compliance"
+  | "visits-engagement-support"
+  | "governance-reporting"
+  | "operations-control";
+
+export const moduleWorkbenchRegistry: Partial<Record<string, readonly SpecialistWorkbenchKey[]>> = {
+  "EDU-001": ["institution-identity"],
+  "EDU-002": ["institution-identity"],
+  "EDU-003": ["institution-identity"],
+  "EDU-004": ["institution-identity"],
+  "EDU-005": ["admissions-lifecycle"],
+  "EDU-006": ["admissions-lifecycle"],
+  "EDU-007": ["attendance-assessment"],
+  "EDU-008": ["employee-lifecycle"],
+  "EDU-009": ["employee-lifecycle"],
+  "EDU-010": ["institution-identity"],
+  "EDU-011": ["academic-finance"],
+  "EDU-012": ["attendance-assessment"],
+  "EDU-013": ["attendance-assessment"],
+  "EDU-014": ["attendance-assessment"],
+  "EDU-015": ["attendance-assessment"],
+  "EDU-016": ["learning-operations"],
+  "EDU-017": ["learning-operations"],
+  "EDU-018": ["learning-operations"],
+  "EDU-019": ["finance-operations"],
+  "EDU-020": ["finance-operations"],
+  "EDU-021": ["engagement-governance"],
+  "EDU-022": ["engagement-governance"],
+  "EDU-023": ["engagement-governance"],
+  "EDU-024": ["engagement-governance"],
+  "EDU-025": ["engagement-governance"],
+  "EDU-026": ["academic-community"],
+  "EDU-027": ["academic-community"],
+  "EDU-028": ["academic-community"],
+  "EDU-029": ["academic-community"],
+  "EDU-030": ["academic-community"],
+  "EDU-031": ["operations-insights"],
+  "EDU-032": ["operations-insights"],
+  "EDU-033": ["operations-insights"],
+  "EDU-034": ["operations-insights"],
+  "EDU-035": ["operations-insights"],
+  "EDU-036": ["performance-compliance", "operations-control"],
+  "EDU-037": ["performance-compliance"],
+  "EDU-038": ["performance-compliance"],
+  "EDU-039": ["performance-compliance"],
+  "EDU-040": ["performance-compliance"],
+  "EDU-041": ["visits-engagement-support"],
+  "EDU-042": ["visits-engagement-support"],
+  "EDU-043": ["visits-engagement-support"],
+  "EDU-044": ["visits-engagement-support"],
+};
+
+export function moduleHasWorkbench(moduleCode: string, workbench: SpecialistWorkbenchKey): boolean {
+  return moduleWorkbenchRegistry[moduleCode]?.includes(workbench) ?? false;
+}

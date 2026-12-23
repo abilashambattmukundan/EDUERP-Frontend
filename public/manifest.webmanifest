@@ -1,0 +1,13 @@
+{
+  "id": "/",
+  "name": "Forma Education OS",
+  "short_name": "Forma ERP",
+  "description": "A unified education operations workspace.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#edf1fc",
+  "theme_color": "#27345f",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

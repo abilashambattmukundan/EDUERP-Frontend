@@ -1,0 +1,4 @@
+import {ArrowDownRight,ArrowUpRight,MoreHorizontal} from "lucide-react";
+import type {metrics} from "../../data/dashboard";
+type Props={item:typeof metrics[number];index:number};
+export function MetricCard({item,index}:Props){const positive=item.label!=="Open approvals";return <article className={`metric-card metric-${item.color} float-in delay-${index}`}><div className="metric-top"><span>{item.label}</span><button aria-label={`More about ${item.label}`}><MoreHorizontal size={18}/></button></div><div className="metric-value-row"><strong>{item.value}</strong><span className={positive?"metric-change positive":"metric-change warning"}>{positive?<ArrowUpRight size={13}/>:<ArrowDownRight size={13}/>} {item.change}</span></div><div className="metric-bottom"><small>{item.note}</small><svg viewBox="0 0 126 32" preserveAspectRatio="none"><polyline points={item.points}/></svg></div><span className="metric-glow"/></article>}

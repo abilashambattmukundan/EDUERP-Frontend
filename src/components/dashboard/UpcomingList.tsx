@@ -1,0 +1,5 @@
+import {ArrowUpRight,CalendarClock} from "lucide-react";
+import {upcoming} from "../../data/dashboard";
+import {StatusBadge} from "../ui/StatusBadge";
+type Props={onOpenCalendar:()=>void};
+export function UpcomingList({onOpenCalendar}:Props){return <section className="panel upcoming-panel"><div className="panel-heading"><div><h3>Coming up</h3><p>Stay ahead of your schedule</p></div><button className="icon-link" aria-label="Open calendar" onClick={onOpenCalendar}><CalendarClock size={17}/></button></div><div className="upcoming-list">{upcoming.map((item)=><div className="upcoming-item" key={item.title}><div className={`date-tile date-${item.color}`}><strong>{item.day}</strong><small>{item.month}</small></div><div className="upcoming-copy"><strong>{item.title}</strong><span>{item.meta}</span></div><StatusBadge tone={item.color==="amber"?"warning":item.color==="mint"?"success":"info"}>{item.tag}</StatusBadge></div>)}</div><button className="upcoming-footer" onClick={onOpenCalendar}>Open calendar <ArrowUpRight size={14}/></button></section>}
