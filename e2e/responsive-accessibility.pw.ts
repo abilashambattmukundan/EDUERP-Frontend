@@ -207,3 +207,20 @@ test("module section tabs support arrow, Home and End keyboard navigation",async
  await expect(overview).toBeFocused();
  await expect(overview).toHaveAttribute("aria-selected","true");
 });
+
+
+test("mobile workspace appearance controls keep full selected values visible",async({page})=>{
+ for(const width of [390,360,320]){
+  await page.setViewportSize({width,height:844});
+  await page.goto("/app");
+  const theme=page.getByRole("combobox",{name:"Theme"});
+  const contrast=page.getByRole("combobox",{name:"Contrast"});
+  await expect(theme).toBeVisible();
+  await expect(contrast).toBeVisible();
+  const sizes=await Promise.all([theme,contrast].map(control=>control.evaluate(element=>Math.round(element.getBoundingClientRect().width))));
+  expect(sizes[0],width+"px theme selector width").toBeGreaterThanOrEqual(width<=360?60:68);
+  expect(sizes[1],width+"px contrast selector width").toBeGreaterThanOrEqual(width<=360?70:80);
+  const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+  expect(dimensions.scroll,width+"px application shell horizontal overflow").toBeLessThanOrEqual(dimensions.client+1);
+ }
+});

@@ -530,3 +530,17 @@ html[data-theme="dark"] .workspace-text strong,html[data-theme="dark"] .profile-
  .sidebar{width:256px}
  .sidebar-collapsed{width:76px}
 }
+
+
+/* Mobile topbar: keep full Theme and Contrast values visible instead of ellipsized selects. */
+@media(max-width:430px){
+ .topbar-actions .appearance-control{flex:0 0 auto;min-width:0}
+ .topbar-actions .appearance-control select{width:70px;min-width:70px;max-width:none;padding-inline:4px;font-size:10px}
+ .topbar-actions .contrast-control select{width:82px;min-width:82px;max-width:none}
+ .topbar-actions{column-gap:5px;row-gap:5px}
+}
+@media(max-width:360px){
+ .topbar-actions .appearance-control select{width:62px;min-width:62px;font-size:9px}
+ .topbar-actions .contrast-control select{width:72px;min-width:72px;font-size:9px}
+ .topbar-left .breadcrumb>span{display:none}
+}
