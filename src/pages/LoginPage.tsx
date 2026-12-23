@@ -1,5 +1,5 @@
 import {useMemo,useState,type FormEvent} from "react";
-import {ArrowLeft,ArrowRight,Eye,EyeOff,GraduationCap,KeyRound,LockKeyhole,Mail,Search,ShieldCheck,Sparkles,Users} from "lucide-react";
+import {ArrowLeft,ArrowRight,Eye,EyeOff,GraduationCap,KeyRound,Layers3,LockKeyhole,Mail,Search,ShieldCheck,Sparkles,Users} from "lucide-react";
 import {Link,useLocation,useNavigate} from "react-router-dom";
 import {demoAccounts,DEMO_PASSWORD,findDemoAccountByEmail,saveDemoSession,type DemoAccount} from "../domain/demoAccounts";
 import {roleHome,roleLabels} from "../domain/access";
@@ -24,7 +24,7 @@ export default function LoginPage(){
   <header className="login-header"><Link to="/" className="public-brand"><span className="public-brand-mark"><GraduationCap size={22}/></span><span><strong>forma<span>.</span></strong><small>EDUCATION OS</small></span></Link><Link to="/" className="login-back-home"><ArrowLeft size={16}/> Back to home</Link></header>
   <div className="login-layout">
    <section className="login-intro"><span className="landing-eyebrow dark"><ShieldCheck size={15}/> YOUR INSTITUTION, CONNECTED</span><h1>Welcome to a more<br/><em>connected campus.</em></h1><p>Sign in with a demo identity to explore the right workspace for your role. Every persona opens a tailored experience.</p>
-    <div className="login-intro-points"><span><ShieldCheck size={17}/> 17 role-specific demo accounts</span><span><Layers3Icon/> Access to all 44 module workspaces</span><span><Sparkles size={17}/> Local demo data—no real records</span></div>
+    <div className="login-intro-points"><span><ShieldCheck size={17}/> 17 role-specific demo accounts</span><span><Layers3 size={17}/> Access to all 44 module workspaces</span><span><Sparkles size={17}/> Local demo data—no real records</span></div>
     <div className="login-demo-note"><span className="login-note-icon"><KeyRound size={19}/></span><div><strong>Demo password</strong><code>{DEMO_PASSWORD}</code><small>Use this password with any account email below.</small></div></div>
    </section>
    <section className="login-card">
@@ -51,4 +51,3 @@ export default function LoginPage(){
   <footer className="login-footer"><span>© Forma Education OS</span><span>Demo environment · Sample data only</span></footer>
  </main>;
 }
-function Layers3Icon(){return <span className="inline-layer-icon" aria-hidden="true">▱</span>}
