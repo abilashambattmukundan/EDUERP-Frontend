@@ -991,3 +991,22 @@ body{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Seg
 .learning-operations .domain-local-note{margin:0}
 @media(max-width:760px){.learning-operations>header{flex-direction:column}}
 @media(max-width:480px){.learning-rubric-row{grid-template-columns:minmax(0,1fr)}}
+
+/* Document governance and delegation */
+.document-governance,.governance-approval{display:flex;flex-direction:column;gap:14px}
+.document-governance>header,.governance-approval>header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.document-governance>header h3,.governance-approval>header h3{margin:4px 0 6px}
+.document-governance>header p,.governance-approval>header p{margin:0;max-width:760px;color:#7b879d;font-size:12px;line-height:1.55}
+.document-state{flex:0 0 auto;padding:7px 10px;border:1px solid #e4e9f2;border-radius:999px;background:#f7f8fc;color:#53617c;font-size:10px;font-weight:700}
+.document-section{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid #e7ebf3;border-radius:10px;background:#fafbfe}
+.document-section h4,.document-history h4{display:flex;align-items:center;gap:7px;margin:0;color:#43516d;font-size:11px}
+.document-chip-list{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.document-chip-list strong{width:100%;color:#43516d;font-size:10px}
+.document-chip-list span{padding:5px 8px;border:1px solid #e4e9f2;border-radius:999px;background:#fff;color:#63718a;font-size:9px}
+.document-history{display:flex;flex-direction:column;gap:7px;padding:11px;border:1px solid #e7ebf3;border-radius:10px;background:#fafbfe}
+.document-history p{margin:0;color:#68758d;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.document-governance .domain-domain-table{max-width:100%;overflow-x:auto}
+.document-governance .domain-domain-table table{min-width:760px}
+.document-governance .domain-local-note,.governance-approval .domain-local-note{margin:0}
+.governance-approval .ops-history{display:flex;flex-direction:column;gap:7px}
+@media(max-width:760px){.document-governance>header,.governance-approval>header{flex-direction:column}}
