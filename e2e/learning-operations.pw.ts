@@ -32,7 +32,7 @@ test("laboratory readiness requires all safety checks and equipment must be retu
  await workbench.getByRole("button",{name:"Validate lab readiness"}).click();
  await expect(workbench.getByRole("status")).toContainText("Lab session marked ready");
  await workbench.getByRole("button",{name:"Start session"}).click();
- await workbench.getByLabel("Equipment quantity").fill("2");
+ await workbench.getByLabel("Quantity").fill("2");
  await workbench.getByRole("button",{name:"Issue equipment"}).click();
  await expect(workbench.getByRole("status")).toContainText("Equipment issued");
  await workbench.getByRole("button",{name:"Complete practical session"}).click();
