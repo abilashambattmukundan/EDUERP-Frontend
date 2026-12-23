@@ -1669,3 +1669,38 @@ html[data-theme="dark"][data-contrast="high"] .insight-card p{color:#edf4ff}
   .topbar-actions .contrast-control select{width:68px;min-width:68px;font-size:8px}
   .topbar-left .breadcrumb>span{display:none}
 }
+
+
+/* Acceptance corrections: preserve the intended enterprise layout at tested viewports. */
+@media(min-width:1181px){
+  .app-shell{grid-template-columns:288px minmax(0,1fr)}
+  .sidebar{width:288px}
+}
+@media(max-width:1180px) and (min-width:761px){
+  .app-shell{grid-template-columns:256px minmax(0,1fr)}
+  .sidebar{width:256px}
+}
+.appearance-control{color:#536174}
+.appearance-control>span{color:#536174}
+.record-form button[type="submit"].button-primary{
+  border-color:#174ea6!important;
+  background:#174ea6!important;
+  color:#fff!important;
+}
+@media(max-width:430px){
+  .topbar-actions .appearance-control select{width:70px;min-width:70px;max-width:none;padding-inline:4px;font-size:10px}
+  .topbar-actions .contrast-control select{width:82px;min-width:82px;max-width:none;padding-inline:4px}
+}
+@media(max-width:360px){
+  .topbar-actions .appearance-control select{width:62px;min-width:62px;max-width:none;font-size:9px}
+  .topbar-actions .contrast-control select{width:72px;min-width:72px;max-width:none;font-size:9px}
+}
+@media(max-width:390px){
+  .module-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .module-stat-grid .panel{min-width:0;padding:9px 8px}
+  .module-stat-grid small{font-size:7px;letter-spacing:.2px;line-height:1.35}
+  .module-stat-grid strong{font-size:17px}
+  .module-stat-grid span{font-size:8px;line-height:1.35}
+}
+html[data-theme="dark"] .appearance-control,
+html[data-theme="dark"] .appearance-control>span{color:#c3cfdf}
