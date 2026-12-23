@@ -21,6 +21,7 @@ const DomainWorkflowWorkbench=lazy(()=>import("../components/modules/DomainWorkf
 const ModuleRequirementAuditPanel=lazy(()=>import("../components/modules/ModuleRequirementAuditPanel").then(module=>({default:module.ModuleRequirementAuditPanel})));
 const ModuleOperationsConsole=lazy(()=>import("../components/modules/ModuleOperationsConsole").then(module=>({default:module.ModuleOperationsConsole})));
 const AcademicFinanceWorkbench=lazy(()=>import("../components/modules/AcademicFinanceWorkbench").then(module=>({default:module.AcademicFinanceWorkbench})));
+const FinanceOperationsWorkbench=lazy(()=>import("../components/modules/FinanceOperationsWorkbench").then(module=>({default:module.FinanceOperationsWorkbench})));
 const GovernanceReportingWorkbench=lazy(()=>import("../components/modules/GovernanceReportingWorkbench").then(module=>({default:module.GovernanceReportingWorkbench})));
 const AdmissionsLifecycleWorkbench=lazy(()=>import("../components/modules/AdmissionsLifecycleWorkbench").then(module=>({default:module.AdmissionsLifecycleWorkbench})));
 const AttendanceAssessmentWorkbench=lazy(()=>import("../components/modules/AttendanceAssessmentWorkbench").then(module=>({default:module.AttendanceAssessmentWorkbench})));
@@ -147,6 +148,7 @@ export default function ModulePage(){
      <DomainWorkflowWorkbench module={module} onCreate={()=>setCreating(true)}/>
      {moduleHasWorkbench(module.code,"institution-identity")&&<InstitutionIdentityWorkbench module={module}/>}
      {moduleHasWorkbench(module.code,"academic-finance")&&<AcademicFinanceWorkbench module={module}/>}
+     {moduleHasWorkbench(module.code,"finance-operations")&&<FinanceOperationsWorkbench module={module}/>}
      {moduleHasWorkbench(module.code,"admissions")&&<AdmissionsLifecycleWorkbench module={module}/>}
      {moduleHasWorkbench(module.code,"attendance-assessment")&&<AttendanceAssessmentWorkbench module={module}/>}
      {moduleHasWorkbench(module.code,"learning-operations")&&<LearningOperationsWorkbench module={module}/>}
