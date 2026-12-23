@@ -276,24 +276,32 @@ test("question bank supports type and marks configuration with validated input",
 test("payroll preview recalculates prorated net pay when paid days change",async({page})=>{
  await page.goto("/edu-020");
  await openWorkflows(page);
- await page.getByLabel("Paid days").fill("15");
- await expect(page.locator(".domain-pay-summary")).toContainText("23,250");
- await page.getByLabel("Paid days").fill("31");
- await expect(page.getByRole("alert")).toContainText("Paid days cannot exceed the period");
+ const payroll=page.locator(".finance-operations");
+ await payroll.getByLabel("Paid days").fill("15");
+ await expect(payroll.locator(".domain-pay-summary")).toContainText("20,850");
+ await payroll.getByLabel("Paid days").fill("31");
+ await expect(payroll.getByRole("alert")).toContainText("Paid days cannot exceed the period");
 });
 
 test("fee workflow rejects over-allocation and accepts a valid local allocation",async({page})=>{
  await page.goto("/edu-019");
  await openWorkflows(page);
- await page.getByLabel("Payment amount (INR)").fill("9000");
- await page.getByRole("button",{name:"Allocate payment"}).click();
- await expect(page.getByRole("status")).toContainText("cannot exceed the outstanding invoice balance");
- await page.getByLabel("Payment amount (INR)").fill("2500");
- await page.getByRole("button",{name:"Allocate payment"}).click();
- await expect(page.getByRole("status")).toContainText("Payment allocation prepared locally");
- await page.getByLabel("Refund amount (INR)").fill("1500");
- await page.getByRole("button",{name:"Validate refund request"}).click();
- await expect(page.getByRole("status")).toContainText("Refund request validated in local preview");
+ const fees=page.locator(".finance-operations");
+ await fees.getByLabel("Allocation amount (INR)").fill("13000");
+ await fees.getByRole("button",{name:"Prepare allocation draft"}).click();
+ await expect(fees.getByRole("status")).toContainText("outstanding balance");
+ await fees.getByLabel("Allocation amount (INR)").fill("2500");
+ await fees.getByRole("button",{name:"Prepare allocation draft"}).click();
+ const payment=fees.locator("tbody tr").filter({hasText:"PAY-DRAFT-5"});
+ await expect(payment).toContainText("Draft");
+ await payment.getByRole("button",{name:"Review / post"}).click();
+ await expect(payment).toContainText("Posted");
+ await fees.getByLabel("Refund amount (INR)").fill("1500");
+ await fees.getByRole("button",{name:"Prepare refund draft"}).click();
+ const refund=fees.locator("tbody tr").filter({hasText:"REF-DRAFT-6"});
+ await expect(refund).toContainText("Draft");
+ await refund.getByRole("button",{name:"Review / post"}).click();
+ await expect(refund).toContainText("Posted");
 });
 
 test("document signing and notification retry controls preserve explicit local status",async({page})=>{
