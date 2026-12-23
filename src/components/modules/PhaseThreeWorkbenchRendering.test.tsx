@@ -75,7 +75,7 @@ describe("Phase 3 specialist workbench rendering",()=>{
   expect(feeMarkup).toContain("Settlement reconciliation");
   expect(feeMarkup).toContain("Fee transaction register");
   expect(feeMarkup).toContain("OUTSTANDING");
-  const payrollMarkup=renderToStaticMarkup(createElement(FinanceOperationsWorkbench,{module:payroll!}));
+  const payrollMarkup=renderToStaticMarkup(createElement(FinanceOperationsWorkbench,{module:payroll!})).replace(/&amp;/g,"&");
   expect(payrollMarkup).toContain("Payroll calculation & review batch");
   expect(payrollMarkup).toContain("Payroll review register");
   expect(payrollMarkup).toContain("Export review CSV");
