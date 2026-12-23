@@ -1,7 +1,7 @@
 # Manual accessibility and visual review record
 
 **Repository:** `abilashkannan155/EDUERP-Frontend`  
-**Branch:** `feat/glassmorphism-education-erp-ui`  
+**Branch:** `feat/international-premium-ui-refresh`  
 **Purpose:** Record human checks that cannot be certified by automated CI.
 
 > Do not mark a check passed until a reviewer has operated the running application with the stated browser and assistive technology. CI, axe results and screenshots are supporting evidence only.
@@ -38,8 +38,8 @@ Use at least one supported desktop pairing (for Windows, NVDA with Chrome or Fir
 | Dialogs | Dialog name/description, focus entry, focus containment, Escape and focus restoration work | Not run | |
 | Data tables | Caption, header relationships, sort state and row actions are understandable | Not run | |
 | Dynamic feedback | Create/edit/approval/evidence/report status changes are announced without moving focus unexpectedly | Not run | |
-| Authentication | Sign-in errors, recovery preview and MFA-step feedback are announced | Not run | |
-| Identity/session | MFA setup and session status changes have useful announcements | Not run | |
+| Authentication | Sign-in validation, password-visibility control, recovery preview, role-account selection and demo-only boundary are announced | Not run | |
+| Identity/session | Local identity/session preview state in EDU-003 is announced and clearly marked as demo-only | Not run | |
 | Investigation | Evidence review state, case ownership/state and activity updates are announced | Not run | |
 | Approval | Selected request, delegate, decision reason and resulting state are understandable | Not run | |
 | Reporting | Date validation, report preview and export/download feedback are announced | Not run | |

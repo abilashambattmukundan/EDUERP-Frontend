@@ -2,7 +2,7 @@
 
 **Review date:** 23 December 2026  
 **Repository:** `abilashkannan155/EDUERP-Frontend`  
-**Branch:** `feat/glassmorphism-education-erp-ui`  
+**Branch:** `feat/international-premium-ui-refresh`  
 **Purpose:** Track automated evidence separately from human acceptance and backend integration.
 
 ## Status rules
@@ -21,11 +21,12 @@
 | TypeScript | Strict TypeScript check on current commit | Pending current-head CI |
 | ESLint | No blocking lint errors on current commit | Pending current-head CI |
 | Dependency security | High-severity audit gate passes | Pending current-head CI |
-| Browser behaviour | All module sections, CRUD previews, keyboard flows and responsive states | Pending current-head CI |
+| Public entry and role coverage | Homepage, login, directory of all 17 demo identities, role landing route and sign-out for every identity | Pending current-head CI |
+| Browser behaviour | All 44 module routes and sections, CRUD previews, keyboard flows and responsive states | Pending current-head CI |
 | Automated accessibility | axe WCAG 2.1 A/AA scans for route, section and dialog states | Existing baseline coverage; new states pending current-head CI |
 | Manual screen-reader | NVDA with Chrome/Firefox and VoiceOver with Safari; exact versions and reviewer recorded | **Pending human reviewer** |
 | Manual keyboard-only | Shell, tabs, command palette, notification drawer, all forms/drawers and focus restoration | **Pending human reviewer** |
-| Human visual review | Every module, actual content density, empty/error/success states and target widths | **Pending human reviewer** |
+| Human visual review | Public homepage, all 17 role landings, every module at 390px/820px/1440px, representative specialist states, empty/error/success states | **Pending human reviewer** |
 | Theme review | Light/dark/system preference, high-contrast preference and forced-colour behaviour | Implemented in the gap-closure pass; automated and human visual review pending on the new commit |
 | Backend contract | Correct backend repo, versioned OpenAPI and auth/scope model | **Blocked: backend source/contract not available in connected repos** |
 | End-to-end backend | Persisted reads/writes, auth, tenant scope, audit and integrations | **Blocked until backend contract is available** |
