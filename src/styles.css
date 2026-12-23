@@ -970,3 +970,24 @@ body{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Seg
 .academic-question-bank>label{display:flex;flex-direction:column;gap:5px;color:#65728a;font-size:10px}
 .academic-assessment input[type=checkbox]{accent-color:#796bd4}
 @media(max-width:760px){.academic-assessment>header{flex-direction:column}}
+
+/* Learning delivery, lab safety and inventory governance */
+.learning-operations{display:flex;flex-direction:column;gap:14px}
+.learning-operations>header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.learning-operations>header h3{margin:4px 0 6px}
+.learning-operations>header p{margin:0;max-width:760px;color:#7b879d;font-size:12px;line-height:1.55}
+.learning-state{flex:0 0 auto;padding:7px 10px;border:1px solid #e4e9f2;border-radius:999px;background:#f7f8fc;color:#53617c;font-size:10px;font-weight:700}
+.learning-register,.learning-history{display:flex;flex-direction:column;gap:9px;padding:12px;border:1px solid #e7ebf3;border-radius:10px;background:#fafbfe}
+.learning-register h4{display:flex;align-items:center;gap:7px;margin:0;color:#43516d;font-size:11px}
+.learning-register>label{display:flex;align-items:flex-start;gap:8px;color:#62708a;font-size:10px;line-height:1.5}
+.learning-register input[type=checkbox]{margin-top:2px;accent-color:#796bd4}
+.learning-rubric-row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:end}
+.learning-rubric-row label{display:flex;min-width:0;flex-direction:column;gap:5px;color:#62708a;font-size:10px}
+.learning-wide{grid-column:1/-1}
+.learning-history p{margin:0;color:#68758d;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.learning-alert{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #ecd7b1;border-radius:8px;background:#fff9ef;color:#895f20;font-size:10px}
+.learning-operations .domain-domain-table{max-width:100%;overflow-x:auto}
+.learning-operations .domain-domain-table table{min-width:700px}
+.learning-operations .domain-local-note{margin:0}
+@media(max-width:760px){.learning-operations>header{flex-direction:column}}
+@media(max-width:480px){.learning-rubric-row{grid-template-columns:minmax(0,1fr)}}
