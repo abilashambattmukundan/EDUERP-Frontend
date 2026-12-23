@@ -534,7 +534,7 @@ test("backup policy requires encryption, offsite copy, manifest and independent 
 
 test("dashboard uses the current date and a time-appropriate greeting without inventing live metrics",async({page})=>{
  await page.clock.install({time:new Date(2026,11,23,9,0,0)});
- await page.goto("/");
+ await page.goto("/app");
  const welcome=page.locator(".welcome-kicker");
  await expect(welcome).toContainText("WEDNESDAY, 23 DECEMBER 2026");
  await expect(welcome).toContainText("GOOD MORNING");
