@@ -1,7 +1,7 @@
 # EDUERP Backend Integration Contract Register
 
 **Status:** Contract-planning baseline; no backend implementation or OpenAPI contract has been verified.
-**Frontend branch:** `feat/glassmorphism-education-erp-ui`
+**Frontend branch:** `feat/international-premium-ui-refresh`
 **SRS baseline:** EDU-SRS-001 v1.0; FR-COM-001 through FR-COM-010.
 **Last reviewed:** 2026-12-23
 

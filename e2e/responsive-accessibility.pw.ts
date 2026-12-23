@@ -37,7 +37,7 @@ test("authentication and all 44 module workspaces expose no serious WCAG A/AA ax
  const tags=["wcag2a","wcag2aa","wcag21a","wcag21aa"];
  await page.goto("/auth");
  const authResults=await new AxeBuilder({page}).withTags(tags).analyze();
- expect(authResults.violations.map(item=>({id:item.id,impact:item.impact,nodes:item.nodes.length})), "authentication screen WCAG violations").toEqual([]);
+ expect(authResults.violations.map(item=>({id:item.id,impact:item.impact,nodes:item.nodes.map(node=>({target:node.target,html:node.html,summary:node.failureSummary}))})), "authentication screen WCAG violations").toEqual([]);
  for(const module of modules){
   await page.goto(`/${module.id}`);
   const results=await new AxeBuilder({page}).withTags(tags).analyze();

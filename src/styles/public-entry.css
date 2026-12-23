@@ -311,3 +311,43 @@ html[data-theme="dark"] .login-page :is(.login-input input::placeholder,.demo-se
 /* WCAG AA: the login section divider must remain legible on the light card. */
 .login-page .login-divider{color:#566987;font-size:10px;letter-spacing:.9px}
 html[data-theme="dark"] .login-page .login-divider{color:#c0cee4}
+
+
+/* WCAG AA: make every small login and public-entry label meet readable contrast. */
+.login-page :is(
+ .login-card-kicker,
+ .login-card-heading p,
+ .login-demo-note small,
+ .demo-directory-heading small,
+ .demo-directory-heading button,
+ .demo-account-copy small,
+ .demo-empty,
+ .login-boundary,
+ .login-footer,
+ .login-back-home,
+ .login-intro>p,
+ .public-brand small,
+ .login-recovery
+){color:#536078!important}
+.login-page .demo-account-copy span{color:#4f5bb7!important}
+.login-page .login-divider{color:#4f6079!important}
+.login-page :is(.login-input input::placeholder,.demo-search input::placeholder){color:#536078!important}
+html[data-theme="dark"] .login-page :is(
+ .login-card-kicker,
+ .login-card-heading p,
+ .login-demo-note small,
+ .demo-directory-heading small,
+ .demo-directory-heading button,
+ .demo-account-copy small,
+ .demo-empty,
+ .login-boundary,
+ .login-footer,
+ .login-back-home,
+ .login-intro>p,
+ .public-brand small,
+ .login-recovery,
+ .login-divider,
+ .login-input input::placeholder,
+ .demo-search input::placeholder
+){color:#c0cee4!important}
+html[data-theme="dark"] .login-page .demo-account-copy span{color:#c6cafa!important}
