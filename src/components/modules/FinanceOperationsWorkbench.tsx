@@ -53,7 +53,7 @@ export function FinanceOperationsWorkbench({module}:{module:EducationModule}){
    refunded:posted.filter(entry=>entry.kind==="Refund").reduce((sum,entry)=>sum+entry.amount,0),
    outstanding:students.reduce((sum,student)=>sum+posted.filter(entry=>entry.student===student).reduce((balance,entry)=>balance+(entry.kind==="Charge"?entry.amount:entry.kind==="Payment"?-entry.amount:entry.amount),0),0)
   };
- },[postedEntries,balanceFor]);
+ },[postedEntries]);
 
  const addCharge=()=>{
   const amount=Number(chargeAmount);
