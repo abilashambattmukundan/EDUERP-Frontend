@@ -121,7 +121,7 @@ export function VisitsEngagementSupportWorkbench({module}:Props){
  };
 
  const activateSupport=()=>{
-  if(!canActivateStudentSupport(student,concern,owner,plan,review,today,consent)||!Number.isFinite(Number(baseline))||!Number.isFinite(Number(target))||Number(baseline)<0||Number(target)>100||Number(target)<=Number(baseline)||supportTasks.length===0){setNotice("Support plan needs student, concern, owner, actionable plan, consent, valid review date, achievable progress target and follow-up tasks.");return;}
+  if(!canActivateStudentSupport(student,concern,owner,plan,review,today,consent)||!Number.isFinite(Number(baseline))||!Number.isFinite(Number(target))||Number(baseline)<0||Number(baseline)>100||Number(target)>100||Number(target)<=Number(baseline)||supportTasks.length===0){setNotice("Support plan needs student, concern, owner, actionable plan, consent, valid review date, achievable progress target and follow-up tasks.");return;}
   setSupportState("Active");setProgressLog(current=>["Support plan activated · "+today,...current]);setNotice("Support plan activated locally.");
  };
  const addProgress=()=>{
