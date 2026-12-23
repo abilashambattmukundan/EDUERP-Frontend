@@ -188,3 +188,22 @@ test("module summary metrics remain compact and within small mobile widths",asyn
   expect(dimensions.scroll,width+"px summary metrics horizontal overflow").toBeLessThanOrEqual(dimensions.client+1);
  }
 });
+
+test("module section tabs support arrow, Home and End keyboard navigation",async({page})=>{
+ const module=modules[0];
+ await page.goto(`/${module.id}`);
+ const tabs=page.getByRole("tablist",{name:module.name+" sections"});
+ const overview=tabs.getByRole("tab",{name:"Overview",exact:true});
+ const workflows=tabs.getByRole("tab",{name:"Workflows",exact:true});
+ const requirements=tabs.getByRole("tab",{name:"Requirements",exact:true});
+ await overview.focus();
+ await page.keyboard.press("ArrowRight");
+ await expect(workflows).toBeFocused();
+ await expect(workflows).toHaveAttribute("aria-selected","true");
+ await page.keyboard.press("End");
+ await expect(requirements).toBeFocused();
+ await expect(requirements).toHaveAttribute("aria-selected","true");
+ await page.keyboard.press("Home");
+ await expect(overview).toBeFocused();
+ await expect(overview).toHaveAttribute("aria-selected","true");
+});
