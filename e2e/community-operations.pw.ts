@@ -57,6 +57,7 @@ test("alumni outreach and mentoring require separate consent and support withdra
 test("grievance resolution requires evidence, reviewer and supports a documented appeal",async({page})=>{
  await openWorkflows(page,"EDU-029");
  const workbench=page.locator(".community-operations");
+ await workbench.getByLabel("Investigation / outcome note").fill("Initial triage note: transport inspection records and student statements require review.");
  await workbench.getByRole("button",{name:"Start investigation"}).click();
  await expect(workbench.getByRole("status")).toContainText("moved to restricted investigation");
  await workbench.getByLabel("Evidence title").fill("Transport inspection report");
