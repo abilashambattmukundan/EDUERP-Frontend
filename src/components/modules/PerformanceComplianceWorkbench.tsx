@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {ClipboardCheck,ChartNoAxesCombined,TrendingUp,GraduationCap,HeartPulse,History,ShieldCheck,AlertTriangle} from "lucide-react";
+import {ClipboardCheck,ChartNoAxesCombined,TrendingUp,GraduationCap,HeartPulse,History,ShieldCheck} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
 import {canCloseAuditFinding,canPrepareEducationAnalytics,canUpdateStudentDevelopment,canSubmitTeacherEvaluation,canStartPhysicalEducationSession,validateDateRange} from "../../domain/acceptanceRules";
 type Props={module:EducationModule};
