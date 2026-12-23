@@ -38,7 +38,7 @@ test("capture visual review evidence for all module workspaces and key responsiv
   expect(geometry.firstLink.width).toBeGreaterThan(200);
   expect(geometry.firstLinkText.width).toBeGreaterThan(30);
   await expect(page.locator(".sidebar .brand-copy strong")).toHaveText("forma.");
-  await expect(page.locator(".sidebar .nav-label").first()).toHaveText("WORKSPACE");
+  await expect(page.locator(".sidebar .nav-label").first()).toHaveText("Workspace");
   await expect(page.locator(".sidebar .nav-link span").first()).toHaveText("Overview");
  };
  for(const module of modules){
