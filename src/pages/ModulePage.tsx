@@ -5,25 +5,6 @@ import {modules} from "../data/modules";
 import {roleLabels} from "../domain/access";
 import type {ShellContext} from "../components/layout/AppShell";
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import {SectionHeading} from "../components/ui/SectionHeading";
 import {Button} from "../components/ui/Button";
 import {StatusBadge} from "../components/ui/StatusBadge";
@@ -128,7 +109,7 @@ export default function ModulePage(){
   event.preventDefault();
   const next=moduleSections[nextIndex];
   if(!next)return;
-  setActiveSection(next.id);
+  openSection(next.id);
   window.requestAnimationFrame(()=>document.getElementById("module-section-tab-"+next.id)?.focus());
  };
  if(!module)return <div className="panel"><h2>Workspace route not found</h2><p>Choose a module from the navigation.</p></div>;
@@ -160,7 +141,8 @@ export default function ModulePage(){
     {visitedSections.has("overview")&&<Suspense fallback={<ModuleChunkFallback label="Loading overview"/>}>
      <ModuleWorkspacePanel module={module} onCreate={()=>setCreating(true)}/>
     </Suspense>}
-   <section hidden={activeSection!=="workflows"} id="module-section-panel-workflows" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-workflows" tabIndex={0}>
+   </section>
+   <section hidden={activeSection!=="workflows" id="module-section-panel-workflows" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-workflows" tabIndex={0}>
     {visitedSections.has("workflows")&&<Suspense fallback={<ModuleChunkFallback label="Loading workflow tools"/>}>
      <DomainWorkflowWorkbench module={module} onCreate={()=>setCreating(true)}/>
      {moduleHasWorkbench(module.code,"institution-identity")&&<InstitutionIdentityWorkbench module={module}/>}
@@ -178,11 +160,13 @@ export default function ModulePage(){
      {module.code==="EDU-025"&&<ApprovalQueueDemo onDecision={(request,decision,reason)=>recordAudit({actor:roleLabels[role],action:decision+" demo approval: "+reason,module:"Approval & Workflow Engine",reference:request.id})}/>}
      {module.code==="EDU-036"&&<AuditTimeline events={auditEvents}/>}
     </Suspense>}
-   <section hidden={activeSection!=="actions"} id="module-section-panel-actions" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-actions" tabIndex={0}>
+   </section>
+   <section hidden={activeSection!=="actions" id="module-section-panel-actions" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-actions" tabIndex={0}>
     {visitedSections.has("actions")&&<Suspense fallback={<ModuleChunkFallback label="Loading module actions"/>}>
      <ModuleOperationsConsole module={module} recordCount={records.length} records={visible.map(record=>record.values)} onCreate={()=>setCreating(true)}/>
     </Suspense>}
-   </section>  <section hidden={activeSection!=="records"} id="module-section-panel-records" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-records" tabIndex={0}>
+   </section>
+   <section hidden={activeSection!=="records"} id="module-section-panel-records" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-records" tabIndex={0}>
    <div className="module-records-heading"><div><span className="eyebrow">RECORD REGISTER · {module.code}</span><h3>{module.name} records</h3><p>Search, filter, sort, review and maintain local demo records for this module.</p></div><span className="module-record-count">{visible.length} visible</span></div>
   {settingsOpen&&<section className="panel table-settings"><div><div><span className="eyebrow">TABLE PREFERENCES</span><h3>Visible columns</h3><p>Choose which fields appear in this table. Export includes all fields.</p></div><button className="icon-button" onClick={()=>setSettingsOpen(false)} aria-label="Close table settings"><X size={17}/></button></div><div className="column-options">{module.fields.map(field=><label key={field.name}><input type="checkbox" checked={!hiddenFields.includes(field.name)} onChange={event=>setHiddenFields(current=>event.target.checked?current.filter(name=>name!==field.name):[...current,field.name])}/>{field.label}</label>)}</div><button className="text-link" onClick={()=>setHiddenFields([])}>Restore all columns</button></section>}
   <div className="panel data-panel">
@@ -196,7 +180,8 @@ export default function ModulePage(){
     {visitedSections.has("requirements")&&<Suspense fallback={<ModuleChunkFallback label="Loading requirements"/>}>
      <ModuleRequirementAuditPanel module={module}/>
     </Suspense>}
-   </section>  {viewing&&<Suspense fallback={<ModuleChunkFallback label="Loading record details"/>}>
+   </section>
+   {viewing&&<Suspense fallback={<ModuleChunkFallback label="Loading record details"/>}>
    <RecordDetailPanel module={module} record={viewing} onClose={()=>setViewing(null)} onEdit={()=>{setEditing(viewing);setViewing(null)}}/>
   </Suspense>}
   {(creating||editing)&&<Suspense fallback={<ModuleChunkFallback label="Loading record form"/>}>
