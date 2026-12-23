@@ -72,10 +72,9 @@ test("student support plan requires consent, tracked follow-ups and a recorded o
  await workbench.getByLabel("Progress note").fill("Student attended the mentoring check-in and submitted the pending assignment.");
  await workbench.getByRole("button",{name:"Record progress"}).click();
  await expect(workbench.getByRole("status")).toContainText("Progress update recorded");
- await workbench.getByLabel("Mentor check-in · SUPPORT-03 · due "+workbench.locator("label").first()).count().catch(()=>0);
  await workbench.getByLabel("Outcome / closure summary").fill("Attendance improved and all assigned academic follow-ups were completed.");
  await workbench.getByRole("button",{name:"Close support plan"}).click();
- await expect(workbench.getByRole("status")).toContainText("Complete or reassign outstanding follow-up tasks");
+ await expect(workbench.getByRole("status")).toContainText("Close only after all support tasks are completed");
  await workbench.getByLabel(/Mentor check-in/).check();
  await workbench.getByLabel(/Assignment completion review/).check();
  await workbench.getByRole("button",{name:"Close support plan"}).click();
