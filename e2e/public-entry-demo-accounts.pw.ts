@@ -1,5 +1,6 @@
 import {test,expect} from "@playwright/test";
 import {demoAccounts} from "../src/domain/demoAccounts";
+import {roleHome,roleLabels} from "../src/domain/access";
 
 test("public homepage presents the product and links to the demo login",async({page})=>{
  await page.goto("/");
@@ -13,10 +14,12 @@ test("public homepage presents the product and links to the demo login",async({p
 
 test("demo account directory contains one selectable identity for every product role",async({page})=>{
  await page.goto("/login");
- await expect(page.locator(".demo-account")).toHaveCount(17);
+ await expect(page.locator(".demo-account")).toHaveCount(demoAccounts.length);
  for(const account of demoAccounts){
-  await expect(page.getByRole("button",{name:"Enter demo as "+account.role.replaceAll("-"," "),exact:false})).toHaveCount(0).catch(()=>{});
-  await expect(page.locator(".demo-account-copy").filter({hasText:account.displayName})).toContainText(account.email);
+  const card=page.locator(".demo-account").filter({hasText:account.displayName});
+  await expect(card).toContainText(roleLabels[account.role]);
+  await expect(card).toContainText(account.email);
+  await expect(card.getByRole("button",{name:"Enter demo as "+roleLabels[account.role]})).toBeVisible();
  }
 });
 
@@ -24,21 +27,10 @@ test("every demo identity opens its matching role home and can sign out",async({
  test.setTimeout(120000);
  for(const account of demoAccounts){
   await page.goto("/login");
-  await page.getByRole("button",{name:"Enter demo as "+(
-   account.role==="parent"?"Parent / Guardian":
-   account.role==="hod"?"Department Head":
-   account.role==="hr-officer"?"HR Officer":
-   account.role==="exam-controller"?"Examination Controller":
-   account.role==="finance-officer"?"Finance Officer":
-   account.role==="transport-officer"?"Transport Officer":
-   account.role==="lab-manager"?"Lab Manager":
-   account.role==="store-manager"?"Store Manager":
-   account.role==="security-admin"?"Security Administrator":
-   account.role.split("-").map(word=>word[0].toUpperCase()+word.slice(1)).join(" ")
-  )}).click();
-  await expect(page).toHaveURL(new RegExp(account.role==="teacher"?"\\/teacher$":account.role==="student"?"\\/student$":account.role==="parent"?"\\/parent$":account.role==="platform-owner"?"\\/platform$":account.role==="finance-officer"?"\\/edu-019$":account.role==="hr-officer"?"\\/edu-009$":account.role==="exam-controller"?"\\/edu-014$":account.role==="librarian"?"\\/edu-030$":account.role==="transport-officer"?"\\/edu-031$":account.role==="lab-manager"?"\\/edu-017$":account.role==="store-manager"?"\\/edu-018$":account.role==="auditor"||account.role==="security-admin"?"\\/edu-036$":"\\/app$"));
+  await page.getByRole("button",{name:"Enter demo as "+roleLabels[account.role]}).click();
+  await expect(page).toHaveURL(new RegExp(roleHome[account.role].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"$"));
   await expect(page.locator(".profile-copy strong")).toHaveText(account.displayName);
-  await page.getByRole("button",{name:"Sign out of demo account"}).click();
+  await page.getByRole("button",{name:"Sign out of demo account"}).first().click();
   await expect(page).toHaveURL(/\/login$/);
  }
 });
