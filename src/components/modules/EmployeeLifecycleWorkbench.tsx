@@ -74,7 +74,7 @@ export function EmployeeLifecycleWorkbench({module}:Props){
  const submitOnboarding=()=>{
   if(selected.status!=="Candidate"){setNotice("Only a candidate can be submitted for onboarding review.");return;}
   const verifiedDocuments=selected.evidence.filter(item=>item.verified).map(item=>item.label);
-  const onboardingValid=validateEmployeeOnboarding({employeeCode:selected.id,joiningDate:selected.joiningDate,requiredDocuments,verifiedDocuments});
+  const onboardingValid=validateEmployeeOnboarding({employeeCode:selected.id,joiningDate:selected.joiningDate,requiredDocuments:requiredEvidence,verifiedDocuments});
   if(!selected.name.trim()||!/^\S+@\S+\.\S+$/.test(selected.email)||!selected.department.trim()||!selected.designation.trim()||!onboardingValid||!allEvidence||!selected.offerAccepted||!validateDateRange(today,selected.joiningDate)){
    setNotice("Onboarding requires valid employee details, all five verified evidence references, accepted offer and a valid joining date.");return;
   }
