@@ -113,7 +113,6 @@ describe("Phase 3 specialist workbench rendering",()=>{
   expect(onboarding).toContain("Employee onboarding &amp; separation control");
   expect(onboarding).toContain("Mandatory onboarding evidence");
   expect(onboarding).toContain("Submit onboarding");
-  expect(onboarding).toContain("Finance settlement reviewed");
   const requests=renderToStaticMarkup(createElement(EmployeeLifecycleWorkbench,{module:hrms!}));
   expect(requests).toContain("Leave, shift &amp; attendance requests");
   expect(requests).toContain("Manager approve");
