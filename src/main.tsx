@@ -6,6 +6,7 @@ import App from "./App";
 import "./styles.css";
 import "./styles/premium-experience.css";
 import "./styles/public-entry.css";
+import "./styles/international-enterprise.css";
 import {registerServiceWorker} from "./lib/registerServiceWorker";
 import {applyAppearance,readContrastPreference,readThemePreference} from "./lib/theme";
 const applyInitialAppearance=()=>{
