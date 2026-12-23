@@ -10,7 +10,7 @@ import {modules} from "../../data/modules";
 import {AcademicCommunityWorkbench} from "./AcademicCommunityWorkbench";
 import {AcademicFinanceWorkbench} from "./AcademicFinanceWorkbench";
 import {FinanceOperationsWorkbench} from "./FinanceOperationsWorkbench";
-import {AdmissionsLifecycleWorkbench} from "./AdmissionsLifecycleWorkbench";
+import {EmployeeLifecycleWorkbench} from "./EmployeeLifecycleWorkbench";
 import {AdmissionsStudentLifecycleWorkbench} from "./AdmissionsStudentLifecycleWorkbench";
 import {AttendanceAssessmentWorkbench} from "./AttendanceAssessmentWorkbench";
 import {EngagementGovernanceWorkbench} from "./EngagementGovernanceWorkbench";
@@ -26,6 +26,7 @@ import {VisitsEngagementSupportWorkbench} from "./VisitsEngagementSupportWorkben
 
 const specialistWorkbenches=[
  AcademicFinanceWorkbench,
+ EmployeeLifecycleWorkbench,
  AdmissionsStudentLifecycleWorkbench,
  FinanceOperationsWorkbench,
  AdmissionsLifecycleWorkbench,
@@ -103,6 +104,23 @@ describe("Phase 3 specialist workbench rendering",()=>{
   expect(studentMarkup).toContain("durable audit");
  });
 
+ it("renders staged employee onboarding and two-level HR request review",()=>{
+  const employees=modules.find(module=>module.code==="EDU-008");
+  const hrms=modules.find(module=>module.code==="EDU-009");
+  expect(employees).toBeTruthy();
+  expect(hrms).toBeTruthy();
+  const onboarding=renderToStaticMarkup(createElement(EmployeeLifecycleWorkbench,{module:employees!}));
+  expect(onboarding).toContain("Employee onboarding &amp; separation control");
+  expect(onboarding).toContain("Mandatory onboarding evidence");
+  expect(onboarding).toContain("Submit onboarding");
+  expect(onboarding).toContain("Finance settlement reviewed");
+  const requests=renderToStaticMarkup(createElement(EmployeeLifecycleWorkbench,{module:hrms!}));
+  expect(requests).toContain("Leave, shift &amp; attendance requests");
+  expect(requests).toContain("Manager approve");
+  expect(requests).toContain("HR approve");
+  expect(requests).toContain("Close approved request");
+ });
+
  it("renders structured detail panels for every module field and supports close and edit actions",()=>{
   for(const module of modules){
    const record={id:"DEMO-"+module.code,values:Object.fromEntries(module.fields.map(field=>[field.name,"Sample "+field.label]))};
@@ -168,8 +186,8 @@ describe("Phase 3 specialist workbench rendering",()=>{
    "EDU-005":["AdmissionsStudentLifecycleWorkbench"],
    "EDU-006":["AdmissionsStudentLifecycleWorkbench"],
    "EDU-007":["AttendanceAssessmentWorkbench"],
-   "EDU-008":["AdmissionsLifecycleWorkbench"],
-   "EDU-009":["AdmissionsLifecycleWorkbench"],
+   "EDU-008":["EmployeeLifecycleWorkbench"],
+   "EDU-009":["EmployeeLifecycleWorkbench"],
    "EDU-010":["InstitutionIdentityWorkbench"],
    "EDU-013":["AttendanceAssessmentWorkbench"],
    "EDU-016":["LearningOperationsWorkbench"],
