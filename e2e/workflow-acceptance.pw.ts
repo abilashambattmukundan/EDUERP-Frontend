@@ -247,7 +247,7 @@ test("curriculum setup captures instructor, room and prerequisite fields",async(
 });
 
 
-test("timetable entry displays minute-accurate time and flags teacher and room conflicts",async({page})=>{
+test("timetable entry detects conflicts and requires independent review before publication",async({page})=>{
  await page.goto("/edu-011");
  await openWorkflows(page);
  await page.getByRole("textbox",{name:"Teacher",exact:true}).fill("Ms. Nair");
@@ -257,7 +257,19 @@ test("timetable entry displays minute-accurate time and flags teacher and room c
  await page.getByRole("button",{name:"Add timetable slot"}).click();
  await expect(page.locator(".domain-domain-table")).toContainText("09:30–10:30");
  await expect(page.locator(".domain-risk-list")).toContainText("detected draft conflicts");
- await expect(page.getByRole("status")).toContainText("Timetable draft added locally");
+ const submit=page.getByRole("button",{name:"Submit for review"});
+ await expect(submit).toBeDisabled();
+
+ const conflictingSlot=page.locator(".domain-domain-table tbody tr").filter({hasText:"09:30–10:30"});
+ await conflictingSlot.getByRole("button",{name:"Remove draft slot"}).click();
+ await expect(page.locator(".domain-risk-list")).toContainText("0 detected draft conflicts");
+ await page.getByLabel("Independent reviewer").fill("Academic Principal");
+ await page.getByLabel("Approval reason").fill("Teacher and room availability have been checked against the weekly plan.");
+ await submit.click();
+ await expect(page.getByRole("status")).toContainText("submitted for independent review");
+ await page.getByRole("button",{name:"Approve & publish"}).click();
+ await expect(page.locator(".timetable-state")).toContainText("Published");
+ await expect(page.locator(".timetable-history")).toContainText("Published by Academic Principal");
 });
 
 test("question bank supports type and marks configuration with validated input",async({page})=>{
