@@ -142,7 +142,7 @@ export default function ModulePage(){
      <ModuleWorkspacePanel module={module} onCreate={()=>setCreating(true)}/>
     </Suspense>}
    </section>
-   <section hidden={activeSection!=="workflows" id="module-section-panel-workflows" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-workflows" tabIndex={0}>
+   <section hidden={activeSection!=="workflows"} id="module-section-panel-workflows" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-workflows" tabIndex={0}>
     {visitedSections.has("workflows")&&<Suspense fallback={<ModuleChunkFallback label="Loading workflow tools"/>}>
      <DomainWorkflowWorkbench module={module} onCreate={()=>setCreating(true)}/>
      {moduleHasWorkbench(module.code,"institution-identity")&&<InstitutionIdentityWorkbench module={module}/>}
