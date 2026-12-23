@@ -376,34 +376,71 @@ test("module workflow input state is preserved while moving between sections",as
 });
 
 
-test("admissions pipeline enforces document, eligibility and offer gates before enrolment",async({page})=>{
+test("admissions completes applicant intake, evidence, eligibility, review, offer and enrolment",async({page})=>{
  await page.goto("/edu-005");
  await openWorkflows(page);
- await page.getByRole("button",{name:"Eligibility",exact:true}).click();
- await expect(page.getByRole("status")).toContainText("Complete its required identity, document, eligibility or offer acceptance checks");
- await page.getByLabel("Required documents verified").check();
- await page.getByRole("button",{name:"Eligibility",exact:true}).click();
- await page.getByLabel("Eligibility assessment passed").check();
- await page.getByRole("button",{name:"Review",exact:true}).click();
- await page.getByRole("button",{name:"Offer",exact:true}).click();
- await page.getByLabel("Offer acceptance recorded").check();
- await page.getByRole("button",{name:"Accepted",exact:true}).click();
- await page.getByRole("button",{name:"Enrolled",exact:true}).click();
- await expect(page.getByRole("status")).toContainText("moved to Enrolled in this local preview");
+ const workspace=page.locator(".admission-lifecycle");
+ await workspace.getByLabel("Applicant full name").fill("Nila Varghese");
+ await workspace.getByLabel("Applicant / guardian email").fill("nila.varghese@example.test");
+ await workspace.getByLabel("Guardian full name").fill("Maya Varghese");
+ await workspace.getByLabel("Guardian contact").fill("+91 9876543210");
+ await workspace.getByLabel("Programme applied for").fill("B.Sc. Data Science");
+ await workspace.getByLabel("Requested campus").selectOption("South Campus");
+ await workspace.getByRole("button",{name:"Create application"}).click();
+ await expect(workspace.getByRole("status")).toContainText("created in the local admissions register");
+ await workspace.getByLabel("Applicant").selectOption({label:/Nila Varghese/});
+ await workspace.getByRole("button",{name:"Move to Application"}).click();
+ await workspace.getByRole("button",{name:"Move to Documents"}).click();
+
+ for(const [index,label] of ["Identity proof","Previous marksheet","Transfer certificate","Guardian consent"].entries()){
+  await workspace.getByLabel(label).fill("DOC-NILA-"+String(index+1).padStart(2,"0"));
+  const row=workspace.locator(".admission-document").filter({hasText:label});
+  await row.getByRole("checkbox",{name:"Verified"}).check();
+ }
+ await workspace.getByRole("button",{name:"Move to Eligibility"}).click();
+ await workspace.getByLabel("Assessment score").fill("88");
+ await workspace.getByRole("button",{name:"Assess eligibility"}).click();
+ await expect(workspace.getByRole("status")).toContainText("Eligibility passed");
+ await workspace.getByRole("button",{name:"Move to Review"}).click();
+ await workspace.getByLabel("Reviewer").fill("Admissions Panel B");
+ await workspace.getByLabel("Review rationale").fill("All submitted evidence and eligibility checks were independently reviewed.");
+ await workspace.getByRole("button",{name:"Approve review"}).click();
+ await workspace.getByRole("button",{name:"Move to Offer"}).click();
+ await workspace.getByLabel("Offer expiry").fill("2027-01-31");
+ await workspace.getByRole("button",{name:"Record offer acceptance"}).click();
+ await workspace.getByRole("button",{name:"Move to Accepted"}).click();
+ await workspace.getByRole("button",{name:"Move to Enrolled"}).click();
+ await expect(workspace.getByRole("status")).toContainText("moved to Enrolled");
+ await expect(workspace.locator("tbody")).toContainText("Nila Varghese");
+
+ await page.evaluate(path=>{window.history.pushState({}, "", path);window.dispatchEvent(new PopStateEvent("popstate"));},"/edu-006");
+ await openWorkflows(page);
+ const students=page.locator(".student-lifecycle");
+ await expect(students.locator("tbody")).toContainText("Nila Varghese");
+ await expect(students.locator("tbody")).toContainText("ADM-27004");
 });
 
-test("student transfer requires both destination and reason before lifecycle change",async({page})=>{
+test("student transfer requires clearances, independent review and approved application",async({page})=>{
  await page.goto("/edu-006");
  await openWorkflows(page);
- await page.getByLabel("Proposed movement").selectOption("Transferred");
- await page.getByRole("button",{name:"Prepare lifecycle change"}).click();
- await expect(page.getByRole("status")).toContainText("a reason is required, and transfers need a destination");
- await page.getByLabel("Destination institution / class").fill("South Campus · Grade 9");
- await page.getByLabel("Reason and evidence reference").fill("Family relocation · REF-TR-2026-014");
- await page.getByRole("button",{name:"Prepare lifecycle change"}).click();
- await expect(page.getByRole("status")).toContainText("Student movement prepared locally");
- await expect(page.locator(".domain-domain-table")).toContainText("Transferred");
- await expect(page.locator(".domain-domain-table")).toContainText("South Campus · Grade 9");
+ const workspace=page.locator(".student-lifecycle");
+ await workspace.getByLabel("Requested change").selectOption("Transferred");
+ await workspace.getByLabel("Destination institution / class").fill("South Campus · Grade 9");
+ await workspace.getByLabel("Evidence reference").fill("REF-TR-2026-014");
+ await workspace.getByLabel("Reason").fill("Family relocation to the receiving campus.");
+ await workspace.getByLabel("Finance clearance").check();
+ await workspace.getByLabel("Library clearance").check();
+ await workspace.getByLabel("Guardian consent").check();
+ await workspace.getByRole("button",{name:"Submit lifecycle request"}).click();
+ await expect(workspace.getByRole("status")).toContainText("submitted for review");
+ await workspace.getByLabel("Independent reviewer").fill("Registrar B");
+ await workspace.getByLabel("Decision reason").fill("Clearances verified and receiving campus confirmed.");
+ await workspace.getByRole("button",{name:"Approve request"}).click();
+ await expect(workspace.getByRole("status")).toContainText("approved locally");
+ await workspace.getByRole("button",{name:"Apply approved change"}).click();
+ await expect(workspace.getByRole("status")).toContainText("applied to the local student register");
+ await expect(workspace.locator("tbody")).toContainText("Transferred");
+ await expect(workspace.locator("tbody")).toContainText("South Campus · Grade 9");
 });
 
 test("employee onboarding cannot pass until every mandatory evidence item is checked",async({page})=>{
