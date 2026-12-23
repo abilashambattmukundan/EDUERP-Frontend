@@ -23,7 +23,7 @@ const ModuleOperationsConsole=lazy(()=>import("../components/modules/ModuleOpera
 const AcademicFinanceWorkbench=lazy(()=>import("../components/modules/AcademicFinanceWorkbench").then(module=>({default:module.AcademicFinanceWorkbench})));
 const FinanceOperationsWorkbench=lazy(()=>import("../components/modules/FinanceOperationsWorkbench").then(module=>({default:module.FinanceOperationsWorkbench})));
 const GovernanceReportingWorkbench=lazy(()=>import("../components/modules/GovernanceReportingWorkbench").then(module=>({default:module.GovernanceReportingWorkbench})));
-const AdmissionsLifecycleWorkbench=lazy(()=>import("../components/modules/AdmissionsLifecycleWorkbench").then(module=>({default:module.AdmissionsLifecycleWorkbench})));
+const EmployeeLifecycleWorkbench=lazy(()=>import("../components/modules/EmployeeLifecycleWorkbench").then(module=>({default:module.EmployeeLifecycleWorkbench})));
 const AdmissionsStudentLifecycleWorkbench=lazy(()=>import("../components/modules/AdmissionsStudentLifecycleWorkbench").then(module=>({default:module.AdmissionsStudentLifecycleWorkbench})));
 const AttendanceAssessmentWorkbench=lazy(()=>import("../components/modules/AttendanceAssessmentWorkbench").then(module=>({default:module.AttendanceAssessmentWorkbench})));
 const LearningOperationsWorkbench=lazy(()=>import("../components/modules/LearningOperationsWorkbench").then(module=>({default:module.LearningOperationsWorkbench})));
@@ -150,7 +150,7 @@ export default function ModulePage(){
      {moduleHasWorkbench(module.code,"institution-identity")&&<InstitutionIdentityWorkbench module={module}/>}
      {moduleHasWorkbench(module.code,"academic-finance")&&<AcademicFinanceWorkbench module={module}/>}
      {moduleHasWorkbench(module.code,"finance-operations")&&<FinanceOperationsWorkbench module={module}/>}
-     {moduleHasWorkbench(module.code,"admissions")&&<AdmissionsLifecycleWorkbench module={module}/>}
+     {moduleHasWorkbench(module.code,"employee-lifecycle")&&<EmployeeLifecycleWorkbench module={module}/>}
      {moduleHasWorkbench(module.code,"admissions-lifecycle")&&<AdmissionsStudentLifecycleWorkbench module={module}/>}
      {moduleHasWorkbench(module.code,"attendance-assessment")&&<AttendanceAssessmentWorkbench module={module}/>}
      {moduleHasWorkbench(module.code,"learning-operations")&&<LearningOperationsWorkbench module={module}/>}
