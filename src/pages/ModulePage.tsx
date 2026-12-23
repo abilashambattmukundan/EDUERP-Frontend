@@ -27,6 +27,7 @@ import {OperationsControlWorkbench} from "../components/modules/OperationsContro
 import {SectionHeading} from "../components/ui/SectionHeading";
 import {Button} from "../components/ui/Button";
 import {StatusBadge} from "../components/ui/StatusBadge";
+import {downloadCsv} from "../lib/csv";
 type LocalRecord={id:string;values:Record<string,string>};
 const PAGE_SIZE=10;
 const moduleSections=[
@@ -37,7 +38,6 @@ const moduleSections=[
  {id:"requirements",label:"Requirements"}
 ] as const;
 type ModuleSection=typeof moduleSections[number]["id"];
-function csvCell(value:string){return '"'+String(value??"").replace(/"/g,'""')+'"'}
 export default function ModulePage(){
  const location=useLocation();
  const{role,auditEvents,recordAudit}=useOutletContext<ShellContext>();
@@ -109,9 +109,7 @@ export default function ModulePage(){
  const exportCsv=()=>{
   const headings=module.fields.map(field=>field.label);
   const rows=visible.map(record=>module.fields.map(field=>record.values[field.name]??""));
-  const csv=[headings,...rows].map(row=>row.map(value=>csvCell(String(value))).join(",")).join("\r\n");
-  const url=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
-  const anchor=document.createElement("a");anchor.href=url;anchor.download=module.code.toLowerCase()+"-demo-export.csv";anchor.click();URL.revokeObjectURL(url);
+  downloadCsv(module.code.toLowerCase()+"-demo-export.csv",[headings,...rows]);
  };
  const removeRecord=(record:LocalRecord)=>{
   if(!window.confirm("Delete this demo record? This only affects the current browser session."))return;
