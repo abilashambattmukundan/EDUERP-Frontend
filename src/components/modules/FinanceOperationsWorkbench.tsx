@@ -44,7 +44,6 @@ export function FinanceOperationsWorkbench({module}:{module:EducationModule}){
  const validPayroll=calculation.valid&&Boolean(pay.employee.trim())&&/^\d{4}-\d{2}$/.test(pay.period)&&Number.isInteger(numericPay.paidDays)&&Number.isInteger(numericPay.periodDays)&&Number(pay.period.slice(5,7))>=1&&Number(pay.period.slice(5,7))<=12;
 
  const postedEntries=useMemo(()=>entries.filter(entry=>entry.state!=="Draft"),[entries]);
- const balanceFor=(student:string,source:FeeEntry[]=postedEntries)=>source.filter(entry=>entry.student===student).reduce((total,entry)=>total+(entry.kind==="Charge"?entry.amount:entry.kind==="Payment"?-entry.amount:entry.amount),0);
  const invoiceBalanceFor=(invoiceReference:string,source:FeeEntry[]=postedEntries)=>{const invoice=source.find(entry=>entry.kind==="Charge"&&entry.reference===invoiceReference);if(!invoice)return 0;const payments=source.filter(entry=>entry.kind==="Payment"&&entry.invoiceReference===invoiceReference);const paymentRefs=payments.map(entry=>entry.reference);const refunds=source.filter(entry=>entry.kind==="Refund"&&paymentRefs.includes(entry.invoiceReference)).reduce((sum,entry)=>sum+entry.amount,0);return invoice.amount-payments.reduce((sum,entry)=>sum+entry.amount,0)+refunds;};
  const feeSummary=useMemo(()=>{
   const posted=postedEntries;
@@ -52,7 +51,7 @@ export function FinanceOperationsWorkbench({module}:{module:EducationModule}){
    billed:posted.filter(entry=>entry.kind==="Charge").reduce((sum,entry)=>sum+entry.amount,0),
    allocated:posted.filter(entry=>entry.kind==="Payment").reduce((sum,entry)=>sum+entry.amount,0),
    refunded:posted.filter(entry=>entry.kind==="Refund").reduce((sum,entry)=>sum+entry.amount,0),
-   outstanding:students.reduce((sum,student)=>sum+balanceFor(student,posted),0)
+   outstanding:students.reduce((sum,student)=>sum+posted.filter(entry=>entry.student===student).reduce((balance,entry)=>balance+(entry.kind==="Charge"?entry.amount:entry.kind==="Payment"?-entry.amount:entry.amount),0),0)
   };
  },[postedEntries,balanceFor]);
 
