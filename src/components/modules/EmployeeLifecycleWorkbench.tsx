@@ -74,11 +74,10 @@ export function EmployeeLifecycleWorkbench({module}:Props){
  };
  const submitOnboarding=()=>{
   if(selected.status!=="Candidate"){setNotice("Only a candidate can be submitted for onboarding review.");return;}
-  if(!selected.name.trim()||!/^\S+@\S+\.\S+$/.test(selected.email)||!selected.department.trim()||!selected.designation.trim()||!validateEmployeeOnboarding({employeeCode:selected.id,joiningDate:selected.joiningDate,requiredDocuments,evidence:[] } as never)){
-   // The authoritative local rule is applied below using the required document labels.
-  }
-  if(!allEvidence||!selected.offerAccepted||!validateDateRange(today,selected.joiningDate)){
-   setNotice("Onboarding requires all five verified evidence references, accepted offer and a valid joining date.");return;
+  const verifiedDocuments=selected.evidence.filter(item=>item.verified).map(item=>item.label);
+  const onboardingValid=validateEmployeeOnboarding({employeeCode:selected.id,joiningDate:selected.joiningDate,requiredDocuments,verifiedDocuments});
+  if(!selected.name.trim()||!/^\S+@\S+\.\S+$/.test(selected.email)||!selected.department.trim()||!selected.designation.trim()||!onboardingValid||!allEvidence||!selected.offerAccepted||!validateDateRange(today,selected.joiningDate)){
+   setNotice("Onboarding requires valid employee details, all five verified evidence references, accepted offer and a valid joining date.");return;
   }
   setEmployees(current=>current.map(item=>item.id===selected.id?{...item,status:"HR review",history:addHistory(item.history,"Submitted for HR review · "+today)}:item));
   setNotice("Onboarding packet submitted to HR review locally.");
