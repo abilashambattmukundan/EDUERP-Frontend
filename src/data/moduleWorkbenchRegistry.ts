@@ -38,7 +38,7 @@ export const moduleWorkbenchRegistry: Partial<Record<string, readonly Specialist
   "EDU-021": ["engagement-governance"],
   "EDU-022": ["engagement-governance"],
   "EDU-023": ["engagement-governance"],
-  "EDU-024": ["engagement-governance", "governance-reporting"],
+  "EDU-024": ["engagement-governance"],
   "EDU-025": ["engagement-governance"],
   "EDU-026": ["academic-community"],
   "EDU-027": ["academic-community"],
