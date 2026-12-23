@@ -42,3 +42,5 @@ jobs:
           retention-days: 14
       - name: Production build
         run: npm run build
+      - name: Verify production bundle budgets
+        run: node scripts/check-bundle-budget.mjs
