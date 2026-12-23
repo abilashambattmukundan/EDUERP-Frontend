@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {CalendarDays,ArrowLeftRight,GraduationCap,MessageSquareWarning,Library,History,FilePlus2,AlertTriangle} from "lucide-react";
+import {CalendarDays,ArrowLeftRight,GraduationCap,MessageSquareWarning,Library,History,FilePlus2,FileCheck2,AlertTriangle} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
 import {canPublishCalendarEvent,canApproveTransfer,canRecordAlumniContact,canResolveGrievance,canIssueLibraryBook,validateDateRange} from "../../domain/acceptanceRules";
 
