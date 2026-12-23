@@ -98,8 +98,8 @@ describe("Phase 3 specialist workbench rendering",()=>{
   const studentMarkup=renderToStaticMarkup(createElement(AdmissionsStudentLifecycleWorkbench,{module:students!})).replace(/&amp;/g,"&");
   expect(studentMarkup).toContain("Student profile & lifecycle requests");
   expect(studentMarkup).toContain("Required clearance checklist");
-  expect(studentMarkup).toContain("Independent reviewer");
-  expect(studentMarkup).toContain("Apply approved change");
+  expect(studentMarkup).toContain("Submit lifecycle request");
+  expect(studentMarkup).toContain("Destination institution / class");
   expect(studentMarkup).toContain("durable audit");
  });
 
