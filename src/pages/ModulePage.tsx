@@ -161,7 +161,7 @@ export default function ModulePage(){
      {module.code==="EDU-036"&&<AuditTimeline events={auditEvents}/>}
     </Suspense>}
    </section>
-   <section hidden={activeSection!=="actions" id="module-section-panel-actions" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-actions" tabIndex={0}>
+   <section hidden={activeSection!=="actions"} id="module-section-panel-actions" className="module-section-panel" role="tabpanel" aria-labelledby="module-section-tab-actions" tabIndex={0}>
     {visitedSections.has("actions")&&<Suspense fallback={<ModuleChunkFallback label="Loading module actions"/>}>
      <ModuleOperationsConsole module={module} recordCount={records.length} records={visible.map(record=>record.values)} onCreate={()=>setCreating(true)}/>
     </Suspense>}
