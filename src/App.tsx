@@ -19,7 +19,7 @@ export default function App(){
    <Route path="/student" element={<LazyPage><PortalPage/></LazyPage>}/>
    <Route path="/parent" element={<LazyPage><PortalPage/></LazyPage>}/>
    <Route path="/platform" element={<LazyPage><PortalPage/></LazyPage>}/>
-   <Route path="/edu-:moduleId" element={<LazyPage><ModulePage/></LazyPage>}/>
+   <Route path="*" element={<LazyPage><ModulePage/></LazyPage>}/>
   </Route>
  </Routes>;
 }
