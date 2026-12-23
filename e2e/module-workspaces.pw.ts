@@ -185,7 +185,7 @@ test("specialist workbenches load on first visit and retain draft state across t
  await expect.poll(()=>scriptRequests.some(url=>url.includes("DomainWorkflowWorkbench"))).toBe(true);
  await expect.poll(()=>scriptRequests.some(url=>url.includes("InstitutionIdentityWorkbench"))).toBe(true);
  expect(scriptRequests.some(url=>url.includes("AdmissionsLifecycleWorkbench"))).toBe(false);
- const institutionName=page.getByLabel("Institution name");
+ const institutionName=page.locator("#module-section-panel-workflows").getByLabel("Institution name");
  await institutionName.fill("North Campus Draft");
  await tabs.getByRole("tab",{name:"Overview",exact:true}).click();
  await tabs.getByRole("tab",{name:"Workflows",exact:true}).click();
