@@ -1,3 +1,5 @@
+// Spreadsheet programs may ignore leading control characters before formula prefixes.
+// eslint-disable-next-line no-control-regex
 const FORMULA_PREFIX = /^[\u0000-\u0020\uFEFF]*[=+\-@]/;
 
 export function encodeCsvCell(value: unknown): string {
