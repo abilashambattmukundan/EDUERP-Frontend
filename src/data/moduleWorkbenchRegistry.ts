@@ -3,6 +3,7 @@ export type SpecialistWorkbenchKey =
   | "admissions"
   | "attendance-assessment"
   | "academic-finance"
+  | "finance-operations"
   | "learning-operations"
   | "engagement-governance"
   | "academic-community"
@@ -31,8 +32,8 @@ export const moduleWorkbenchRegistry: Partial<Record<string, readonly Specialist
   "EDU-016": ["learning-operations"],
   "EDU-017": ["learning-operations"],
   "EDU-018": ["learning-operations"],
-  "EDU-019": ["academic-finance", "learning-operations"],
-  "EDU-020": ["academic-finance"],
+  "EDU-019": ["finance-operations", "learning-operations"],
+  "EDU-020": ["finance-operations"],
   "EDU-021": ["engagement-governance"],
   "EDU-022": ["engagement-governance"],
   "EDU-023": ["engagement-governance"],
