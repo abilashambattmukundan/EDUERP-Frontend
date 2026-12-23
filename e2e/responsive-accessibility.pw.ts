@@ -229,7 +229,6 @@ test("mobile workspace appearance controls keep full selected values visible",as
 test("tablet workspace header keeps every appearance and account control within the visible topbar",async({page})=>{
  await page.setViewportSize({width:820,height:1180});
  await page.goto("/student");
- const topbar=page.locator(".topbar");
  const theme=page.getByRole("combobox",{name:"Theme"});
  const contrast=page.getByRole("combobox",{name:"Contrast"});
  await expect(theme).toBeVisible();
