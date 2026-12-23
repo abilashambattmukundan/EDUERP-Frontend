@@ -87,6 +87,11 @@ test("application shell renders styled desktop navigation and functional mobile 
  await expect(page.locator(".app-shell")).toHaveCSS("display","grid");
  await expect(page.locator(".app-shell")).toHaveCSS("grid-template-columns",/264px/);
  await expect(page.locator(".sidebar")).toHaveCSS("position","sticky");
+ const desktopSidebar=page.locator("aside.sidebar");
+ await expect(desktopSidebar).not.toHaveClass(/sidebar-collapsed/);
+ await expect(desktopSidebar).toHaveCSS("width","264px");
+ await expect(desktopSidebar.locator(".brand-copy")).toBeVisible();
+ await expect(desktopSidebar.locator(".nav-label").first()).toBeVisible();
  await expect(page.locator(".topbar")).toHaveCSS("display","flex");
  await expect(page.locator(".nav-link").first()).toBeVisible();
  await page.setViewportSize({width:390,height:844});
