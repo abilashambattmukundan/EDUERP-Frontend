@@ -1,7 +1,14 @@
+import {lazy,Suspense} from "react";
 import {Route,Routes} from "react-router-dom";
 import {AppShell} from "./components/layout/AppShell";
-import DashboardPage from "./pages/DashboardPage";
-import ModulePage from "./pages/ModulePage";
-import PortalPage from "./pages/PortalPage";
-import AuthExperiencePage from "./pages/AuthExperiencePage";
-export default function App(){return <Routes><Route path="/auth" element={<AuthExperiencePage/>}/><Route element={<AppShell/>}><Route index element={<DashboardPage/>}/><Route path="teacher" element={<PortalPage/>}/><Route path="student" element={<PortalPage/>}/><Route path="parent" element={<PortalPage/>}/><Route path="platform" element={<PortalPage/>}/><Route path="*" element={<ModulePage/>}/></Route></Routes>}
+
+const DashboardPage=lazy(()=>import("./pages/DashboardPage"));
+const ModulePage=lazy(()=>import("./pages/ModulePage"));
+const PortalPage=lazy(()=>import("./pages/PortalPage"));
+const AuthExperiencePage=lazy(()=>import("./pages/AuthExperiencePage"));
+
+function RouteLoading(){return <div role="status" aria-live="polite" style={{minHeight:"40vh",display:"grid",placeItems:"center",color:"#536078",fontSize:"14px"}}>Loading workspace…</div>}
+
+function LazyPage({children}:{children:React.ReactNode}){return <Suspense fallback={<RouteLoading/>}>{children}</Suspense>}
+
+export default function App(){return <Routes><Route path="/auth" element={<LazyPage><AuthExperiencePage/></LazyPage>}/><Route element={<AppShell/>}><Route index element={<LazyPage><DashboardPage/></LazyPage>}/><Route path="teacher" element={<LazyPage><PortalPage/></LazyPage>}/><Route path="student" element={<LazyPage><PortalPage/></LazyPage>}/><Route path="parent" element={<LazyPage><PortalPage/></LazyPage>}/><Route path="platform" element={<LazyPage><PortalPage/></LazyPage>}/><Route path="*" element={<LazyPage><ModulePage/></LazyPage>}/></Route></Routes>}
