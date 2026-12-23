@@ -860,3 +860,30 @@ body{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Seg
 @media(max-width:1100px){.admission-pipeline{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:760px){.admission-columns,.student-lifecycle .admission-columns{grid-template-columns:minmax(0,1fr)}.admission-lifecycle>header{flex-direction:column}.admission-details{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.admission-pipeline{grid-template-columns:repeat(3,minmax(0,1fr))}.admission-document{grid-template-columns:minmax(0,1fr)}.admission-check{min-height:28px}.admission-clearances{grid-template-columns:minmax(0,1fr)}.admission-clearances strong{grid-column:auto}}
+
+/* Employee lifecycle and HR self-service */
+.employee-operations{display:flex;flex-direction:column;gap:14px}
+.employee-operations>header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.employee-operations>header h3{margin:4px 0 6px}
+.employee-operations>header p{margin:0;color:#7b879d;font-size:12px;line-height:1.55}
+.employee-state{flex:0 0 auto;padding:7px 10px;border:1px solid #e4e9f2;border-radius:999px;background:#f7f8fc;color:#53617c;font-size:10px}
+.employee-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+.employee-card{display:flex;min-width:0;flex-direction:column;gap:12px;padding:14px;border:1px solid #e5eaf2;border-radius:12px;background:#fff}
+.employee-card h4{margin:0;color:#34415c;font-size:13px}
+.employee-card h5{margin:0;color:#43516d;font-size:11px}
+.employee-evidence{display:flex;flex-direction:column;gap:7px}
+.employee-evidence-row{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:10px;align-items:end;padding:9px;border:1px solid #e8ecf3;border-radius:8px;background:#fafbfe}
+.employee-evidence-row>label:first-child{display:flex;min-width:0;flex-direction:column;gap:5px;color:#62708a;font-size:10px}
+.employee-evidence-row input:not([type=checkbox]){width:100%;min-width:0}
+.employee-check,.employee-offer,.employee-clearances label{display:flex;align-items:center;gap:7px;color:#62708a;font-size:10px}
+.employee-check input,.employee-offer input,.employee-clearances input{accent-color:#796bd4}
+.employee-history{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid #e9edf4;border-radius:9px;background:#fafbfe}
+.employee-history p{margin:0;color:#68758d;font-size:10px;line-height:1.5}
+.employee-balance{margin:0;color:#66738b;font-size:10px}
+.employee-clearances{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:10px;border:1px solid #e8ecf3;border-radius:9px;background:#fafbfe}
+.employee-wide{grid-column:1/-1}
+.employee-operations .domain-domain-table{max-width:100%;overflow-x:auto}
+.employee-operations .domain-domain-table table{min-width:700px}
+.employee-operations .domain-local-note{margin:0}
+@media(max-width:760px){.employee-grid{grid-template-columns:minmax(0,1fr)}.employee-operations>header{flex-direction:column}}
+@media(max-width:520px){.employee-evidence-row{grid-template-columns:minmax(0,1fr)}.employee-clearances{grid-template-columns:minmax(0,1fr)}}
