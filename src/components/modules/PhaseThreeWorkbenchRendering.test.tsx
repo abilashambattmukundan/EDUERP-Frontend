@@ -136,10 +136,10 @@ describe("Phase 3 specialist workbench rendering",()=>{
   expect(qrMarkup).toContain("Device-bound credential issuance &amp; one-time redemption");
   expect(qrMarkup).toContain("Redeem once");
   const examMarkup=renderToStaticMarkup(createElement(AttendanceAssessmentWorkbench,{module:exams!})).replace(/&amp;/g,"&");
-  expect(examMarkup).toContain("Examination setup, question bank &amp; invigilation readiness");
+  expect(examMarkup).toContain("Examination setup, question bank & invigilation readiness");
   expect(examMarkup).toContain("Candidate accommodations and accessible room ready");
   const resultMarkup=renderToStaticMarkup(createElement(AttendanceAssessmentWorkbench,{module:results!})).replace(/&amp;/g,"&");
-  expect(resultMarkup).toContain("Result submission, independent moderation &amp; publication");
+  expect(resultMarkup).toContain("Result submission, independent moderation & publication");
   expect(resultMarkup).toContain("Request revaluation");
  });
 
