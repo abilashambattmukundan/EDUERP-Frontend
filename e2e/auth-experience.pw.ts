@@ -5,14 +5,14 @@ test("manual demo sign-in rejects invalid credentials and accepts a role account
  await page.goto("/login");
  await expect(page.getByRole("heading",{name:"Sign in to Forma"})).toBeVisible();
  await page.getByLabel("Email address").fill("unknown@demo.forma.edu");
- await page.getByLabel("Password").fill("wrong-password");
+ await page.getByRole("textbox",{name:"Password",exact:true}).fill("wrong-password");
  await page.getByRole("button",{name:/Continue to workspace/}).click();
  await expect(page.getByRole("status")).toContainText("couldn't match those demo credentials");
 
  const account=demoAccounts.find(item=>item.role==="student");
  if(!account)throw new Error("Student demo account is missing");
  await page.getByLabel("Email address").fill(account.email);
- await page.getByLabel("Password").fill(DEMO_PASSWORD);
+ await page.getByRole("textbox",{name:"Password",exact:true}).fill(DEMO_PASSWORD);
  await page.getByRole("button",{name:/Continue to workspace/}).click();
  await expect(page).toHaveURL(/\/student$/);
  await expect(page.locator(".profile-copy strong")).toHaveText(account.displayName);
