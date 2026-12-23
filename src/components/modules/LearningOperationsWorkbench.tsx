@@ -1,6 +1,6 @@
 import {useMemo,useState} from "react";
 import {getLocalDateInputValue} from "../../lib/date";
-import {BookOpenCheck,FlaskConical,PackageCheck,ShieldAlert,History,ClipboardCheck,CheckCircle2,FileCheck2} from "lucide-react";
+import {BookOpenCheck,FlaskConical,PackageCheck,ShieldAlert,History,ClipboardCheck,FileCheck2} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
 import {canPublishAssignment,canStartLabSession,validateDateRange,validateStockMovement} from "../../domain/acceptanceRules";
 type Props={module:EducationModule};
@@ -50,7 +50,6 @@ export function LearningOperationsWorkbench({module}:Props){
  const [selectedRubricScore,setSelectedRubricScore]=useState("0");
  const selectedSubmissionRow=submissions.find(item=>item.id===selectedSubmission)??submissions[0];
  const rubricWeight=useMemo(()=>criteria.reduce((sum,item)=>sum+item.weight,0),[criteria]);
- const rubricScore=useMemo(()=>criteria.reduce((sum,item)=>sum+item.score,0),[criteria]);
  const pendingSubmissions=useMemo(()=>submissions.filter(item=>item.state==="Submitted"||item.state==="Under review").length,[submissions]);
  const publishAssignment=()=>{
   if(!canPublishAssignment(assignmentTitle,subject,dueDate,Number(maximum),today)||!Number.isInteger(Number(maximum))||Number(maximum)<=0||!criteria.every(item=>item.name.trim()&&Number.isInteger(item.weight)&&item.weight>=0)||rubricWeight!==100){
@@ -117,7 +116,6 @@ export function LearningOperationsWorkbench({module}:Props){
  const [deliveryNote,setDeliveryNote]=useState("");
  const [receivedQuantity,setReceivedQuantity]=useState("12");
  const [requisition,setRequisition]=useState<RequisitionState>("Draft");
- const [stockMovement,setStockMovement]=useState<"Receive"|"Issue">("Receive");
  const [movementQuantity,setMovementQuantity]=useState("2");
  const [requester,setRequester]=useState("STORE-01");
  const [department,setDepartment]=useState("Science");
@@ -144,7 +142,7 @@ export function LearningOperationsWorkbench({module}:Props){
  };
  const submitIssue=()=>{
   const amount=Number(movementQuantity);
-  if(stockMovement!=="Issue"||!requester.trim()||!department.trim()||movementReason.trim().length<8||!validateStockMovement(selectedStock.quantity,amount,"Issue")){setNotice("Stock issue needs a requester, department, reason and positive quantity within available stock.");return;}
+  if(!requester.trim()||!department.trim()||movementReason.trim().length<8||!validateStockMovement(selectedStock.quantity,amount,"Issue")){setNotice("Stock issue needs a requester, department, reason and positive quantity within available stock.");return;}
   setIssueState("Manager review");setStockHistory(current=>["Stock issue requested · "+requester+" · "+selectedStock.sku+" · "+amount,...current]);setNotice("Stock issue submitted for manager review locally.");
  };
  const decideIssue=(decision:"approve"|"reject")=>{
@@ -159,7 +157,7 @@ export function LearningOperationsWorkbench({module}:Props){
  };
 
  if(module.code==="EDU-016")return <section className="panel domain-transaction-panel learning-operations">
-  <header><div><span className="eyebrow">ASSIGNMENTS & LEARNING · LOCAL PREVIEW</span><h3><BookOpenCheck size={16}/> Assignment publishing, rubric & evaluation</h3><p>Publish a dated assignment with a weighted rubric, review each attempt, record feedback and request improvements.</p></div><strong className="learning-state">{assignmentState}</strong></header>
+  <header><div><span className="eyebrow">ASSIGNMENTS & LEARNING · LOCAL PREVIEW</span><h3><BookOpenCheck size={16}/> Assignment publishing, rubric & evaluation</h3><p>Publish a dated assignment with a weighted rubric, review each attempt, record feedback and request improvements.</p></div><strong className="learning-state">{assignmentState}</strong><span className="learning-summary">{pendingSubmissions} pending review · rubric {rubricWeight}%</span></header>
   <div className="domain-form-grid"><label>Assignment title<input value={assignmentTitle} onChange={e=>setAssignmentTitle(e.target.value)}/></label><label>Subject<input value={subject} onChange={e=>setSubject(e.target.value)}/></label><label>Due date<input type="date" value={dueDate} onChange={e=>setDueDate(e.target.value)}/></label><label>Maximum score<input type="number" min="1" value={maximum} onChange={e=>setMaximum(e.target.value)}/></label></div>
   <section className="learning-register"><h4><ClipboardCheck size={14}/> Evaluation rubric · {rubricWeight}% total</h4>{criteria.map(item=><div className="learning-rubric-row" key={item.id}><label>{item.name}<input value={item.name} onChange={e=>setCriteria(current=>current.map(row=>row.id===item.id?{...row,name:e.target.value}:row))}/></label><label>Weight %<input type="number" min="0" max="100" value={item.weight} onChange={e=>setCriteria(current=>current.map(row=>row.id===item.id?{...row,weight:Number(e.target.value)}:row))}/></label></div>)}</section>
   <div className="domain-workbench-actions"><button type="button" className="domain-primary-action" disabled={assignmentState!=="Draft"} onClick={publishAssignment}>Publish assignment</button><button type="button" className="domain-secondary-action" disabled={assignmentState!=="Published"} onClick={()=>{setAssignmentState("Closed");setAssignmentHistory(current=>["Submissions closed · "+today,...current]);setNotice("Assignment closed in local preview.");}}>Close submissions</button></div>
