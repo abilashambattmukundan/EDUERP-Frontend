@@ -137,3 +137,34 @@ test("record dialog traps keyboard focus and closes with Escape",async({page})=>
  await page.keyboard.press("Escape");
  await expect(dialog).toHaveCount(0);
 });
+
+test("record details trap keyboard focus, close with Escape and restore focus",async({page})=>{
+ const module=modules[0];
+ await page.goto(`/${module.id}`);
+ await page.getByRole("button",{name:/Create record/i}).first().click();
+ const form=page.getByRole("dialog");
+ for(const field of module.fields){
+  const control=form.locator("#field-"+field.name);
+  if(field.type==="select"&&field.options?.length)await control.selectOption({index:1});
+  else if(field.type==="email")await control.fill("demo@institution.edu");
+  else if(field.type==="date")await control.fill("2026-12-23");
+  else if(field.type==="number")await control.fill("1");
+  else await control.fill("Demo "+field.label);
+ }
+ await form.getByRole("button",{name:"Create record",exact:true}).click();
+ await form.getByRole("button",{name:"Done"}).click();
+ await page.getByRole("tab",{name:"Records"}).click();
+ const viewButton=page.getByRole("button",{name:/View record/}).first();
+ await viewButton.click();
+ const detail=page.getByRole("dialog");
+ const close=detail.getByRole("button",{name:"Close record details"});
+ await expect(detail).toBeVisible();
+ await expect(close).toBeFocused();
+ await page.keyboard.press("Shift+Tab");
+ await expect(detail.getByRole("button",{name:"Edit record"})).toBeFocused();
+ await page.keyboard.press("Tab");
+ await expect(close).toBeFocused();
+ await page.keyboard.press("Escape");
+ await expect(detail).toHaveCount(0);
+ await expect(viewButton).toBeFocused();
+});
