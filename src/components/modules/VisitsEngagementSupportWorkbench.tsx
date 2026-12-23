@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {Trophy,MapPinned,Factory,HandHeart,CheckCircle2,ClipboardCheck,History,ShieldAlert} from "lucide-react";
+import {Trophy,MapPinned,Factory,HandHeart,ClipboardCheck,History,ShieldAlert} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
 import {canPublishCompetition,canApproveEducationalVisit,canConfirmIndustryVisit,canActivateStudentSupport,validateDateRange} from "../../domain/acceptanceRules";
 type Props={module:EducationModule};
