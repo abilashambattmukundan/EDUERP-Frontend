@@ -96,7 +96,7 @@ export function EmployeeLifecycleWorkbench({module}:Props){
   if(selected.status!=="Active"||!validateDateRange(today,separationDate)||separationDate<today||separationReason.trim().length<12||!financeClearance||!assetClearance||!accessRevoked){
    setNotice("Separation requires an active employee, valid effective date, reason and finance, asset and access clearances.");return;
   }
-  updateSelected({status:"Separation review"},"Separation submitted for review · "+separationDate);
+  updateSelected({status:"Separation review",reviewer:"",reviewReason:""},"Separation submitted for review · "+separationDate+" · "+separationReason.trim());
   setNotice("Separation submitted for HR review locally.");
  };
  const approveSeparation=()=>{
