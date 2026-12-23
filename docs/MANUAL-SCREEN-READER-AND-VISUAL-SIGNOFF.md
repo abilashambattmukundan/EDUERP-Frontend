@@ -33,6 +33,18 @@ Run these checks on an actual supported workstation. Record the exact OS, browse
 8. Check dynamic approval, investigation, identity and reporting feedback: validation errors, delegated/approved/rejected state, evidence review, MFA status, session revocation status and CSV download.
 9. Repeat on another role portal, noting that the role switcher is a demo UI and not a security boundary.
 
+### Windows: JAWS with Chrome or Edge
+
+Repeat the sign-in, module, record-form, record-detail, table, and dynamic-feedback checks with JAWS running in the chosen supported browser. Verify:
+- Heading and landmark navigation provide a clear page structure.
+- Form fields expose labels, required/invalid states and associated error messages.
+- Both record forms and record-detail drawers announce as named modal dialogs, contain focus, close with Escape and return focus to the invoking control.
+- Table captions, header associations, sort states and row-action names are usable with JAWS table/navigation commands.
+- Live status, validation, approval, investigation and report-export feedback is announced at the point of change.
+- The section tab list exposes the selected tab and its arrow/Home/End keyboard navigation.
+
+Record the exact JAWS, browser and Windows versions and any verbosity or virtual-cursor settings that affect reproducibility.
+
 ### Apple: VoiceOver with Safari
 
 Repeat the sequence above using VoiceOver rotor navigation for headings, landmarks, links, form controls and tables. Verify the dialog announcement, initial focus and return focus. Check that status and validation changes are spoken and that swipe/keyboard order follows the visual order.
