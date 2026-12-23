@@ -354,7 +354,7 @@ a{color:inherit}
 .record-form form footer{gap:10px}
 @keyframes forma-dialog-in{from{opacity:0;transform:translateY(12px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
 .environment-boundary{display:flex;align-items:center;gap:10px;margin:0 0 18px;padding:10px 13px;border:1px solid #e6eaf2;border-radius:12px;background:rgba(255,255,255,.62);color:#687a98;font-size:11px}
-.environment-boundary strong{padding:4px 8px;border-radius:7px;background:#fff3df;color:#986b29;font-size:10px;white-space:nowrap}
+.environment-boundary strong{padding:4px 8px;border-radius:7px;background:#fff3df;color:#76501e;font-size:10px;white-space:nowrap}
 
 /* Portals and authentication inherit the same surface quality */
 .portal-home{gap:20px}
