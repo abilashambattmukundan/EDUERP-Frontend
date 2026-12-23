@@ -4,41 +4,47 @@ import {modules} from "../src/data/modules";
 test("capture visual review evidence for all module workspaces and key responsive experiences",async({page})=>{
  test.setTimeout(300000);
  await page.setViewportSize({width:1440,height:1000});
- await page.goto("/edu-001");
- const desktopGeometry=await page.evaluate(()=>{
-  const shell=document.querySelector(".app-shell");
-  const sidebar=document.querySelector("aside.sidebar");
-  const rect=(selector:string)=>{
-   const element=sidebar?.querySelector<HTMLElement>(selector);
-   const bounds=element?.getBoundingClientRect();
-   return {width:bounds?.width??0,left:bounds?.left??0,display:element?getComputedStyle(element).display:"missing",visibility:element?getComputedStyle(element).visibility:"missing"};
-  };
-  return {
-   shellClass:shell?.className??"missing",
-   gridColumns:shell?getComputedStyle(shell).gridTemplateColumns:"missing",
-   sidebarClass:sidebar?.className??"missing",
-   sidebarWidth:sidebar?.getBoundingClientRect().width??0,
-   brand:rect(".brand-row"),
-   brandCopy:rect(".brand-copy"),
-   workspace:rect(".workspace-switcher"),
-   nav:rect(".nav-scroll"),
-   navLabel:rect(".nav-label"),
-   navLink:rect(".nav-link"),
-   navText:rect(".nav-link span"),
-  };
- });
- console.log("[visual-review desktop sidebar]",JSON.stringify(desktopGeometry));
- expect(desktopGeometry.sidebarClass).not.toContain("sidebar-collapsed");
- expect(desktopGeometry.sidebarWidth).toBeGreaterThanOrEqual(250);
- expect(desktopGeometry.brand.width).toBeGreaterThan(230);
- expect(desktopGeometry.brandCopy.width).toBeGreaterThan(100);
- expect(desktopGeometry.workspace.width).toBeGreaterThan(230);
- expect(desktopGeometry.nav.width).toBeGreaterThan(230);
- expect(desktopGeometry.navText.width).toBeGreaterThan(100);
- await expect(page.getByRole("heading",{name:modules[0].name,exact:true}).first()).toBeVisible();
+ const assertExpandedDesktopSidebar=async()=>{
+  const geometry=await page.evaluate(()=>{
+   const shell=document.querySelector(".app-shell");
+   const sidebar=document.querySelector("aside.sidebar");
+   const bounds=(selector:string)=>{
+    const element=sidebar?.querySelector<HTMLElement>(selector);
+    const rect=element?.getBoundingClientRect();
+    return {width:rect?.width??0,left:rect?.left??0,display:element?getComputedStyle(element).display:"missing"};
+   };
+   return {
+    shellClass:shell?.className??"missing",
+    columns:shell?getComputedStyle(shell).gridTemplateColumns:"missing",
+    sidebarClass:sidebar?.className??"missing",
+    sidebarWidth:sidebar?.getBoundingClientRect().width??0,
+    brand:bounds(".brand-row"),
+    brandCopy:bounds(".brand-copy"),
+    workspace:bounds(".workspace-switcher"),
+    navigation:bounds(".nav-scroll"),
+    groupLabel:bounds(".nav-label"),
+    firstLink:bounds(".nav-link"),
+    firstLinkText:bounds(".nav-link span"),
+   };
+  });
+  console.log("[visual-review desktop sidebar]",JSON.stringify(geometry));
+  expect(geometry.sidebarClass).not.toContain("sidebar-collapsed");
+  expect(geometry.sidebarWidth).toBeGreaterThanOrEqual(250);
+  expect(geometry.brand.width).toBeGreaterThan(230);
+  expect(geometry.brandCopy.width).toBeGreaterThan(100);
+  expect(geometry.workspace.width).toBeGreaterThan(230);
+  expect(geometry.navigation.width).toBeGreaterThan(230);
+  expect(geometry.groupLabel.width).toBeGreaterThan(200);
+  expect(geometry.firstLink.width).toBeGreaterThan(200);
+  expect(geometry.firstLinkText.width).toBeGreaterThan(30);
+  await expect(page.locator(".sidebar .brand-copy strong")).toHaveText("forma.");
+  await expect(page.locator(".sidebar .nav-label").first()).toHaveText("WORKSPACE");
+  await expect(page.locator(".sidebar .nav-link span").first()).toHaveText("Overview");
+ };
  for(const module of modules){
   await page.goto(`/${module.id}`);
   await expect(page.getByRole("heading",{name:module.name,exact:true}).first()).toBeVisible();
+  if(module.code==="EDU-001")await assertExpandedDesktopSidebar();
   const evidencePath=test.info().outputPath(`${module.code}-desktop.jpg`);
   await page.screenshot({path:evidencePath,type:"jpeg",quality:72,fullPage:true});
   await test.info().attach(`${module.code}-desktop`,{path:evidencePath,contentType:"image/jpeg"});
