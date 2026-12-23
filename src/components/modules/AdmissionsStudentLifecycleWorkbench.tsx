@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {CheckCircle2,ClipboardCheck,FileCheck2,History,Plus,ShieldAlert,UserRoundPlus} from "lucide-react";
+import {ClipboardCheck,FileCheck2,History,UserRoundPlus} from "lucide-react";
 import type {EducationModule} from "../../data/modules";
 import {getLocalDateInputValue} from "../../lib/date";
 import {canAdvanceAdmission,canMoveStudent,validateDateRange} from "../../domain/acceptanceRules";
@@ -70,7 +70,6 @@ export function AdmissionsStudentLifecycleWorkbench({module}:{module:EducationMo
  const selectedStudent=students.find(item=>item.id===selectedStudentId)??students[0];
  const pipeline=useMemo(()=>["Enquiry","Application","Documents","Eligibility","Review","Offer","Accepted","Enrolled","Declined"].map(stage=>({stage,count:admissions.filter(item=>item.stage===stage).length})),[admissions]);
  const allDocumentsVerified=documentLabels.every(label=>selectedAdmission.verifiedDocs.includes(label)&&selectedAdmission.documentRefs[label].trim());
- const allDocumentsReferenced=documentLabels.every(label=>selectedAdmission.documentRefs[label]?.trim());
  const updateAdmission=(patch:Partial<Admission>,history?:string)=>{
   setAdmissions(current=>current.map(item=>item.id===selectedAdmission.id?{...item,...patch,history:history?addHistory(item.history,history):item.history}:item));
  };
