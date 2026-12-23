@@ -109,9 +109,9 @@ test("application shell renders styled desktop navigation and functional mobile 
  await expect(page.getByRole("navigation",{name:"Main navigation"})).toBeVisible();
  const closeButton=sidebar.getByRole("button",{name:"Close navigation"});
  await expect(closeButton).toBeFocused();
- const lastLink=sidebar.locator("a[href]:visible").last();
+ const lastFocusable=sidebar.locator(".logout-button");
  await page.keyboard.press("Shift+Tab");
- await expect(lastLink).toBeFocused();
+ await expect(lastFocusable).toBeFocused();
  await page.keyboard.press("Tab");
  await expect(closeButton).toBeFocused();
  await page.keyboard.press("Escape");
