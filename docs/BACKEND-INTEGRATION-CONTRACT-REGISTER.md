@@ -3,7 +3,7 @@
 **Status:** Contract-planning baseline; no backend implementation or OpenAPI contract has been verified.
 **Frontend branch:** `feat/glassmorphism-education-erp-ui`
 **SRS baseline:** EDU-SRS-001 v1.0; FR-COM-001 through FR-COM-010.
-**Last reviewed:** 2026-12-22
+**Last reviewed:** 2026-12-23
 
 ## 1. Purpose and non-goals
 
@@ -156,3 +156,26 @@ At this baseline, all capabilities in this register are **Unknown** unless separ
 4. Integrate one vertical slice beginning with session/scope and read-only institution context.
 5. Add contract tests before enabling mutations.
 6. Proceed through audit, approval, idempotency and concurrency before connecting high-risk workflows.
+
+## 11. Frontend adapter audit — 23 December 2026
+
+The following source-level facts were checked in the frontend branch. They describe the frontend adapter only; they do not verify a backend implementation.
+
+| Area | Current source evidence | Acceptance implication |
+|---|---|---|
+| HTTP client | `src/lib/api.ts` uses Axios, defaults `VITE_API_BASE_URL` to `/api/v1`, sets a 20-second timeout and generates an `X-Correlation-ID` per request | Confirm the backend base path and correlation header name/semantics against its OpenAPI and gateway |
+| Error handling | Axios errors are normalised to a frontend `ApiRequestError` using `code`, `message`, `fieldErrors`, `correlationId` and `retryable` | This shape is a frontend expectation, not proof the backend returns it |
+| Module map | `src/services/moduleApi.ts` maps EDU-001–EDU-044 to proposed resource names | All 44 resource names remain unverified until reconciled to backend contract paths |
+| Read operation | The adapter exposes `list` and expects `PageResult<T>` with items/page/pageSize/total/hasMore | Verify pagination envelope, filters and sort parameter names |
+| Create operation | The adapter exposes `create` with an optional `Idempotency-Key` header | Verify which mutations accept idempotency keys and define replay semantics |
+| Update/delete | No update or delete helper is exposed by this module adapter | Do not invent verbs, concurrency headers or delete semantics before backend contract review |
+| Identity and scope | The inspected Axios client adds a correlation ID but does not itself attach a verified access-token or trusted institution/branch context | Identify the authoritative auth/context integration before live calls; never trust client-supplied tenant scope |
+| File/event/report operations | The generic resource adapter does not define upload scanning, signing, notification outbox, export authorization, backup/restore or event contracts | Keep these UI flows in demo-only mode until specific contracts and end-to-end evidence exist |
+
+### Boundary decision
+
+The current code remains a contract-planning adapter. No endpoint paths, DTOs, authentication flows or server policy decisions were changed during this review because the correct backend repository/OpenAPI could not be identified in the connected GitHub repository scopes. Similarly named public repositories owned by unrelated users were excluded.
+
+### Next backend handoff
+
+Obtain the backend repository URL and authoritative OpenAPI/spec. Then reconcile each proposed `resources` entry against actual paths and schemas, add typed request/response adapters at the transport boundary, and add contract tests for success, validation, unauthenticated, forbidden/out-of-scope, conflict, idempotent replay and dependency failure cases before enabling mutations.
