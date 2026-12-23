@@ -952,3 +952,21 @@ body{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Seg
 .performance-safety strong{color:#43516d;font-size:11px}
 .performance-operations .domain-local-note{margin:0}
 @media(max-width:760px){.performance-operations>header{flex-direction:column}}
+
+/* Academic attendance, examination and result controls */
+.academic-assessment{display:flex;flex-direction:column;gap:14px}
+.academic-assessment>header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.academic-assessment>header h3{margin:4px 0 6px}
+.academic-assessment>header p{margin:0;max-width:760px;color:#7b879d;font-size:12px;line-height:1.55}
+.academic-state{flex:0 0 auto;padding:7px 10px;border:1px solid #e4e9f2;border-radius:999px;background:#f7f8fc;color:#53617c;font-size:10px;font-weight:700}
+.academic-assessment .domain-domain-table{max-width:100%;overflow-x:auto}
+.academic-assessment .domain-domain-table table{min-width:700px}
+.academic-assessment .domain-local-note{margin:0}
+.academic-history{display:flex;flex-direction:column;gap:7px;padding:11px;border:1px solid #e7ebf3;border-radius:10px;background:#fafbfe}
+.academic-history h4{display:flex;align-items:center;gap:7px;margin:0;color:#43516d;font-size:11px}
+.academic-history p{margin:0;color:#68758d;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.academic-question-bank{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid #e7ebf3;border-radius:10px;background:#fafbfe}
+.academic-question-bank h4{display:flex;align-items:center;gap:7px;margin:0;color:#43516d;font-size:11px}
+.academic-question-bank>label{display:flex;flex-direction:column;gap:5px;color:#65728a;font-size:10px}
+.academic-assessment input[type=checkbox]{accent-color:#796bd4}
+@media(max-width:760px){.academic-assessment>header{flex-direction:column}}
