@@ -300,3 +300,9 @@ body{font-size:15px;line-height:1.6}
 .environment-boundary{font-size:12px}
 .environment-boundary strong{font-size:11px}
 .search-trigger{min-height:42px}
+
+/* WCAG AA contrast corrections for supporting text in the public login experience. */
+.login-page :is(.login-card-kicker,.login-card-heading p,.login-demo-note small,.demo-directory-heading small,.demo-account-copy small,.demo-account-copy span,.demo-empty,.login-boundary,.login-footer,.login-back-home,.login-intro>p,.public-brand small){color:#566987}
+.login-page :is(.login-input input::placeholder,.demo-search input::placeholder){color:#66758c}
+html[data-theme="dark"] .login-page :is(.login-card-kicker,.login-card-heading p,.login-demo-note small,.demo-directory-heading small,.demo-account-copy small,.demo-account-copy span,.demo-empty,.login-boundary,.login-footer,.login-back-home,.login-intro>p,.public-brand small){color:#c0cee4}
+html[data-theme="dark"] .login-page :is(.login-input input::placeholder,.demo-search input::placeholder){color:#aebfda}
