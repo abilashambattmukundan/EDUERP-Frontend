@@ -24,6 +24,7 @@ const AcademicFinanceWorkbench=lazy(()=>import("../components/modules/AcademicFi
 const FinanceOperationsWorkbench=lazy(()=>import("../components/modules/FinanceOperationsWorkbench").then(module=>({default:module.FinanceOperationsWorkbench})));
 const GovernanceReportingWorkbench=lazy(()=>import("../components/modules/GovernanceReportingWorkbench").then(module=>({default:module.GovernanceReportingWorkbench})));
 const AdmissionsLifecycleWorkbench=lazy(()=>import("../components/modules/AdmissionsLifecycleWorkbench").then(module=>({default:module.AdmissionsLifecycleWorkbench})));
+const AdmissionsStudentLifecycleWorkbench=lazy(()=>import("../components/modules/AdmissionsStudentLifecycleWorkbench").then(module=>({default:module.AdmissionsStudentLifecycleWorkbench})));
 const AttendanceAssessmentWorkbench=lazy(()=>import("../components/modules/AttendanceAssessmentWorkbench").then(module=>({default:module.AttendanceAssessmentWorkbench})));
 const LearningOperationsWorkbench=lazy(()=>import("../components/modules/LearningOperationsWorkbench").then(module=>({default:module.LearningOperationsWorkbench})));
 const EngagementGovernanceWorkbench=lazy(()=>import("../components/modules/EngagementGovernanceWorkbench").then(module=>({default:module.EngagementGovernanceWorkbench})));
@@ -150,6 +151,7 @@ export default function ModulePage(){
      {moduleHasWorkbench(module.code,"academic-finance")&&<AcademicFinanceWorkbench module={module}/>}
      {moduleHasWorkbench(module.code,"finance-operations")&&<FinanceOperationsWorkbench module={module}/>}
      {moduleHasWorkbench(module.code,"admissions")&&<AdmissionsLifecycleWorkbench module={module}/>}
+     {moduleHasWorkbench(module.code,"admissions-lifecycle")&&<AdmissionsStudentLifecycleWorkbench module={module}/>}
      {moduleHasWorkbench(module.code,"attendance-assessment")&&<AttendanceAssessmentWorkbench module={module}/>}
      {moduleHasWorkbench(module.code,"learning-operations")&&<LearningOperationsWorkbench module={module}/>}
      {moduleHasWorkbench(module.code,"engagement-governance")&&<EngagementGovernanceWorkbench module={module}/>}
