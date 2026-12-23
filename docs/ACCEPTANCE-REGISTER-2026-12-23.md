@@ -26,10 +26,10 @@
 | Manual screen-reader | NVDA with Chrome/Firefox and VoiceOver with Safari; exact versions and reviewer recorded | **Pending human reviewer** |
 | Manual keyboard-only | Shell, tabs, command palette, notification drawer, all forms/drawers and focus restoration | **Pending human reviewer** |
 | Human visual review | Every module, actual content density, empty/error/success states and target widths | **Pending human reviewer** |
-| Theme review | Inspect implemented themes and forced-colour/high-contrast behaviour | Light theme only is currently evidenced; no dark-theme system was found in the inspected CSS |
+| Theme review | Light/dark/system preference, high-contrast preference and forced-colour behaviour | Implemented in the gap-closure pass; automated and human visual review pending on the new commit |
 | Backend contract | Correct backend repo, versioned OpenAPI and auth/scope model | **Blocked: backend source/contract not available in connected repos** |
 | End-to-end backend | Persisted reads/writes, auth, tenant scope, audit and integrations | **Blocked until backend contract is available** |
-| Performance | Production build, route and workbench chunk sizes, browser startup and section transition timings | Pending current-head production bundle measurement |
+| Performance | Production build, route and workbench chunk sizes, browser startup and section transition timings | Previous commit passed build/budgets; re-run after theme/offline changes before acceptance |
 
 ## Per-module human visual and assistive-technology matrix
 
@@ -111,3 +111,22 @@ The connected GitHub scopes reviewed for this acceptance pass did not expose a m
 
 The previously validated baseline build showed an initial entry chunk of 260.33 kB (81.66 kB gzip) and a lazy-loaded ModulePage chunk of 378.26 kB (100.19 kB gzip). This branch adds section-on-first-visit loading and explicit module-to-specialist-workbench ownership. The resulting production chunk sizes and first-visit network requests must be measured by CI on the current commit before claiming a reduction.
 
+
+
+## Frontend production-gap closure — 23 December 2026
+
+Frontend-owned controls added after the earlier successful automated run:
+- Light, Dark and System theme selection with local preference persistence and OS preference handling.
+- Standard and High contrast preference independent of color theme, plus forced-colors CSS support.
+- Shared asynchronous loading/error/empty/denied/success state with accessible announcements, retry controls and correlation references.
+- API error classification for offline, unauthenticated, forbidden, validation, conflict, rate-limit and unavailable responses.
+- Online/demo-data and offline/demo-only connectivity status.
+- Service-worker allowlist for app shell and hashed static build assets. API/auth/file and arbitrary same-origin data routes are not cached.
+- AES-GCM encrypted outbox foundation using a session-provided non-exportable key, IndexedDB encrypted payloads, idempotency keys and injected transport. It is not activated because the identity key provider and authoritative backend command contracts are unavailable.
+
+The new theme, API error, asynchronous state and encrypted-payload tests are included in the new CI run. This does not mark server authentication, tenant authorization, persistent CRUD, payment/payroll execution, notifications, approvals, reports, backup/restore or immutable audit as complete.
+
+**Current new-commit CI:** Pending.  
+**Manual screen-reader/keyboard review:** Pending human reviewer.  
+**Human visual review:** Pending human reviewer.  
+**Backend contract and end-to-end integration:** Blocked pending the correct backend repository/OpenAPI and non-production services.

@@ -1024,3 +1024,78 @@ body{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Seg
 .timetable-history h4{margin:0;color:#43516d;font-size:11px}
 .timetable-history p{margin:0;color:#68758d;font-size:10px;line-height:1.5}
 @media(max-width:760px){.timetable-governance>header{flex-direction:column}}
+
+/* Appearance controls, connectivity and demo boundaries */
+.appearance-control{display:flex;align-items:center;gap:5px;padding:4px 6px;border:1px solid #e7eaf2;border-radius:8px;background:#ffffffb8;color:#687590;font-size:8px;white-space:nowrap}
+.appearance-control select{max-width:94px;border:0;background:transparent;color:inherit;font:inherit;outline:none;cursor:pointer}
+.appearance-control select:focus-visible{outline:2px solid #796bd4;outline-offset:2px}
+.connectivity-indicator{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border-radius:8px;font-size:8px;white-space:nowrap}
+.connectivity-indicator.is-online{background:#edf7f1;color:#477d62}
+.connectivity-indicator.is-offline{background:#fff3e7;color:#8e5b25;border:1px solid #f0d3ac}
+.environment-boundary{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 11px;border:1px solid #e9e5ce;border-radius:8px;background:#fffdf4;color:#6f633c;font-size:9px;line-height:1.5}
+.environment-boundary strong{font-size:9px}.environment-boundary span{color:#817650}
+.async-state-code,.async-state-correlation{display:block;margin-top:5px;font-size:9px;color:#64718a;overflow-wrap:anywhere}
+.async-state>button:disabled{opacity:.55;cursor:wait}
+.async-state-secondary{margin-left:6px}
+.document-file-staging input[type=file]{max-width:100%;font-size:10px;color:#65728a}
+@media(max-width:1100px){.topbar-actions{gap:6px}.appearance-control{padding:4px}.appearance-control>span{display:none}.appearance-control select{max-width:76px}}
+@media(max-width:760px){.topbar-actions{flex-wrap:wrap;justify-content:flex-end}.connectivity-indicator span{display:none}.appearance-control select{max-width:68px}.environment-boundary{align-items:flex-start;flex-direction:column;gap:2px}}
+@media(max-width:430px){.appearance-control select{max-width:58px}.search-trigger span{display:none}.search-trigger{padding:7px}}
+
+/* Dark appearance for shell, workbenches, data surfaces, forms and overlays. */
+html[data-theme="dark"]{color-scheme:dark;background:#0b1220}
+html[data-theme="dark"] body,html[data-theme="dark"] #root,html[data-theme="dark"] .app-shell,html[data-theme="dark"] .main-column,html[data-theme="dark"] .page-content{background:#0b1220;color:#e5eaf3}
+html[data-theme="dark"] .topbar,html[data-theme="dark"] .panel,html[data-theme="dark"] .module-workspace,html[data-theme="dark"] .table-settings,html[data-theme="dark"] .record-form,html[data-theme="dark"] .auth-form-card,html[data-theme="dark"] .workspace-next,html[data-theme="dark"] .workspace-quick,html[data-theme="dark"] .workspace-metrics>div,html[data-theme="dark"] .workspace-focus,html[data-theme="dark"] .module-screen-fields,html[data-theme="dark"] .domain-transaction-panel,html[data-theme="dark"] .academic-assessment,html[data-theme="dark"] .learning-operations,html[data-theme="dark"] .performance-operations,html[data-theme="dark"] .document-governance,html[data-theme="dark"] .governance-approval,html[data-theme="dark"] .timetable-governance,html[data-theme="dark"] .document-section,html[data-theme="dark"] .document-history,html[data-theme="dark"] .academic-history,html[data-theme="dark"] .academic-question-bank,html[data-theme="dark"] .learning-register,html[data-theme="dark"] .learning-history,html[data-theme="dark"] .performance-history,html[data-theme="dark"] .performance-followups,html[data-theme="dark"] .performance-privacy,html[data-theme="dark"] .performance-safety,html[data-theme="dark"] .approval-review,html[data-theme="dark"] .insight-summary,html[data-theme="dark"] .workflow-note,html[data-theme="dark"] .control-grid article,html[data-theme="dark"] .portal-module,html[data-theme="dark"] .portal-tile,html[data-theme="dark"] .portal-menu,html[data-theme="dark"] .async-state,html[data-theme="dark"] .environment-boundary{background:#151f31;border-color:#344258;color:#e3e9f3}
+html[data-theme="dark"] .topbar{border-bottom-color:#26344a}
+html[data-theme="dark"] :is(h1,h2,h3,h4,h5,strong,.breadcrumb,.workspace-heading h3,.workspace-subheading h4,.panel-heading h2,.panel-heading h3,.record-form h2,.auth-form-card h2,.module-stat-grid strong,.workspace-metrics strong,.portal-module strong,.portal-tile strong,.async-state strong,.document-section h4,.academic-history h4,.learning-register h4,.performance-history h4,.timetable-history h4){color:#edf2fb}
+html[data-theme="dark"] :is(p,small,.breadcrumb span,.panel-heading p,.workspace-heading p,.workspace-focus p,.workspace-next p,.workspace-quick small,.module-stat-grid span,.portal-module small,.portal-tile small,.async-state p,.record-form header p,.module-guidance p,.learning-history p,.academic-history p,.document-history p,.performance-history p,.environment-boundary span){color:#b5c1d3}
+html[data-theme="dark"] :is(.domain-local-note,.audit-note,.eyebrow,.workspace-tabs button,.workspace-metrics span,.workspace-metrics small,.table-filter,.record-fields label,.domain-form-grid label,.learning-register label){color:#b8c5d8}
+html[data-theme="dark"] :is(input,select,textarea,.table-filter,.record-fields input,.record-fields select,.domain-form-grid input,.domain-form-grid select,.domain-form-grid textarea,.auth-input input,.approval-review textarea){background:#0d1728;border-color:#47566d;color:#edf2fb}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#9aa9bd}
+html[data-theme="dark"] :is(th,td,.domain-domain-table th,.domain-domain-table td){border-color:#344258;color:#dce5f1}
+html[data-theme="dark"] :is(table thead,.domain-domain-table thead){background:#1b2940}
+html[data-theme="dark"] :is(.workspace-tabs,.table-filter,.search-trigger,.topbar-branch,.topbar-user,.portal-switch-trigger,.appearance-control){background:#19263a;border-color:#42516a;color:#dce5f1}
+html[data-theme="dark"] :is(.workspace-tabs button.active,.portal-menu button.selected){background:#2c3c58;color:#f4f6fc}
+html[data-theme="dark"] :is(.workspace-task,.workspace-quick button,.audit-events article,.approval-row){border-color:#344258;color:#d0daea}
+html[data-theme="dark"] :is(.workspace-task small,.workspace-subheading>span,.approval-copy small,.audit-events small,.audit-events time){color:#aebbd0}
+html[data-theme="dark"] :is(.workspace-focus-icon,.workspace-live,.workspace-metrics>div,.approval-symbol,.audit-events article>span,.portal-tile>span){background:#26334f;color:#c5bcff}
+html[data-theme="dark"] .workspace-tabs{background:#101a2b}
+html[data-theme="dark"] :is(.async-state-error,.async-state-denied){background:#2a1d29;border-color:#76505a}
+html[data-theme="dark"] .async-state-success{background:#152b29;border-color:#35665b}
+html[data-theme="dark"] .async-state>button{background:#202e45;border-color:#52627b;color:#eef3fb}
+html[data-theme="dark"] .document-chip-list span{background:#202e45;border-color:#52627b;color:#e0e7f2}
+html[data-theme="dark"] .learning-alert{background:#392d1c;border-color:#80613a;color:#f3d39e}
+html[data-theme="dark"] .environment-boundary{background:#302b1e;border-color:#74613b;color:#f0d9a8}
+html[data-theme="dark"] .environment-boundary span{color:#e4c98e}
+html[data-theme="dark"] .access-denied h2{color:#f0d6a7}
+html[data-theme="dark"] .access-denied p{color:#d2c3a6}
+html[data-theme="dark"] .form-overlay{background:#030712bb}
+html[data-theme="dark"] .form-success{color:#8ad6ad}
+html[data-theme="dark"] .form-success strong{color:#eaf2f8}
+html[data-theme="dark"] .form-success p{color:#b7c3d4}
+html[data-theme="dark"] .auth-experience{background:#0b1220}
+html[data-theme="dark"] .auth-brand{background:linear-gradient(135deg,#101b32,#282448)}
+html[data-theme="dark"] .auth-input{background:#0d1728;border-color:#47566d}
+html[data-theme="dark"] .auth-input input{background:transparent;color:#eef3fb}
+html[data-theme="dark"] .auth-boundary{background:#2c2a20;border-color:#71613a;color:#f0d9a8}
+html[data-theme="dark"] .connectivity-indicator.is-online{background:#18342e;color:#a2e1c2}
+html[data-theme="dark"] .connectivity-indicator.is-offline{background:#3b2a1b;border-color:#85633d;color:#f4d09b}
+html[data-theme="dark"] .topbar .notification-button{color:#dce5f1}
+html[data-theme="dark"] .workspace-primary{color:white}
+html[data-theme="dark"] .portal-welcome{background:linear-gradient(115deg,#172440,#30295a)}
+html[data-theme="dark"] .platform-stat>span{background:#2c3156;color:#c7beff}
+
+/* High contrast is independent of theme; forced-colors uses native system colors. */
+html[data-contrast="high"] :is(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid currentColor!important;outline-offset:3px}
+html[data-contrast="high"] :is(.panel,.module-workspace,.domain-transaction-panel,.record-form,.async-state,.document-section,.learning-register,.academic-history,.performance-history,.environment-boundary){border:2px solid currentColor}
+html[data-contrast="high"] :is(.eyebrow,small,.module-guidance p,.domain-local-note,.audit-note){opacity:1}
+html[data-contrast="high"] :is(button,a){text-decoration-thickness:2px}
+html[data-contrast="high"] .connectivity-indicator{border:2px solid currentColor}
+@media(forced-colors:active){
+ *,*::before,*::after{forced-color-adjust:auto}
+ :focus-visible{outline:3px solid Highlight!important;outline-offset:3px}
+ button,a,input,select,textarea{border:1px solid ButtonText}
+ .panel,.module-workspace,.domain-transaction-panel,.record-form,.async-state,.document-section,.learning-register,.academic-history{border:1px solid CanvasText}
+ .connectivity-indicator,.environment-boundary{border:1px solid CanvasText}
+ .workspace-live,.tenant-state{border:1px solid CanvasText}
+}

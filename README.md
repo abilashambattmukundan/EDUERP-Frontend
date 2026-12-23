@@ -79,3 +79,13 @@ The Playwright suite covers all 44 module routes and local create flows, record 
 - The PWA caches only application-shell/static same-origin assets. It does not cache private API responses or support encrypted offline transactional writes and synchronization.
 - Backend authentication, server-side RBAC, tenant isolation, durable workflows, append-only audit persistence, live data, payment integration, production deployment and formal compliance acceptance are not claimed.
 - Every React component should remain below 750 lines. Keep modules split by domain and responsibility.
+
+
+## Theme, accessibility and offline safeguards
+
+- Appearance controls support Light, Dark and System, plus an independent High contrast setting. The system setting follows the operating-system preference.
+- The shared async-state component provides accessible loading, empty, success, error and denied announcements with retry and correlation details.
+- The API client classifies session expiry, permission denial, validation, conflicts, rate limiting and offline/unavailable failures.
+- The service worker caches the application shell and whitelisted hashed static assets only; API, identity and file content are excluded.
+- The encrypted offline outbox is a foundation requiring a session-provided non-exportable AES-GCM key and an idempotent backend transport. It is not enabled as a production queue before identity and backend contracts are connected.
+- The topbar connectivity indicator and application banner keep demo/local state distinct from live institutional services.
