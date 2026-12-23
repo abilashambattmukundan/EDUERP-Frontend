@@ -28,7 +28,7 @@ test("employee onboarding requires all verified evidence, offer acceptance and H
  await workbench.getByLabel("HR reviewer").fill("HR Manager A");
  await workbench.getByLabel("Decision reason").fill("Identity, qualifications, background and signed offer are verified.");
  await workbench.getByRole("button",{name:"Approve onboarding"}).click();
- await expect(workbench.getByRole("status")).toContainText("Onboarding approved");
+ await expect(workbench.getByRole("status")).toContainText("Employee onboarding approved locally");
  await workbench.getByRole("button",{name:"Activate employment"}).click();
  await expect(workbench.locator(".employee-state")).toContainText("Active");
 

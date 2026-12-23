@@ -141,7 +141,7 @@ test("report screen validates cohort, purpose, classification and export approva
  await workbench.getByLabel("To date").fill("2026-12-22");
  await workbench.getByLabel("Branch / cohort").selectOption("South Campus");
  await workbench.getByLabel("Format").selectOption("CSV");
- await workbench.getByLabel("Purpose",{exact:true}).selectOption("Operational review");
+ await workbench.locator(".domain-form-grid label").filter({hasText:/^Purpose/}).locator("select").selectOption("Operational review");
  await workbench.getByLabel("Classification").selectOption("Internal");
  await workbench.getByLabel("Schedule").selectOption("Monthly");
  await workbench.getByLabel("Request owner").fill("Reporting Officer");
@@ -416,9 +416,10 @@ test("admissions completes applicant intake, evidence, eligibility, review, offe
  await workspace.getByLabel("Requested campus").selectOption("South Campus");
  await workspace.getByRole("button",{name:"Create application"}).click();
  await expect(workspace.getByRole("status")).toContainText("created in the local admissions register");
- const applicantValue=await workspace.getByLabel("Applicant",{exact:true}).locator("option").filter({hasText:"Nila Varghese"}).getAttribute("value");
+ const applicantSelect=workspace.locator(".admission-card").nth(1).locator("select").first();
+ const applicantValue=await applicantSelect.locator("option").filter({hasText:"Nila Varghese"}).getAttribute("value");
  expect(applicantValue).toBeTruthy();
- await workspace.getByLabel("Applicant",{exact:true}).selectOption(applicantValue!);
+ await applicantSelect.selectOption(applicantValue!);
  await workspace.getByRole("button",{name:"Move to Application"}).click();
  await workspace.getByRole("button",{name:"Move to Documents"}).click();
 
