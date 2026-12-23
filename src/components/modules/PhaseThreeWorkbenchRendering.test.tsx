@@ -9,6 +9,7 @@ import {describe,expect,it} from "vitest";
 import {modules} from "../../data/modules";
 import {AcademicCommunityWorkbench} from "./AcademicCommunityWorkbench";
 import {AcademicFinanceWorkbench} from "./AcademicFinanceWorkbench";
+import {FinanceOperationsWorkbench} from "./FinanceOperationsWorkbench";
 import {AdmissionsLifecycleWorkbench} from "./AdmissionsLifecycleWorkbench";
 import {AttendanceAssessmentWorkbench} from "./AttendanceAssessmentWorkbench";
 import {EngagementGovernanceWorkbench} from "./EngagementGovernanceWorkbench";
@@ -24,6 +25,7 @@ import {VisitsEngagementSupportWorkbench} from "./VisitsEngagementSupportWorkben
 
 const specialistWorkbenches=[
  AcademicFinanceWorkbench,
+ FinanceOperationsWorkbench,
  AdmissionsLifecycleWorkbench,
  AttendanceAssessmentWorkbench,
  LearningOperationsWorkbench,
@@ -63,6 +65,23 @@ describe("Phase 3 specialist workbench rendering",()=>{
   expect(markup).toContain("Revoke");
   expect(markup).toContain("demo-only");
  });
+ it("renders dedicated fee and payroll review workflows",()=>{
+  const fees=modules.find(module=>module.code==="EDU-019");
+  const payroll=modules.find(module=>module.code==="EDU-020");
+  expect(fees).toBeTruthy();
+  expect(payroll).toBeTruthy();
+  const feeMarkup=renderToStaticMarkup(createElement(FinanceOperationsWorkbench,{module:fees!})).replace(/&amp;/g,"&");
+  expect(feeMarkup).toContain("Fee plans, invoices & payment controls");
+  expect(feeMarkup).toContain("Settlement reconciliation");
+  expect(feeMarkup).toContain("Fee transaction register");
+  expect(feeMarkup).toContain("OUTSTANDING");
+  const payrollMarkup=renderToStaticMarkup(createElement(FinanceOperationsWorkbench,{module:payroll!}));
+  expect(payrollMarkup).toContain("Payroll calculation & review batch");
+  expect(payrollMarkup).toContain("Payroll review register");
+  expect(payrollMarkup).toContain("Export review CSV");
+  expect(payrollMarkup).toContain("statutory PF");
+ });
+
  it("renders structured detail panels for every module field and supports close and edit actions",()=>{
   for(const module of modules){
    const record={id:"DEMO-"+module.code,values:Object.fromEntries(module.fields.map(field=>[field.name,"Sample "+field.label]))};
@@ -119,8 +138,8 @@ describe("Phase 3 specialist workbench rendering",()=>{
    "EDU-012":["AcademicFinanceWorkbench","AttendanceAssessmentWorkbench"],
    "EDU-014":["AcademicFinanceWorkbench","AttendanceAssessmentWorkbench"],
    "EDU-015":["AcademicFinanceWorkbench","AttendanceAssessmentWorkbench"],
-   "EDU-019":["AcademicFinanceWorkbench","LearningOperationsWorkbench"],
-   "EDU-020":["AcademicFinanceWorkbench"],
+   "EDU-019":["FinanceOperationsWorkbench","LearningOperationsWorkbench"],
+   "EDU-020":["FinanceOperationsWorkbench"],
    "EDU-001":["InstitutionIdentityWorkbench"],
    "EDU-002":["InstitutionIdentityWorkbench"],
    "EDU-003":["InstitutionIdentityWorkbench"],
