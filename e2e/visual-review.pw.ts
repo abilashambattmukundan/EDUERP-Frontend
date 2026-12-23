@@ -24,7 +24,7 @@ test("capture visual review evidence for all module workspaces and key responsiv
     navigation:bounds(".nav-scroll"),
     groupLabel:bounds(".nav-label"),
     firstLink:bounds(".nav-link"),
-    firstLinkText:bounds(".nav-link span"),
+    firstLinkText:bounds(".nav-link-label"),
    };
   });
   console.log("[visual-review desktop sidebar]",JSON.stringify(geometry));
@@ -39,7 +39,7 @@ test("capture visual review evidence for all module workspaces and key responsiv
   expect(geometry.firstLinkText.width).toBeGreaterThan(30);
   await expect(page.locator(".sidebar .brand-copy strong")).toHaveText("forma.");
   await expect(page.locator(".sidebar .nav-label").first()).toHaveText("Workspace");
-  await expect(page.locator(".sidebar .nav-link span").first()).toHaveText("Overview");
+  await expect(page.locator(".sidebar .nav-link-label").first()).toHaveText("Overview");
  };
  for(const module of modules){
   await page.goto(`/${module.id}`);
