@@ -448,3 +448,24 @@ test("backup policy requires ownership and restore evidence before local review"
  await expect(page.getByLabel("Policy state")).toHaveValue("Reviewed");
  await expect(page.getByRole("textbox",{name:"Restore test",exact:true})).toHaveValue("Evidence recorded");
 });
+
+
+test("dashboard uses the current date and a time-appropriate greeting without inventing live metrics",async({page})=>{
+ await page.clock.install({time:new Date(2026,11,23,9,0,0)});
+ await page.goto("/");
+ const welcome=page.locator(".welcome-kicker");
+ await expect(welcome).toContainText("WEDNESDAY, 23 DECEMBER 2026");
+ await expect(welcome).toContainText("GOOD MORNING");
+ await expect(page.locator(".demo-disclaimer")).toContainText("Illustrative dashboard data");
+ const insight=page.locator(".insight-card");
+ await expect(insight).not.toContainText("Attendance is up 1.4%");
+ await expect(insight).toContainText("once live institution data is connected");
+
+ await page.clock.setFixedTime(new Date(2026,11,23,15,0,0));
+ await page.reload();
+ await expect(page.locator(".welcome-kicker")).toContainText("GOOD AFTERNOON");
+
+ await page.clock.setFixedTime(new Date(2026,11,23,20,0,0));
+ await page.reload();
+ await expect(page.locator(".welcome-kicker")).toContainText("GOOD EVENING");
+});
