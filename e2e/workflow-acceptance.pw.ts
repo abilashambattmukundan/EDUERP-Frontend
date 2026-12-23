@@ -141,7 +141,7 @@ test("report screen validates cohort, purpose, classification and export approva
  await workbench.getByLabel("To date").fill("2026-12-22");
  await workbench.getByLabel("Branch / cohort").selectOption("South Campus");
  await workbench.getByLabel("Format").selectOption("CSV");
- await workbench.getByLabel("Purpose").selectOption("Operational review");
+ await workbench.getByLabel("Purpose",{exact:true}).selectOption("Operational review");
  await workbench.getByLabel("Classification").selectOption("Internal");
  await workbench.getByLabel("Schedule").selectOption("Monthly");
  await workbench.getByLabel("Request owner").fill("Reporting Officer");
@@ -416,9 +416,9 @@ test("admissions completes applicant intake, evidence, eligibility, review, offe
  await workspace.getByLabel("Requested campus").selectOption("South Campus");
  await workspace.getByRole("button",{name:"Create application"}).click();
  await expect(workspace.getByRole("status")).toContainText("created in the local admissions register");
- const applicantValue=await workspace.getByLabel("Applicant").locator("option").filter({hasText:"Nila Varghese"}).getAttribute("value");
+ const applicantValue=await workspace.getByLabel("Applicant",{exact:true}).locator("option").filter({hasText:"Nila Varghese"}).getAttribute("value");
  expect(applicantValue).toBeTruthy();
- await workspace.getByLabel("Applicant").selectOption(applicantValue!);
+ await workspace.getByLabel("Applicant",{exact:true}).selectOption(applicantValue!);
  await workspace.getByRole("button",{name:"Move to Application"}).click();
  await workspace.getByRole("button",{name:"Move to Documents"}).click();
 
@@ -499,7 +499,7 @@ test("document governance stages supported file metadata without uploading file 
  const workbench=page.locator(".document-governance");
  const fileInput=workbench.getByLabel("Document file (PDF, DOCX, XLSX, JPG or PNG)");
  await fileInput.setInputFiles({name:"student-policy.pdf",mimeType:"application/pdf",buffer:Buffer.from("%PDF-1.4 local preview fixture")});
- await expect(workbench.getByText("student-policy.pdf selected for local metadata review")).toBeVisible();
+ await expect(workbench.getByText("student-policy.pdf selected for local metadata review",{exact:true})).toBeVisible();
  await workbench.getByRole("button",{name:"Attach file metadata"}).click();
  await expect(workbench.getByRole("status")).toContainText("file was not uploaded");
  await expect(workbench.locator(".document-files tbody")).toContainText("student-policy.pdf");
