@@ -887,3 +887,31 @@ body{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Seg
 .employee-operations .domain-local-note{margin:0}
 @media(max-width:760px){.employee-grid{grid-template-columns:minmax(0,1fr)}.employee-operations>header{flex-direction:column}}
 @media(max-width:520px){.employee-evidence-row{grid-template-columns:minmax(0,1fr)}.employee-clearances{grid-template-columns:minmax(0,1fr)}}
+
+/* Academic community and visit governance */
+.community-operations,.visits-operations{display:flex;flex-direction:column;gap:14px}
+.community-operations>header,.visits-operations>header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.community-operations>header h3,.visits-operations>header h3{margin:4px 0 6px}
+.community-operations>header p,.visits-operations>header p{margin:0;max-width:760px;color:#7b879d;font-size:12px;line-height:1.55}
+.community-state,.visit-state{flex:0 0 auto;padding:7px 10px;border:1px solid #e4e9f2;border-radius:999px;background:#f7f8fc;color:#53617c;font-size:10px;font-weight:700}
+.community-operations .domain-form-grid,.visits-operations .domain-form-grid{margin-bottom:2px}
+.community-operations .domain-domain-table,.visits-operations .domain-domain-table{max-width:100%;overflow-x:auto}
+.community-operations .domain-domain-table table,.visits-operations .domain-domain-table table{min-width:760px}
+.community-operations .domain-local-note,.visits-operations .domain-local-note{margin:0}
+.community-history,.visit-history{display:flex;flex-direction:column;gap:7px;padding:11px;border:1px solid #e8ecf3;border-radius:9px;background:#fafbfe}
+.community-history h4,.visit-history h4,.community-evidence h4,.visit-roster h4,.visit-risk h4,.visit-support-tasks h4{display:flex;align-items:center;gap:7px;margin:0;color:#43516d;font-size:11px}
+.community-history p,.visit-history p{margin:0;color:#68758d;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.community-clearances,.visit-risk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:11px;border:1px solid #e7ebf3;border-radius:9px;background:#fafbfe}
+.community-clearances label,.visit-risk label{display:flex;align-items:center;gap:7px;min-width:0;color:#62708a;font-size:10px}
+.community-clearances input,.visit-risk input,.visit-roster input{accent-color:#796bd4}
+.community-evidence,.visit-roster,.visit-support-tasks{display:flex;flex-direction:column;gap:9px;padding:12px;border:1px solid #e7ebf3;border-radius:10px;background:#fff}
+.community-evidence>p{display:flex;align-items:center;gap:7px;margin:0;color:#66748c;font-size:10px}
+.community-warning{display:flex;align-items:center;gap:8px;margin:0;padding:10px;border:1px solid #ecd7b1;border-radius:8px;background:#fff9ef;color:#895f20;font-size:10px}
+.visit-add-roster{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.visit-add-roster label{display:flex;flex:1 1 220px;flex-direction:column;gap:5px;color:#62708a;font-size:10px}
+.visit-add-roster input{max-width:100%;min-width:0}
+.visit-roster small{color:#7a879c;font-size:10px}
+.visit-support-tasks>label{display:flex;align-items:flex-start;gap:8px;color:#62708a;font-size:10px}
+.visit-support-tasks>label input{margin-top:2px;accent-color:#796bd4}
+.visit-support-tasks .domain-wide-label{display:flex;flex-direction:column;gap:5px}
+@media(max-width:760px){.community-operations>header,.visits-operations>header{flex-direction:column}.community-clearances,.visit-risk{grid-template-columns:minmax(0,1fr)}}
