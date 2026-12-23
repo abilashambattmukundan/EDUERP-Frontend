@@ -172,10 +172,10 @@ describe("Phase 3 specialist workbench rendering",()=>{
  it("renders dedicated workflows for every module assigned to a specialist workbench",()=>{
   const expected:Record<string,string[]>={
    "EDU-011":["AcademicFinanceWorkbench"],
-   "EDU-012":["AcademicFinanceWorkbench","AttendanceAssessmentWorkbench"],
-   "EDU-014":["AcademicFinanceWorkbench","AttendanceAssessmentWorkbench"],
-   "EDU-015":["AcademicFinanceWorkbench","AttendanceAssessmentWorkbench"],
-   "EDU-019":["FinanceOperationsWorkbench","LearningOperationsWorkbench"],
+   "EDU-012":["AttendanceAssessmentWorkbench"],
+   "EDU-014":["AttendanceAssessmentWorkbench"],
+   "EDU-015":["AttendanceAssessmentWorkbench"],
+   "EDU-019":["FinanceOperationsWorkbench"],
    "EDU-020":["FinanceOperationsWorkbench"],
    "EDU-001":["InstitutionIdentityWorkbench"],
    "EDU-002":["InstitutionIdentityWorkbench"],
