@@ -1704,3 +1704,11 @@ html[data-theme="dark"][data-contrast="high"] .insight-card p{color:#edf4ff}
 }
 html[data-theme="dark"] .appearance-control,
 html[data-theme="dark"] .appearance-control>span{color:#c3cfdf}
+
+/* Mobile readability: keep KPI labels and supporting values comfortably legible. */
+@media(max-width:600px){
+  .module-stat-grid small,
+  .portal-summary small{font-size:9px;line-height:1.35;letter-spacing:.1px}
+  .module-stat-grid span,
+  .portal-summary span{font-size:9px;line-height:1.4}
+}
